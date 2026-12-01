@@ -1,0 +1,2692 @@
+{
+  "_not": "Vakaya özgü içerik. Burada yazılmayan her anamnez cevabı, muayene bulgusu ve tetkik değeri catalog.json'daki normal/olumsuz varsayılanla gelir. history: soru id -> cevap. exam: satır id -> bulgu. labs: tetkik id -> [değer, bayrak(high|low|normal)]. answer: doğru tanı yaprak id'leri. informant: cevabı veren kişi (boşsa hastanın kendisi). TÜM TIBBİ İÇERİK BİR HEKİM TARAFINDAN DOĞRULANMALIDIR.",
+  "cases": [
+    {
+      "id": "dka-1",
+      "patient": {
+        "name": "Emre K.",
+        "age": 19,
+        "sex": "E",
+        "job": "Üniversite öğrencisi"
+      },
+      "complaint": "2 gündür süren karın ağrısı, bulantı ve kusma. Son birkaç saattir nefes darlığı ve uykuya meyil var.",
+      "look": {
+        "skin": "#D9A67E",
+        "hair": "#241B16",
+        "hairStyle": "short"
+      },
+      "vitals": [
+        {
+          "label": "Tansiyon",
+          "value": "95/60",
+          "unit": "mmHg",
+          "flag": "low"
+        },
+        {
+          "label": "Nabız",
+          "value": "118",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Solunum",
+          "value": "28",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Ateş",
+          "value": "37,8",
+          "unit": "°C",
+          "flag": "high"
+        },
+        {
+          "label": "SpO₂",
+          "value": "98",
+          "unit": "%",
+          "flag": "normal"
+        }
+      ],
+      "hr": 118,
+      "history": {
+        "ba_zaman": "2 gün önce başladı.",
+        "ba_sekil": "Önce bulantıyla başladı, giderek arttı.",
+        "siddet": "Karın ağrısı orta şiddette; son birkaç saattir çok halsiz ve uykulu.",
+        "yer": "Karnın her yerinde, belirli bir yeri yok.",
+        "eslik": "Bulantı, kusma, çok su içme ve sık idrara çıkma var. Son saatlerde nefes darlığı da başladı.",
+        "oncesinde": "3 gün önce grip benzeri bir hastalık geçirdi. Kusmaları başlayınca 'zaten yemiyorum' diyerek insülinlerini bıraktı.",
+        "gecmis_hastalik": "Çocukluktan beri tip 1 diyabet.",
+        "yatis": "Daha önce de şeker yüksekliği nedeniyle hastanede yattığını hatırlıyor.",
+        "ilac_surekli": "Günde 4 doz insülin kullanıyor (3 gündür bırakmış).",
+        "yasam": "Yurtta kalıyor, ailesi başka şehirde.",
+        "soy_dm": "Hayır, ailede şeker hastalığı yok.",
+        "kilo": "Son haftalarda biraz kilo vermiş.",
+        "ates": "Hafif ateşi olmuş.",
+        "halsizlik": "Evet, çok halsiz.",
+        "istah": "Birkaç gündür iştahsız.",
+        "nefes": "Evet, son birkaç saattir nefes darlığı var.",
+        "bulanti": "Evet, var.",
+        "kusma": "Evet, birkaç kez kustu.",
+        "karin_agri": "Evet, yaygın karın ağrısı var.",
+        "poliuri": "Evet, çok sık ve bol miktarda idrara çıkıyor.",
+        "nokturi": "Evet, geceleri birkaç kez kalkıyor.",
+        "bilinc": "Bayılma olmadı ama çok uykulu.",
+        "uyku": "Son saatlerde uykuya meyil var."
+      },
+      "exam": {
+        "gn_durum": "Halsiz görünümlü, uykuya meyilli ama uyarılınca cevap veriyor; oryante, koopere.",
+        "gn_koku": "Nefeste meyvemsi (aseton) koku var.",
+        "nb_nabiz": "Nabızlar zayıf dolgunlukta, ritmik, hızlı.",
+        "bb_agiz": "Dudaklar ve dil kuru, mukozalar kuru.",
+        "gg_insp": "Göğüs simetrik. Derin ve hızlı (Kussmaul tipi) solunum var.",
+        "bt_yuzeyel": "Yaygın hafif hassasiyet var, rijidite yok.",
+        "bt_derin": "Defans ve rebound yok. Kitle saptanmadı.",
+        "cl_genel": "Cilt turgoru azalmış, cilt kuru. Döküntü, ekimoz yok."
+      },
+      "labs": {
+        "lokosit": [
+          "14.200",
+          "high"
+        ],
+        "kan_sekeri": [
+          "486",
+          "high"
+        ],
+        "hba1c": [
+          "11,8",
+          "high"
+        ],
+        "sodyum": [
+          "133",
+          "low"
+        ],
+        "potasyum": [
+          "5,4",
+          "high"
+        ],
+        "ure": [
+          "46",
+          "high"
+        ],
+        "kreatinin": [
+          "1,3",
+          "normal"
+        ],
+        "ph": [
+          "7,12",
+          "low"
+        ],
+        "pco2": [
+          "22",
+          "low"
+        ],
+        "hco3": [
+          "9",
+          "low"
+        ],
+        "laktat": [
+          "2,0",
+          "normal"
+        ],
+        "idrar_keton": [
+          "+++",
+          "high"
+        ],
+        "idrar_glukoz": [
+          "+++",
+          "high"
+        ],
+        "ekg": [
+          "Sinüs taşikardisi, 118/dk. ST-T değişikliği yok.",
+          "normal"
+        ]
+      },
+      "answer": [
+        "dka",
+        "tip1_dm",
+        "dehid_hafif"
+      ],
+      "explanation": "Tip 1 diyabetli hasta insülini bırakınca ketoasidoza girdi: yüksek glukoz, pH 7,12, HCO₃ 9, idrarda +++ keton, Kussmaul solunumu ve aseton kokusu. Kusma ve poliüriye bağlı hafif–orta dehidratasyon eşlik ediyor (taşikardi, düşük tansiyon, kuru mukoza, azalmış turgor)."
+    },
+    {
+      "id": "mi-1",
+      "patient": {
+        "name": "Hasan T.",
+        "age": 58,
+        "sex": "E",
+        "job": "Taksi şoförü"
+      },
+      "complaint": "40 dakikadır süren, göğüs ortasında baskı tarzı ağrı. Sol kola ve çeneye yayılıyor, soğuk terleme var.",
+      "look": {
+        "skin": "#CF9B72",
+        "hair": "#9A9A9A",
+        "hairStyle": "thin",
+        "mustache": true
+      },
+      "vitals": [
+        {
+          "label": "Tansiyon",
+          "value": "155/95",
+          "unit": "mmHg",
+          "flag": "high"
+        },
+        {
+          "label": "Nabız",
+          "value": "96",
+          "unit": "/dk",
+          "flag": "normal"
+        },
+        {
+          "label": "Solunum",
+          "value": "20",
+          "unit": "/dk",
+          "flag": "normal"
+        },
+        {
+          "label": "Ateş",
+          "value": "36,6",
+          "unit": "°C",
+          "flag": "normal"
+        },
+        {
+          "label": "SpO₂",
+          "value": "95",
+          "unit": "%",
+          "flag": "normal"
+        }
+      ],
+      "hr": 96,
+      "history": {
+        "ba_zaman": "40 dakika önce başladı.",
+        "ba_sekil": "Ani başladı.",
+        "siddet": "Çok şiddetli, 'göğsüme fil oturmuş gibi'.",
+        "yer": "Göğüs ortasında; sol kola ve çeneye yayılıyor.",
+        "kotulestiren": "Dinlenmekle geçmiyor.",
+        "rahatlatan": "Dil altı nitrat belirgin rahatlatmadı.",
+        "eslik": "Soğuk terleme ve hafif nefes darlığı var.",
+        "daha_once": "Efor sırasında hafif göğüs sıkışması olmuştu ama önemsememiş.",
+        "oncesinde": "Araba kullanırken başladı.",
+        "gecmis_hastalik": "10 yıldır hipertansiyon, 6 yıldır tip 2 diyabet.",
+        "ilac_surekli": "Ramipril ve metformin kullanıyor.",
+        "sigara": "Evet, günde 1 paket, yaklaşık 30 yıldır (30 paket-yıl).",
+        "meslek": "Taksi şoförü, uzun saatler oturarak çalışıyor.",
+        "soy_dm": "Hayır, yok.",
+        "soy_ht": "Annesinde yüksek tansiyon var.",
+        "soy_kkh": "Evet, babası 55 yaşında kalp krizi geçirmiş.",
+        "kilo": "Son yıllarda kilo almış.",
+        "gogus_agri": "Evet, şu an şiddetli göğüs ağrısı var.",
+        "nefes": "Hafif nefes darlığı var.",
+        "efor": "Son aylarda hızlı yürüyünce göğsünde sıkışma oluyordu.",
+        "bulanti": "Hafif bulantı var.",
+        "carpinti": "Hayır."
+      },
+      "exam": {
+        "gn_durum": "Ağrıyla huzursuz, soğuk terli; şuur açık, oryante, koopere.",
+        "gn_yapi": "Santral obezite (abdominal yağlanma) var.",
+        "nb_nabiz": "Nabızlar dolgun, ritmik.",
+        "cl_genel": "Cilt soluk, soğuk ve nemli. Döküntü, ekimoz yok.",
+        "kl_mitral": "Ritmik. S1 ve S2 doğal. Üfürüm, frotman işitilmedi. S4 duyuluyor.",
+        "gg_osk": "Solunum sesleri doğal. Ral, ronküs işitilmedi."
+      },
+      "labs": {
+        "kan_sekeri": [
+          "214",
+          "high"
+        ],
+        "hba1c": [
+          "8,9",
+          "high"
+        ],
+        "ldl": [
+          "168",
+          "high"
+        ],
+        "kolesterol": [
+          "246",
+          "high"
+        ],
+        "hdl": [
+          "34",
+          "low"
+        ],
+        "kreatinin": [
+          "1,0",
+          "normal"
+        ],
+        "troponin": [
+          "2.400",
+          "high"
+        ],
+        "ckmb": [
+          "68",
+          "high"
+        ],
+        "lokosit": [
+          "11.400",
+          "high"
+        ],
+        "ekg": [
+          "Sinüs ritmi, 96/dk. V1–V4 derivasyonlarında ST segment yükselmesi, resiprokal ST çökmeleri.",
+          "high"
+        ],
+        "akciger_grafisi": [
+          "Akciğer alanları temiz, kardiyotorasik oran normal.",
+          "normal"
+        ]
+      },
+      "answer": [
+        "stemi_on",
+        "htn_esansiyel",
+        "tip2_dm"
+      ],
+      "explanation": "Tipik anjinal ağrı, V1–V4'te ST yükselmesi ve belirgin troponin yüksekliği ön duvar STEMI'yi gösterir. Altta yatan risk faktörleri: esansiyel hipertansiyon ve tip 2 diyabet (HbA1c 8,9), sigara ve pozitif aile öyküsü."
+    },
+    {
+      "id": "uti-1",
+      "patient": {
+        "name": "Zeynep A.",
+        "age": 24,
+        "sex": "K",
+        "job": "Üniversite öğrencisi"
+      },
+      "complaint": "3 gündür idrar yaparken yanma, sık ve az miktarda idrara çıkma, alt karında ağrı.",
+      "look": {
+        "skin": "#EBC4A3",
+        "hair": "#4A2C1E",
+        "hairStyle": "long"
+      },
+      "vitals": [
+        {
+          "label": "Tansiyon",
+          "value": "112/70",
+          "unit": "mmHg",
+          "flag": "normal"
+        },
+        {
+          "label": "Nabız",
+          "value": "82",
+          "unit": "/dk",
+          "flag": "normal"
+        },
+        {
+          "label": "Solunum",
+          "value": "16",
+          "unit": "/dk",
+          "flag": "normal"
+        },
+        {
+          "label": "Ateş",
+          "value": "37,0",
+          "unit": "°C",
+          "flag": "normal"
+        },
+        {
+          "label": "SpO₂",
+          "value": "99",
+          "unit": "%",
+          "flag": "normal"
+        }
+      ],
+      "hr": 82,
+      "history": {
+        "ba_zaman": "3 gün önce başladı.",
+        "ba_sekil": "Önce hafif yanma ile başladı, giderek arttı.",
+        "siddet": "Orta şiddette, rahatsız edici.",
+        "yer": "Alt karında (kasık üstü); yana ya da sırta yayılma yok.",
+        "eslik": "Sık ve az miktarda idrara çıkma, sürekli idrar yapma hissi var.",
+        "daha_once": "Hayır, daha önce benzer şikayeti olmadı.",
+        "oncesinde": "Son günlerde gün içinde çok az su içmiş.",
+        "yasam": "Yurtta kalıyor.",
+        "ates": "Hayır, ateş ya da titreme yok.",
+        "karin_agri": "Evet, alt karında ağrı var.",
+        "poliuri": "Sık idrara çıkıyor ama her seferinde az miktarda.",
+        "dizuri": "Evet, idrar yaparken yanma var.",
+        "adet": "Adetleri düzenli. Son adet tarihi 2 hafta önce. Gebelik testi negatif.",
+        "bulanti": "Hayır, bulantı kusma yok.",
+        "kasinti": "Hayır, yok."
+      },
+      "exam": {
+        "ug_ureter": "Suprapubik bölgede hafif hassasiyet var. Üreter traseleri hassas değil.",
+        "bt_yuzeyel": "Suprapubik bölgede hafif hassasiyet var. Defans, rijidite yok.",
+        "bt_kva": "Kostovertebral açı hassasiyeti saptanmadı."
+      },
+      "labs": {
+        "lokosit": [
+          "8.900",
+          "normal"
+        ],
+        "crp": [
+          "4",
+          "normal"
+        ],
+        "kreatinin": [
+          "0,7",
+          "normal"
+        ],
+        "idrar_le": [
+          "++",
+          "high"
+        ],
+        "idrar_nitrit": [
+          "pozitif",
+          "high"
+        ],
+        "idrar_eritrosit": [
+          "5–10",
+          "high"
+        ]
+      },
+      "answer": [
+        "iye_sistit"
+      ],
+      "explanation": "Dizüri, sık idrara çıkma, suprapubik hassasiyet; ateş yok, KVA hassasiyeti yok, idrarda lökosit esteraz ve nitrit pozitif. Üst yol bulgusu olmayan genç kadında komplike olmayan sistit."
+    },
+    {
+      "id": "astim-1",
+      "patient": {
+        "name": "Elif Y.",
+        "age": 8,
+        "sex": "K",
+        "job": "İlkokul öğrencisi"
+      },
+      "informant": "anne",
+      "complaint": "Geceleri uykudan uyandıran öksürük ve hırıltılı nefes; koşunca nefes darlığı. Bu sabah belirgin kötüleşmiş.",
+      "look": {
+        "skin": "#E0B08A",
+        "hair": "#2B1D14",
+        "hairStyle": "pigtails"
+      },
+      "vitals": [
+        {
+          "label": "Tansiyon",
+          "value": "100/60",
+          "unit": "mmHg",
+          "flag": "normal"
+        },
+        {
+          "label": "Nabız",
+          "value": "124",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Solunum",
+          "value": "32",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Ateş",
+          "value": "36,8",
+          "unit": "°C",
+          "flag": "normal"
+        },
+        {
+          "label": "SpO₂",
+          "value": "92",
+          "unit": "%",
+          "flag": "low"
+        }
+      ],
+      "hr": 124,
+      "history": {
+        "ba_zaman": "Birkaç haftadır geceleri öksürüyor; bu sabah belirgin kötüleşti.",
+        "ba_sekil": "Yavaş yavaş artmış, bu sabah ani kötüleşme olmuş.",
+        "siddet": "Konuşurken cümleyi bölüyor, oyun oynayamıyor.",
+        "yer": "Göğüste, hırıltı şeklinde.",
+        "kotulestiren": "Koşunca, gece ve çimen/polen ile temasta artıyor.",
+        "rahatlatan": "Dinlenince biraz azalıyor.",
+        "eslik": "Hırıltılı solunum ve geceleri öksürük uyandırması var.",
+        "daha_once": "Evet, bahar aylarında tekrarlayan öksürük ve hışıltı atakları oluyor.",
+        "oncesinde": "Dün parkta uzun süre çimenlik alanda oynamış.",
+        "gecmis_hastalik": "Egzaması ve alerjik rinit öyküsü var.",
+        "alerji": "Bilinen ilaç alerjisi yok; polen ve çimenle temasta şikayetleri artıyor.",
+        "meslek": "İlkokul öğrencisi.",
+        "yasam": "Anne baba ve kardeşiyle birlikte yaşıyor. Evde sigara içilmiyor.",
+        "soy_diger": "Annesi astımlı.",
+        "ates": "Hayır, ateşi yok.",
+        "istah": "Bu sabah iştahsız.",
+        "nefes": "Evet, koşunca ve şu an da nefes darlığı var.",
+        "oksuruk": "Evet, özellikle geceleri kuru öksürük.",
+        "balgam": "Hayır, balgam çıkarmıyor.",
+        "dokuntu": "Dirsek içlerinde egzama lekeleri var.",
+        "kasinti": "Evet, egzama bölgelerinde kaşıntı oluyor."
+      },
+      "exam": {
+        "gn_durum": "Huzursuz, konuşurken cümleyi bölüyor; şuur açık, oryante.",
+        "bb_agiz": "Ağız içi doğal, mukozalar nemli. Siyanoz yok.",
+        "gg_insp": "Göğüs simetrik. Hızlı solunum, yardımcı solunum kasları hafif kullanılıyor.",
+        "gg_perk": "Her iki hemitoraksta hipersonor (hiperinflasyon ile uyumlu) ses alınıyor.",
+        "gg_osk": "Her iki hemitoraksta ekspiryumda yaygın wheezing (ıslık) işitiliyor. Ral işitilmedi.",
+        "cl_genel": "Dirsek içlerinde kuru, kaşıntılı egzamatöz cilt lezyonları. Döküntü başka yerde yok."
+      },
+      "labs": {
+        "lokosit": [
+          "8.200",
+          "normal"
+        ],
+        "eozinofil": [
+          "7",
+          "high"
+        ],
+        "crp": [
+          "3",
+          "normal"
+        ],
+        "pef": [
+          "55",
+          "low"
+        ],
+        "akciger_grafisi": [
+          "Hiperinflasyon var, infiltrasyon yok.",
+          "high"
+        ]
+      },
+      "answer": [
+        "astim_atak_hafif"
+      ],
+      "explanation": "Atopik zemin, mevsimsel tekrarlayan atak öyküsü, ekspiryumda yaygın wheezing, hafif yardımcı kas kullanımı, PEF %55 ve SpO₂ %92. Konuşma cümlelerle sürüyor; bu tablo hafif–orta şiddette akut atakla uyumlu (SpO₂ <%90 ve konuşamama olsaydı şiddetli olurdu)."
+    },
+    {
+      "id": "hipo-tiroid-1",
+      "patient": {
+        "name": "Ayşe D.",
+        "age": 42,
+        "sex": "K",
+        "job": "Öğretmen"
+      },
+      "complaint": "Son 3 ayda artan yorgunluk, halsizlik, 6 kg kilo alımı ve kabızlık.",
+      "look": {
+        "skin": "#E7BE9B",
+        "hair": "#5B3A29",
+        "hairStyle": "long"
+      },
+      "vitals": [
+        {
+          "label": "Tansiyon",
+          "value": "125/85",
+          "unit": "mmHg",
+          "flag": "normal"
+        },
+        {
+          "label": "Nabız",
+          "value": "54",
+          "unit": "/dk",
+          "flag": "low"
+        },
+        {
+          "label": "Solunum",
+          "value": "14",
+          "unit": "/dk",
+          "flag": "normal"
+        },
+        {
+          "label": "Ateş",
+          "value": "36,1",
+          "unit": "°C",
+          "flag": "normal"
+        },
+        {
+          "label": "SpO₂",
+          "value": "98",
+          "unit": "%",
+          "flag": "normal"
+        }
+      ],
+      "hr": 54,
+      "history": {
+        "ba_zaman": "Yaklaşık 3 aydır.",
+        "ba_sekil": "Yavaş yavaş, sinsi başladı.",
+        "siddet": "Gün içinde işe konsantre olmakta zorlanıyor, çok yoruluyor.",
+        "yer": "Yaygın, belirli bir yeri yok.",
+        "kotulestiren": "Soğuk havada daha kötü hissediyor.",
+        "eslik": "Soğuğa dayanamama, kuru cilt, saç dökülmesi, kabızlık ve kilo alımı var.",
+        "daha_once": "Hayır, daha önce böyle olmadı.",
+        "gecmis_hastalik": "Bilinen bir hastalığı yok.",
+        "meslek": "Öğretmen, aktif çalışıyor.",
+        "soy_diger": "Annesinde tiroid hastalığı var.",
+        "kilo": "Son 3 ayda iştahı artmadığı halde 6 kg almış.",
+        "halsizlik": "Evet, belirgin halsizlik ve yorgunluk var.",
+        "istah": "İştah normal ya da biraz azalmış.",
+        "boyun_sislik": "Boynunda hafif bir dolgunluk hissediyor, ağrısı yok.",
+        "yutma": "Hayır, yutma güçlüğü yok.",
+        "kabizlik": "Evet, kabızlık var.",
+        "adet": "Adetleri uzamış ve düzensiz hale geldi, kanama miktarı artmış.",
+        "uyku": "Çok uyuyor ama dinlenmiş kalkmıyor.",
+        "anksiyete": "Biraz isteksiz ve durgun hissediyor.",
+        "dokuntu": "Hayır, ama cildi kurumuş.",
+        "kasinti": "Cildi kuru olduğu için hafif kaşıntı var.",
+        "carpinti": "Hayır, çarpıntı yok; aksine nabzı yavaş, ağır hissediyor."
+      },
+      "exam": {
+        "gn_durum": "Durgun, yavaş konuşuyor; şuur açık, oryante, koopere.",
+        "gn_yapi": "Hafif kilolu.",
+        "nb_nabiz": "Nabızlar dolgun, ritmik, yavaş (bradikardik).",
+        "bb_inspeksiyon": "Yüzde hafif ödem, kaşların dış kısmında seyrekleşme.",
+        "td_insp": "Boyunda yaygın, hafif büyüme görülüyor.",
+        "td_palp": "Tiroid bezi yaygın büyümüş, ağrısız, lastik kıvamında, nodül yok.",
+        "kl_mitral": "Bradikardik, ritmik. S1 ve S2 hafif derin. Üfürüm işitilmedi.",
+        "ki_alt_odem": "Pretibiyal ödem yok.",
+        "cl_genel": "Cilt kuru ve soğuk. Kızarıklık, döküntü, ekimoz yok.",
+        "sn_refleks": "Derin tendon refleksleri normoaktif; Aşil refleksinde gevşeme fazı uzamış."
+      },
+      "labs": {
+        "tsh": [
+          "18,5",
+          "high"
+        ],
+        "st4": [
+          "0,5",
+          "low"
+        ],
+        "antitpo": [
+          "420",
+          "high"
+        ],
+        "kolesterol": [
+          "248",
+          "high"
+        ],
+        "ldl": [
+          "158",
+          "high"
+        ],
+        "hemoglobin": [
+          "12,8",
+          "normal"
+        ],
+        "kan_sekeri": [
+          "92",
+          "normal"
+        ]
+      },
+      "answer": [
+        "hipotiroidi_hashimoto"
+      ],
+      "explanation": "Yorgunluk, kilo alımı, kabızlık, soğuk intoleransı, bradikardi, kuru cilt, ağrısız yaygın guatr, uzamış refleks gevşeme fazı; TSH yüksek, sT4 düşük, anti-TPO belirgin yüksek. Primer hipotiroidinin en sık nedeni Hashimoto tiroiditidir."
+    },
+    {
+      "id": "hipoglisemi-1",
+      "patient": {
+        "name": "Fatma Ö.",
+        "age": 67,
+        "sex": "K",
+        "job": "Emekli"
+      },
+      "informant": "yakin",
+      "complaint": "Yakınları anlatıyor: sabahtan beri çok terliyor, titriyor, söylenenleri anlamıyor ve kafası karışık.",
+      "look": {
+        "skin": "#E8C3A5",
+        "hair": "#D9D9D9",
+        "hairStyle": "bun"
+      },
+      "vitals": [
+        {
+          "label": "Tansiyon",
+          "value": "135/80",
+          "unit": "mmHg",
+          "flag": "normal"
+        },
+        {
+          "label": "Nabız",
+          "value": "108",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Solunum",
+          "value": "18",
+          "unit": "/dk",
+          "flag": "normal"
+        },
+        {
+          "label": "Ateş",
+          "value": "36,4",
+          "unit": "°C",
+          "flag": "normal"
+        },
+        {
+          "label": "SpO₂",
+          "value": "97",
+          "unit": "%",
+          "flag": "normal"
+        }
+      ],
+      "hr": 108,
+      "history": {
+        "ba_zaman": "Sabahtan beri.",
+        "ba_sekil": "Kahvaltıdan sonraki saatlerde giderek kötüleşmiş.",
+        "siddet": "Kendi başına ayakta duramıyor, söylenenleri anlamıyor.",
+        "eslik": "Terleme, titreme, çarpıntı ve kafa karışıklığı var.",
+        "daha_once": "Daha önce bir iki kez 'şekerim düştü' dediği olmuş.",
+        "oncesinde": "Sabah şeker ilacını almış ama kahvaltı yapmamış; dün akşam da çok az yemiş.",
+        "gecmis_hastalik": "12 yıldır tip 2 diyabet.",
+        "ilac_surekli": "Sabahları gliklazid (sülfonilüre) kullanıyor.",
+        "ilac_alternatif": "Hayır, yeni ilaç ya da takviye kullanmıyor.",
+        "yasam": "Eşi ve kızıyla yaşıyor, kızı yardımcı oluyor.",
+        "soy_dm": "Annesinde şeker hastalığı varmış.",
+        "istah": "Dün akşamdan beri iştahı azalmış.",
+        "halsizlik": "Evet, çok halsiz.",
+        "carpinti": "Evet, çarpıntısı olmuş.",
+        "bilinc": "Kafası karışık, yakınları söylenenleri anlamadığını belirtiyor; tam bayılma olmadı.",
+        "kuvvet": "Hayır, kol ve bacaklarda güç kaybı fark edilmedi.",
+        "denge": "Titreme nedeniyle dengesiz.",
+        "anksiyete": "Çok sıkıntılı ve huzursuz görünüyor.",
+        "adet": "Menopozda.",
+        "cocuk": "Yaş nedeniyle beklentisi yok."
+      },
+      "exam": {
+        "gn_durum": "Kafası karışık, oryantasyonu bozuk, kooperasyon kısıtlı.",
+        "nb_nabiz": "Nabızlar dolgun, ritmik, hızlı.",
+        "cl_genel": "Cilt soğuk, nemli ve terli. Kızarıklık, döküntü, ekimoz yok.",
+        "ki_ust": "Ellerde tremor var. Şişlik ve hareket kısıtlılığı yok.",
+        "sn_kranial": "Kranial sinir harabiyetini düşündürecek bulgu yok.",
+        "ki_kuvvet_ust": "Kas gücü her iki tarafta tam (5/5); fokal nörolojik defisit yok.",
+        "ki_kuvvet_alt": "Kas gücü her iki tarafta tam (5/5); fokal nörolojik defisit yok."
+      },
+      "labs": {
+        "kan_sekeri": [
+          "38",
+          "low"
+        ],
+        "hba1c": [
+          "7,2",
+          "normal"
+        ],
+        "sodyum": [
+          "139",
+          "normal"
+        ],
+        "kreatinin": [
+          "1,1",
+          "normal"
+        ]
+      },
+      "answer": [
+        "hipo_ilac",
+        "tip2_dm"
+      ],
+      "explanation": "Sülfonilüre alıp öğün atlayan diyabetlide adrenerjik (terleme, tremor, taşikardi) ve nöroglikopenik (konfüzyon) belirtiler, kan şekeri 38 mg/dL ve dekstrozla düzelme: ilaca bağlı hipoglisemi. Altta yatan hastalık tip 2 diyabet."
+    },
+    {
+      "id": "pnomoni-1",
+      "patient": {
+        "name": "Mehmet Ş.",
+        "age": 71,
+        "sex": "E",
+        "job": "Emekli"
+      },
+      "complaint": "3 gündür yüksek ateş, balgamlı öksürük ve sağ yanda nefes alırken artan ağrı.",
+      "look": {
+        "skin": "#D3A582",
+        "hair": "#E3E3E3",
+        "hairStyle": "thin",
+        "mustache": true
+      },
+      "vitals": [
+        {
+          "label": "Tansiyon",
+          "value": "118/72",
+          "unit": "mmHg",
+          "flag": "normal"
+        },
+        {
+          "label": "Nabız",
+          "value": "102",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Solunum",
+          "value": "26",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Ateş",
+          "value": "39,1",
+          "unit": "°C",
+          "flag": "high"
+        },
+        {
+          "label": "SpO₂",
+          "value": "91",
+          "unit": "%",
+          "flag": "low"
+        }
+      ],
+      "hr": 102,
+      "history": {
+        "ba_zaman": "3 gün önce başladı.",
+        "ba_sekil": "Titremeyle birlikte ani ateşle başladı.",
+        "siddet": "Ateş ve ağrı nedeniyle yatalak, hareket edemiyor.",
+        "yer": "Sağ yan göğüs; nefes alırken artan batıcı ağrı.",
+        "kotulestiren": "Derin nefes ve öksürükle ağrı artıyor.",
+        "rahatlatan": "Ateş düşürücü ile ateşi kısa süre düşüyor.",
+        "eslik": "Titreme, öksürük, balgam ve nefes darlığı var.",
+        "daha_once": "Hayır, daha önce böyle zatürre geçirmedi.",
+        "gecmis_hastalik": "Bilinen hastalığı yok, düzenli doktora gitmiyor.",
+        "ilac_surekli": "Düzenli kullanılan ilaç yok.",
+        "sigara": "Evet, yaklaşık 40 yıldır günde 1 paket (40 paket-yıl).",
+        "alkol": "Hayır, kullanmıyor.",
+        "yasam": "Eşiyle yaşıyor; grip ve pnömokok aşısı olmamış.",
+        "ates": "Evet, yüksek ateş ve titreme.",
+        "halsizlik": "Evet, çok halsiz.",
+        "istah": "İştahı kapanmış.",
+        "nefes": "Evet, nefes darlığı var.",
+        "oksuruk": "Evet, balgamlı öksürük.",
+        "balgam": "Evet, paslı renkte, yapışkan balgam çıkarıyor.",
+        "gogus_agri": "Evet, sağ yanda nefes alırken artan ağrı var.",
+        "efor": "Evet, hafif eforda bile nefes darlığı var."
+      },
+      "exam": {
+        "gn_durum": "Halsiz, ateşli görünümlü; şuur açık, oryante, koopere.",
+        "ln_basboyun": "Palpe edilen lenf nodu yok.",
+        "bb_boyun": "Ense sertliği yok, juguler venöz dolgunluk yok.",
+        "gg_insp": "Göğüs simetrik. Hızlı, yüzeyel solunum; sağ tarafta solunum hareketi azalmış.",
+        "gg_ekspansiyon": "Sağ hemitoraks solunuma daha az katılıyor.",
+        "gg_fremitus": "Sağ alt zonda taktil fremitus artmış.",
+        "gg_perk": "Sağ bazalde matite (donukluk) alınıyor; diğer alanlar sonor.",
+        "gg_osk": "Sağ alt zonda bronşiyal solunum ve krepitan raller işitiliyor.",
+        "ki_alt_odem": "Pretibiyal ödem yok.",
+        "bb_agiz": "Ağız içi doğal, mukozalar hafif kuru, siyanoz yok.",
+        "cl_genel": "Cilt sıcak. Döküntü, ekimoz yok."
+      },
+      "labs": {
+        "lokosit": [
+          "17.800",
+          "high"
+        ],
+        "crp": [
+          "186",
+          "high"
+        ],
+        "prokalsitonin": [
+          "2,4",
+          "high"
+        ],
+        "kreatinin": [
+          "1,0",
+          "normal"
+        ],
+        "ure": [
+          "52",
+          "high"
+        ],
+        "akciger_grafisi": [
+          "Sağ alt lobda konsolidasyon, hava bronkogramı.",
+          "high"
+        ],
+        "ekg": [
+          "Sinüs taşikardisi, 102/dk. ST-T değişikliği yok.",
+          "normal"
+        ]
+      },
+      "answer": [
+        "pnomoni_tko_tipik"
+      ],
+      "explanation": "Titremeli yüksek ateş, paslı balgam, plöretik ağrı, sağ bazalde matite, bronşiyal solunum, krepitan ral ve lober konsolidasyon: toplum kökenli tipik (lobar) pnömoni. CRP ve prokalsitonin yüksekliği bakteriyel etkeni destekler."
+    },
+    {
+      "id": "apandisit-1",
+      "patient": {
+        "name": "Burak C.",
+        "age": 22,
+        "sex": "E",
+        "job": "Üniversite öğrencisi"
+      },
+      "complaint": "Dün gece göbek çevresinde başlayan ağrı bugün sağ alt karına yerleşti. Bulantı ve iştahsızlık var.",
+      "look": {
+        "skin": "#DDB08A",
+        "hair": "#2A1D15",
+        "hairStyle": "short",
+        "mustache": false
+      },
+      "vitals": [
+        {
+          "label": "Tansiyon",
+          "value": "120/76",
+          "unit": "mmHg",
+          "flag": "normal"
+        },
+        {
+          "label": "Nabız",
+          "value": "92",
+          "unit": "/dk",
+          "flag": "normal"
+        },
+        {
+          "label": "Solunum",
+          "value": "18",
+          "unit": "/dk",
+          "flag": "normal"
+        },
+        {
+          "label": "Ateş",
+          "value": "37,9",
+          "unit": "°C",
+          "flag": "high"
+        },
+        {
+          "label": "SpO₂",
+          "value": "99",
+          "unit": "%",
+          "flag": "normal"
+        }
+      ],
+      "hr": 92,
+      "history": {
+        "ba_zaman": "Dün gece başladı.",
+        "ba_sekil": "Önce göbek çevresinde künt ağrıyla başladı, birkaç saat içinde sağ alt karına kaydı.",
+        "siddet": "Orta-şiddetli; yürürken ve öksürürken artıyor.",
+        "yer": "Sağ alt karında.",
+        "kotulestiren": "Hareket, öksürme, arabada tümseklerde artıyor.",
+        "rahatlatan": "Dizlerini karnına çekince biraz rahatlıyor.",
+        "eslik": "Bulantı, iştahsızlık ve hafif ateş var.",
+        "oncesinde": "Dünkü akşam yemeğinden sonra başladı, kimsede benzer şikayet yok.",
+        "bulanti": "Evet, var.",
+        "kusma": "Bir kez kustu.",
+        "karin_agri": "Evet, sağ alt karında.",
+        "ates": "Hafif ateşi var.",
+        "istah": "İştahı tamamen kapanmış.",
+        "kabizlik": "Dünden beri gaz ve gaita çıkaramadı.",
+        "ishal": "Hayır."
+      },
+      "exam": {
+        "gn_durum": "Ağrılı görünümlü, karnını tutarak yavaş hareket ediyor; şuur açık, oryante, koopere.",
+        "gn_durus": "Hafif öne eğik, yavaş yürüyor.",
+        "bt_osk": "Barsak sesleri azalmış. Üfürüm işitilmedi.",
+        "bt_yuzeyel": "Sağ alt kadranda hassasiyet ve hafif kas direnci var.",
+        "bt_derin": "Sağ alt kadranda rebound (bırakma ağrısı) var, belirgin defans yok. Kitle saptanmadı.",
+        "bt_mcburney": "McBurney noktasında belirgin hassasiyet var (pozitif).",
+        "bt_murphy": "Murphy belirtisi negatif.",
+        "bt_kva": "Kostovertebral açı hassasiyeti saptanmadı.",
+        "ug_ureter": "Üreter traseleri hassas değil."
+      },
+      "labs": {
+        "lokosit": [
+          "13.800",
+          "high"
+        ],
+        "crp": [
+          "38",
+          "high"
+        ],
+        "idrar_eritrosit": [
+          "1",
+          "normal"
+        ],
+        "batin_usg": [
+          "Apendiks çapı 9 mm, kompresyonla ağrılı, komprese olmuyor; perforasyon ya da periapendiküler sıvı koleksiyonu yok.",
+          "high"
+        ]
+      },
+      "answer": [
+        "apandisit_basit"
+      ],
+      "explanation": "Periumbilikal ağrının sağ alt kadrana yer değiştirmesi, bulantı, iştahsızlık, McBurney hassasiyeti, rebound, hafif ateş ve lökositoz klasik akut apandisit tablosudur. Defans yaygın değil, USG'de perforasyon bulgusu yok: komplike olmayan apandisit."
+    },
+    {
+      "id": "anemi-1",
+      "patient": {
+        "name": "Merve T.",
+        "age": 31,
+        "sex": "K",
+        "job": "Muhasebeci"
+      },
+      "complaint": "Aylardır süren halsizlik, çabuk yorulma, merdiven çıkarken çarpıntı ve saç dökülmesi.",
+      "look": {
+        "skin": "#EBC4A3",
+        "hair": "#3B2A20",
+        "hairStyle": "bun",
+        "mustache": false
+      },
+      "vitals": [
+        {
+          "label": "Tansiyon",
+          "value": "105/65",
+          "unit": "mmHg",
+          "flag": "normal"
+        },
+        {
+          "label": "Nabız",
+          "value": "98",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Solunum",
+          "value": "16",
+          "unit": "/dk",
+          "flag": "normal"
+        },
+        {
+          "label": "Ateş",
+          "value": "36,6",
+          "unit": "°C",
+          "flag": "normal"
+        },
+        {
+          "label": "SpO₂",
+          "value": "99",
+          "unit": "%",
+          "flag": "normal"
+        }
+      ],
+      "hr": 98,
+      "history": {
+        "ba_zaman": "Yaklaşık 4–5 aydır.",
+        "ba_sekil": "Yavaş yavaş artmış.",
+        "siddet": "Öğleden sonra işte çok zorlanıyor.",
+        "kotulestiren": "Merdiven çıkmak ve eforla artıyor.",
+        "rahatlatan": "Dinlenince biraz geçiyor.",
+        "eslik": "Çarpıntı, baş dönmesi, saç dökülmesi, tırnak kırılması ve buz çiğnemek isteme var.",
+        "gecmis_hastalik": "Bilinen bir hastalığı yok.",
+        "meslek": "Muhasebeci, masa başı çalışıyor.",
+        "yasam": "Yalnız yaşıyor; öğünleri düzensiz, et ve sebze az tüketiyor.",
+        "kilo": "Kilo değişimi yok.",
+        "halsizlik": "Evet, belirgin.",
+        "istah": "Normal, ama buz ve kil kokusu yemek istiyor.",
+        "bas_donmesi": "Evet, ayağa kalkınca zaman zaman.",
+        "carpinti": "Evet, eforla.",
+        "efor": "Evet, merdiven çıkarken nefesi daralıyor.",
+        "adet": "Adetleri düzenli ama 7–8 gün sürüyor, çok kanamalı; günde 6–7 ped değiştiriyor.",
+        "dokuntu": "Hayır.",
+        "gis_kanama": "Hayır.",
+        "ishal": "Hayır.",
+        "kabizlik": "Hayır."
+      },
+      "exam": {
+        "gn_durum": "Soluk görünümlü; şuur açık, oryante, koopere.",
+        "nb_nabiz": "Nabızlar zayıf dolgunlukta, ritmik, hızlı.",
+        "bb_konjonktiva": "Konjonktivalar belirgin soluk, sklera anikterik.",
+        "bb_agiz": "Dil yüzeyi düzleşmiş (atrofik glossit), ağız köşelerinde çatlak (keilitis).",
+        "kl_mitral": "Taşikardik, ritmik. S1 ve S2 doğal. Hafif sistolik fonksiyonel üfürüm işitiliyor.",
+        "ki_el": "Tırnaklar kırılgan ve kaşık şeklinde çukurlaşmış (koilonişi), cilt soluk.",
+        "cl_genel": "Cilt soluk. Kızarıklık, döküntü, ekimoz yok."
+      },
+      "labs": {
+        "hemoglobin": [
+          "8,9",
+          "low"
+        ],
+        "hematokrit": [
+          "28",
+          "low"
+        ],
+        "mcv": [
+          "66",
+          "low"
+        ],
+        "trombosit": [
+          "480.000",
+          "high"
+        ],
+        "ferritin": [
+          "4",
+          "low"
+        ],
+        "demir": [
+          "18",
+          "low"
+        ],
+        "tdbk": [
+          "460",
+          "high"
+        ],
+        "b12": [
+          "380",
+          "normal"
+        ],
+        "retikulosit": [
+          "1,0",
+          "normal"
+        ]
+      },
+      "answer": [
+        "anemi_demir"
+      ],
+      "explanation": "Ağır adet kanaması ve yetersiz beslenme zemininde halsizlik, çarpıntı, soluk konjonktiva, koilonişi, atrofik glossit; mikrositer anemi (MCV 66), ferritin 4, düşük serum demiri ve yüksek TDBK demir eksikliği anemisini gösterir. B12 normal."
+    },
+    {
+      "id": "graves-1",
+      "patient": {
+        "name": "Selin K.",
+        "age": 29,
+        "sex": "K",
+        "job": "Grafik tasarımcı"
+      },
+      "complaint": "Son 3 ayda iştahı artmasına rağmen 8 kg kilo kaybı, çarpıntı, terleme ve el titremesi.",
+      "look": {
+        "skin": "#E7C2A3",
+        "hair": "#6A3F28",
+        "hairStyle": "long",
+        "mustache": false
+      },
+      "vitals": [
+        {
+          "label": "Tansiyon",
+          "value": "138/68",
+          "unit": "mmHg",
+          "flag": "high"
+        },
+        {
+          "label": "Nabız",
+          "value": "112",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Solunum",
+          "value": "18",
+          "unit": "/dk",
+          "flag": "normal"
+        },
+        {
+          "label": "Ateş",
+          "value": "37,2",
+          "unit": "°C",
+          "flag": "normal"
+        },
+        {
+          "label": "SpO₂",
+          "value": "99",
+          "unit": "%",
+          "flag": "normal"
+        }
+      ],
+      "hr": 112,
+      "history": {
+        "ba_zaman": "Yaklaşık 3 aydır.",
+        "ba_sekil": "Yavaş yavaş başladı.",
+        "siddet": "Sinirli, huzursuz ve uyuyamıyor.",
+        "kotulestiren": "Sıcak havada ve stresle artıyor.",
+        "eslik": "Çarpıntı, terleme, el titremesi, ishale yakın sık dışkılama, sıcağa dayanamama ve gözlerde yanma/batma var.",
+        "soy_diger": "Teyzesinde tiroid hastalığı var.",
+        "kilo": "İştahı artmış olmasına rağmen 3 ayda 8 kg vermiş.",
+        "halsizlik": "Evet, özellikle bacaklarında güçsüzlük.",
+        "istah": "Çok artmış.",
+        "ishal": "Günde 3–4 kez yumuşak dışkılama.",
+        "carpinti": "Evet, dinlenirken bile.",
+        "adet": "Adetleri seyrekleşmiş ve azalmış.",
+        "gorme": "Gözlerde batma, sulanma ve çift görme hissi var.",
+        "uyku": "Uykuya dalmakta güçlük çekiyor.",
+        "anksiyete": "Huzursuz, sinirli ve kolay ağlıyor.",
+        "kuvvet": "Merdiven çıkarken bacaklarda güçsüzlük hissediyor.",
+        "boyun_sislik": "Boynunda dolgunluk fark etmiş.",
+        "yutma": "Hayır."
+      },
+      "exam": {
+        "gn_durum": "Huzursuz, hareketli; şuur açık, oryante, koopere.",
+        "gn_yapi": "Zayıf.",
+        "nb_nabiz": "Nabızlar dolgun, ritmik, hızlı ve sıçrayıcı.",
+        "bb_inspeksiyon": "Gözlerde belirgin dışa çıkıklık (ekzoftalmi) ve üst göz kapağı retraksiyonu görülüyor.",
+        "td_insp": "Boyunda yaygın, simetrik dolgunluk görülüyor.",
+        "td_palp": "Tiroid yaygın büyümüş, yumuşak-elastik, ağrısız, nodül yok.",
+        "td_osk": "Tiroid üzerinde üfürüm (bruit) işitiliyor.",
+        "kl_mitral": "Taşikardik, ritmik. S1 belirgin. Üfürüm işitilmedi.",
+        "ki_ust": "Uzatılmış ellerde ince tremor var. Şişlik ve hareket kısıtlılığı yok.",
+        "ki_kuvvet_alt": "Proksimal kaslarda hafif güç kaybı (4+/5), kalça fleksiyonunda belirgin.",
+        "cl_genel": "Cilt sıcak, nemli ve ince. Döküntü, ekimoz yok.",
+        "sn_refleks": "Derin tendon refleksleri canlı."
+      },
+      "labs": {
+        "tsh": [
+          "<0,01",
+          "low"
+        ],
+        "st4": [
+          "3,4",
+          "high"
+        ],
+        "st3": [
+          "9,8",
+          "high"
+        ],
+        "trab": [
+          "14",
+          "high"
+        ],
+        "antitpo": [
+          "180",
+          "high"
+        ],
+        "kolesterol": [
+          "128",
+          "low"
+        ],
+        "kan_sekeri": [
+          "104",
+          "normal"
+        ],
+        "ekg": [
+          "Sinüs taşikardisi, 112/dk. ST-T değişikliği yok.",
+          "normal"
+        ]
+      },
+      "answer": [
+        "graves"
+      ],
+      "explanation": "Kilo kaybı, çarpıntı, ısı intoleransı, tremor, yaygın ve üfürümlü guatr, ekzoftalmi; TSH baskılı, sT4/sT3 yüksek ve TRAb pozitif. Ekzoftalmi ve TRAb pozitifliği Graves hastalığını ayırt ettirir."
+    },
+    {
+      "id": "ky-1",
+      "patient": {
+        "name": "Ömer Y.",
+        "age": 74,
+        "sex": "E",
+        "job": "Emekli çiftçi"
+      },
+      "complaint": "Son iki haftada artan nefes darlığı, geceleri yastıkla uyuyamama ve bacaklarda şişlik.",
+      "look": {
+        "skin": "#C99D78",
+        "hair": "#DADADA",
+        "hairStyle": "thin",
+        "mustache": true
+      },
+      "vitals": [
+        {
+          "label": "Tansiyon",
+          "value": "150/90",
+          "unit": "mmHg",
+          "flag": "high"
+        },
+        {
+          "label": "Nabız",
+          "value": "98",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Solunum",
+          "value": "24",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Ateş",
+          "value": "36,7",
+          "unit": "°C",
+          "flag": "normal"
+        },
+        {
+          "label": "SpO₂",
+          "value": "90",
+          "unit": "%",
+          "flag": "low"
+        }
+      ],
+      "hr": 98,
+      "history": {
+        "ba_zaman": "2 hafta önce başladı, son 3 günde belirgin kötüleşti.",
+        "ba_sekil": "Yavaş yavaş arttı.",
+        "siddet": "Birkaç adım yürüyünce duraklıyor.",
+        "yer": "Göğüste, nefes darlığı şeklinde.",
+        "kotulestiren": "Yatınca ve eforla artıyor.",
+        "rahatlatan": "Oturunca ve yastığı yükseltince rahatlıyor.",
+        "eslik": "Bacaklarda şişlik, gece nefes darlığıyla uyanma, kuru öksürük ve kilo artışı var.",
+        "oncesinde": "Son bir haftadır tuzlu yiyecek tüketmiş ve ilaçlarını düzensiz almış.",
+        "gecmis_hastalik": "8 yıl önce kalp krizi geçirmiş, hipertansiyonu var.",
+        "yatis": "Kalp krizi nedeniyle yatmış, stent takılmış.",
+        "ameliyat": "Hayır, ameliyat öyküsü yok (stent işlemi dışında).",
+        "ilac_surekli": "Aspirin, metoprolol ve ramipril kullanıyor, son haftalarda düzensiz.",
+        "sigara": "Eskiden içiyormuş, 10 yıl önce bırakmış (40 paket-yıl).",
+        "soy_kkh": "Evet, ağabeyi kalp krizinden kaybedilmiş.",
+        "kilo": "Son 2 haftada 4 kg almış.",
+        "halsizlik": "Evet, çok halsiz.",
+        "nefes": "Evet, hafif eforda bile.",
+        "oksuruk": "Evet, özellikle geceleri kuru.",
+        "gogus_agri": "Hayır.",
+        "carpinti": "Ara sıra.",
+        "efor": "Evet, birkaç adımda nefesi daralıyor.",
+        "apne": "Geceleri nefes darlığıyla uyanıyor, 3 yastıkla yatıyor.",
+        "nokturi": "Evet, geceleri 3–4 kez kalkıyor.",
+        "eklem_sislik": "Bacaklarında şişlik var."
+      },
+      "exam": {
+        "gn_durum": "Dispneik, oturur pozisyonda; şuur açık, oryante, koopere.",
+        "nb_nabiz": "Nabızlar zayıf dolgunlukta, ritmik, hızlı.",
+        "bb_boyun": "Ense sertliği yok. Juguler venöz dolgunluk belirgin (45° pozisyonda).",
+        "kl_palp": "Kalp tepe atımı 6. interkostal aralıkta, ön aksiller çizgiye doğru kaymış. Tril yok.",
+        "kl_mitral": "Ritmik, taşikardik. S1 ve S2 doğal. S3 galopu duyuluyor. Hafif apikal pansistolik üfürüm var.",
+        "gg_insp": "Göğüs simetrik. Solunum hızlı, yardımcı solunum kasları kullanılıyor.",
+        "gg_perk": "Her iki bazalde matite (plevral sıvıyla uyumlu).",
+        "gg_osk": "Her iki akciğerde bazallerde inspiryum sonu ince ral işitiliyor.",
+        "bt_derin": "Karaciğer 3 cm ele geliyor, hassas. Defans ve rebound yok.",
+        "bt_perk_asit": "Asit bulgusu yok.",
+        "ki_alt_odem": "Her iki bacakta diz altına kadar çukurlaşan (2+) pretibiyal ödem var.",
+        "cl_genel": "Cilt soğuk, hafif siyanotik. Döküntü, ekimoz yok."
+      },
+      "labs": {
+        "ntprobnp": [
+          "5.200",
+          "high"
+        ],
+        "kreatinin": [
+          "1,4",
+          "high"
+        ],
+        "ure": [
+          "58",
+          "high"
+        ],
+        "sodyum": [
+          "133",
+          "low"
+        ],
+        "potasyum": [
+          "4,6",
+          "normal"
+        ],
+        "troponin": [
+          "12",
+          "normal"
+        ],
+        "hemoglobin": [
+          "12,1",
+          "low"
+        ],
+        "kan_sekeri": [
+          "112",
+          "normal"
+        ],
+        "ekg": [
+          "Sinüs taşikardisi, 98/dk. V1–V4'te Q dalgaları (eski anteriyor enfarktüs), akut ST-T değişikliği yok.",
+          "high"
+        ],
+        "akciger_grafisi": [
+          "Kardiyomegali, pulmoner vasküler dolgunluk, bilateral kostofrenik sinüslerde plevral sıvı.",
+          "high"
+        ]
+      },
+      "answer": [
+        "ky_akut"
+      ],
+      "explanation": "Eski enfarktüs zemininde ilaç ve tuz uyumsuzluğuyla gelişen ortopne, PND, ödem, jugüler dolgunluk, S3, bibazal ral ve plevral efüzyon; NT-proBNP çok yüksek, grafide kardiyomegali ve pulmoner konjesyon: akut dekompanse kalp yetmezliği. Troponin yüksek değil, EKG'de akut iskemi yok."
+    },
+    {
+      "id": "koah-1",
+      "patient": {
+        "name": "Ramazan A.",
+        "age": 66,
+        "sex": "E",
+        "job": "Emekli inşaat işçisi"
+      },
+      "complaint": "Yıllardır olan öksürüğü 4 gündür arttı, yeşil renkli balgam çıkarıyor ve nefes darlığı ağırlaştı.",
+      "look": {
+        "skin": "#C99671",
+        "hair": "#BFBFBF",
+        "hairStyle": "thin",
+        "mustache": false
+      },
+      "vitals": [
+        {
+          "label": "Tansiyon",
+          "value": "142/86",
+          "unit": "mmHg",
+          "flag": "high"
+        },
+        {
+          "label": "Nabız",
+          "value": "104",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Solunum",
+          "value": "26",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Ateş",
+          "value": "37,6",
+          "unit": "°C",
+          "flag": "normal"
+        },
+        {
+          "label": "SpO₂",
+          "value": "88",
+          "unit": "%",
+          "flag": "low"
+        }
+      ],
+      "hr": 104,
+      "history": {
+        "ba_zaman": "4 gün önce kötüleşti; öncesinde yıllardır öksürüğü var.",
+        "ba_sekil": "Soğuk algınlığı sonrası giderek ağırlaştı.",
+        "siddet": "Birkaç adım yürümekte zorlanıyor, konuşurken nefesi daralıyor.",
+        "kotulestiren": "Eforla ve soğuk havada artıyor.",
+        "rahatlatan": "İnhaler biraz rahatlatıyor.",
+        "eslik": "Yeşil balgam, hışıltı ve hafif ateş var.",
+        "daha_once": "Evet, geçen kış da benzer şekilde ağırlaşmış ve hastanede yatmış.",
+        "oncesinde": "Bir hafta önce nezle olmuş.",
+        "gecmis_hastalik": "Doktor KOAH demiş, düzenli takip yok.",
+        "yatis": "Geçen kış nefes darlığı nedeniyle yatmış.",
+        "ilac_surekli": "Düzensiz kullandığı bir inhaler var.",
+        "sigara": "Evet, 50 yıldır günde 1 paket (50 paket-yıl).",
+        "meslek": "Emekli inşaat işçisi, uzun yıllar toz ve çimento ile çalışmış.",
+        "kilo": "Son yıllarda zayıflamış.",
+        "ates": "Hafif ateşi olmuş.",
+        "halsizlik": "Evet.",
+        "nefes": "Evet, hafif eforda bile.",
+        "oksuruk": "Evet, sabahları belirgin, son günlerde arttı.",
+        "balgam": "Evet, bol, yeşil-sarı renkli balgam.",
+        "efor": "Evet, birkaç adımda duraklıyor.",
+        "uyku": "Nefes darlığı nedeniyle bölünüyor."
+      },
+      "exam": {
+        "gn_durum": "Dispneik, dudak büzerek soluyor; şuur açık, oryante, koopere.",
+        "gn_yapi": "Zayıf, boynunda yardımcı solunum kasları belirgin.",
+        "bb_agiz": "Dudaklarda hafif siyanoz, ağız içi doğal.",
+        "gg_insp": "Göğüs ön-arka çapı artmış (fıçı göğüs), solunum hızlı, ekspiryum uzamış.",
+        "gg_ekspansiyon": "Her iki hemitoraks solunuma azalmış ve eşit katılıyor.",
+        "gg_fremitus": "Taktil fremitus her iki tarafta azalmış.",
+        "gg_perk": "Her iki hemitoraksta hipersonor ses alınıyor; karaciğer matitesi aşağıya inmiş.",
+        "gg_osk": "Solunum sesleri azalmış, ekspiryum uzamış, yaygın wheezing ve ronküs işitiliyor.",
+        "ki_el": "Parmaklarda sigara lekesi, çomak parmak yok.",
+        "ki_alt_odem": "Pretibiyal ödem yok."
+      },
+      "labs": {
+        "lokosit": [
+          "12.400",
+          "high"
+        ],
+        "crp": [
+          "42",
+          "high"
+        ],
+        "hemoglobin": [
+          "15,6",
+          "normal"
+        ],
+        "ph": [
+          "7,33",
+          "low"
+        ],
+        "pco2": [
+          "58",
+          "high"
+        ],
+        "hco3": [
+          "30",
+          "high"
+        ],
+        "akciger_grafisi": [
+          "Hiperinflasyon, diyafram düzleşmesi; yeni infiltrasyon yok.",
+          "high"
+        ],
+        "ekg": [
+          "Sinüs taşikardisi, 104/dk. P pulmonale. Akut ST-T değişikliği yok.",
+          "normal"
+        ]
+      },
+      "answer": [
+        "koah_alevlenme"
+      ],
+      "explanation": "Uzun süreli sigara öyküsü, fıçı göğüs, uzamış ekspiryum ve bilinen KOAH zemininde 4 günde artan dispne ve pürülan balgam (enfektif alevlenme). Kan gazında respiratuvar asidoz ve hiperkapni, grafide yeni infiltrasyon olmaması pnömoniyi dışlatır."
+    },
+    {
+      "id": "menenjit-1",
+      "patient": {
+        "name": "Kerem D.",
+        "age": 20,
+        "sex": "E",
+        "job": "Üniversite öğrencisi"
+      },
+      "complaint": "Dünden beri yüksek ateş, çok şiddetli baş ağrısı, kusma ve ışıktan rahatsız olma. Boynunu eğemiyor.",
+      "look": {
+        "skin": "#DDB088",
+        "hair": "#1F1713",
+        "hairStyle": "short",
+        "mustache": false
+      },
+      "vitals": [
+        {
+          "label": "Tansiyon",
+          "value": "108/62",
+          "unit": "mmHg",
+          "flag": "normal"
+        },
+        {
+          "label": "Nabız",
+          "value": "116",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Solunum",
+          "value": "22",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Ateş",
+          "value": "39,6",
+          "unit": "°C",
+          "flag": "high"
+        },
+        {
+          "label": "SpO₂",
+          "value": "97",
+          "unit": "%",
+          "flag": "normal"
+        }
+      ],
+      "hr": 116,
+      "history": {
+        "ba_zaman": "Dün akşam başladı.",
+        "ba_sekil": "Ateş ve titremeyle ani başladı, birkaç saatte baş ağrısı eklendi.",
+        "siddet": "Çok şiddetli, 'kafam patlayacak'.",
+        "yer": "Tüm kafada, ensesine doğru.",
+        "kotulestiren": "Işık, ses ve boynu eğmekle artıyor.",
+        "rahatlatan": "Karanlıkta sessizce yatınca biraz azalıyor.",
+        "eslik": "Ateş, bulantı, kusma, ışıktan rahatsız olma ve boyun sertliği var.",
+        "oncesinde": "Yurtta çok kalabalık ortamda kalıyor; birkaç gün önce hafif boğaz ağrısı olmuş.",
+        "gecmis_hastalik": "Bilinen bir hastalığı yok.",
+        "yasam": "Yurtta, 4 kişilik odada kalıyor.",
+        "soy_diger": "Hayır, yok.",
+        "ates": "Evet, yüksek ateş ve titreme.",
+        "halsizlik": "Evet, çok halsiz.",
+        "istah": "Yemek yiyemiyor.",
+        "bas_agri": "Evet, çok şiddetli.",
+        "gorme": "Işığa karşı aşırı duyarlı.",
+        "boyun_sislik": "Şişlik yok ama boynu sert.",
+        "bulanti": "Evet, var.",
+        "kusma": "Evet, birkaç kez kustu, kusmayla baş ağrısı rahatlamıyor.",
+        "bilinc": "Bayılma olmadı ama uykulu.",
+        "uyku": "Çok uykulu.",
+        "dokuntu": "Gövdesinde ve bacaklarında morumsu lekeler çıktı.",
+        "kasinti": "Hayır."
+      },
+      "exam": {
+        "gn_durum": "Ağır hasta görünümlü, uykulu ama uyarılınca cevap veriyor; yer ve zaman oryantasyonu hafif bozuk.",
+        "nb_nabiz": "Nabızlar dolgun, ritmik, hızlı.",
+        "bb_boyun": "Ense sertliği belirgin; Kernig ve Brudzinski belirtileri pozitif. Juguler venöz dolgunluk yok.",
+        "sn_kranial": "Işık korkusu (fotofobi) var, kranial sinir harabiyeti düşündürecek bulgu yok.",
+        "sn_refleks": "Derin tendon refleksleri normoaktif.",
+        "ki_kuvvet_ust": "Kas gücü her iki tarafta tam (5/5); fokal defisit yok.",
+        "ki_kuvvet_alt": "Kas gücü her iki tarafta tam (5/5); fokal defisit yok.",
+        "cl_genel": "Gövde ve alt ekstremitelerde basmakla solmayan, morumsu peteşi ve purpurik döküntüler var."
+      },
+      "labs": {
+        "lokosit": [
+          "21.400",
+          "high"
+        ],
+        "crp": [
+          "210",
+          "high"
+        ],
+        "prokalsitonin": [
+          "12",
+          "high"
+        ],
+        "trombosit": [
+          "98.000",
+          "low"
+        ],
+        "kan_sekeri": [
+          "102",
+          "normal"
+        ],
+        "laktat": [
+          "3,1",
+          "high"
+        ],
+        "bos": [
+          "Bulanık görünümlü. Lökosit 2.400/µL (%90 nötrofil), protein 280 mg/dL (yüksek), BOS glukozu 18 mg/dL (kan şekerine oranı <0,2).",
+          "high"
+        ]
+      },
+      "answer": [
+        "menenjit_bakteriyel"
+      ],
+      "explanation": "Ani yüksek ateş, şiddetli baş ağrısı, ense sertliği, Kernig/Brudzinski pozitifliği, bilinç bulanıklığı ve peteşiyal döküntü; yurt gibi kalabalık ortam meningokok menenjitini düşündürür. BOS'ta nötrofil hakimiyetli pleositoz, yüksek protein, çok düşük glukoz ile bakteriyel menenjit doğrulanır. Acil tedavi gerektirir."
+    },
+    {
+      "id": "pe-1",
+      "patient": {
+        "name": "Gizem Ş.",
+        "age": 34,
+        "sex": "K",
+        "job": "Ofis çalışanı"
+      },
+      "complaint": "Uzun bir uçuştan döndükten iki gün sonra ani başlayan nefes darlığı, derin nefeste artan göğüs ağrısı ve sol baldırda şişlik.",
+      "look": {
+        "skin": "#EBC9AB",
+        "hair": "#4B3326",
+        "hairStyle": "long",
+        "mustache": false
+      },
+      "vitals": [
+        {
+          "label": "Tansiyon",
+          "value": "118/76",
+          "unit": "mmHg",
+          "flag": "normal"
+        },
+        {
+          "label": "Nabız",
+          "value": "112",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Solunum",
+          "value": "24",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Ateş",
+          "value": "36,9",
+          "unit": "°C",
+          "flag": "normal"
+        },
+        {
+          "label": "SpO₂",
+          "value": "91",
+          "unit": "%",
+          "flag": "low"
+        }
+      ],
+      "hr": 112,
+      "history": {
+        "ba_zaman": "Bu sabah başladı.",
+        "ba_sekil": "Ani başladı.",
+        "siddet": "Orta-şiddetli; derin nefes alamıyor.",
+        "yer": "Sağ yan göğüste, nefes alırken batıcı ağrı.",
+        "kotulestiren": "Derin nefes ve öksürükle artıyor.",
+        "rahatlatan": "Sakin nefes alınca biraz azalıyor.",
+        "eslik": "Nefes darlığı, çarpıntı, hafif kanlı balgam ve sol baldırda şişlik/ağrı var.",
+        "oncesinde": "10 saatlik uçuştan 2 gün önce dönmüş, uçuşta çok az hareket etmiş.",
+        "gecmis_hastalik": "Bilinen bir hastalığı yok.",
+        "ilac_surekli": "Doğum kontrol hapı kullanıyor.",
+        "sigara": "Evet, günde yarım paket.",
+        "soy_diger": "Annesinde bacak toplardamarında pıhtı öyküsü var.",
+        "ates": "Hayır, ateşi yok.",
+        "nefes": "Evet, ani başladı.",
+        "oksuruk": "Hafif kuru öksürük.",
+        "balgam": "Birkaç kez kanlı çizgili balgam çıkardı.",
+        "gogus_agri": "Evet, nefesle artan.",
+        "carpinti": "Evet.",
+        "bilinc": "Hayır, bayılma olmadı.",
+        "eklem_sislik": "Sol baldırında şişlik ve ağrı var.",
+        "adet": "Adetleri düzenli."
+      },
+      "exam": {
+        "gn_durum": "Dispneik ve endişeli; şuur açık, oryante, koopere.",
+        "nb_nabiz": "Nabızlar dolgun, ritmik, hızlı.",
+        "gg_insp": "Göğüs simetrik, solunum hızlı ve yüzeyel.",
+        "gg_osk": "Solunum sesleri doğal. Ral, ronküs işitilmedi; sağ bazalde hafif plevra sürtünmesi duyulabiliyor.",
+        "kl_mitral": "Taşikardik, ritmik. S1 ve S2 doğal; pulmoner komponent (P2) vurgulu. Üfürüm işitilmedi.",
+        "ki_alt_odem": "Sol bacakta baldırdan ayak bileğine kadar asimetrik ödem var, sağ normal.",
+        "ki_homans": "Sol baldırda hassasiyet var, Homans pozitif.",
+        "bb_boyun": "Ense sertliği yok, juguler venöz dolgunluk yok."
+      },
+      "labs": {
+        "ddimer": [
+          "3.400",
+          "high"
+        ],
+        "troponin": [
+          "28",
+          "high"
+        ],
+        "ph": [
+          "7,46",
+          "high"
+        ],
+        "pco2": [
+          "31",
+          "low"
+        ],
+        "hco3": [
+          "22",
+          "normal"
+        ],
+        "lokosit": [
+          "10.800",
+          "high"
+        ],
+        "ekg": [
+          "Sinüs taşikardisi, 112/dk. S1Q3T3 paterni, V1–V3'te T negatifliği.",
+          "high"
+        ],
+        "akciger_grafisi": [
+          "Akciğer alanları temiz, kardiyotorasik oran normal.",
+          "normal"
+        ],
+        "bt_anjiyo": [
+          "Sağ alt lob ve sol alt lob segmenter pulmoner arterlerinde dolum defektleri (pulmoner emboli).",
+          "high"
+        ]
+      },
+      "answer": [
+        "pe_diger"
+      ],
+      "explanation": "Uzun uçuş ve oral kontraseptif gibi risk faktörleri, ani dispne, plöretik ağrı, hemoptizi, asimetrik sol bacak ödemi ve taşikardi; D-dimer yüksek, EKG'de S1Q3T3 ve BT anjiyografide segmenter dolum defektleri. Hemodinamisi stabil (tansiyon normal) olduğundan yüksek riskli değil, orta/düşük riskli pulmoner emboli."
+    },
+    {
+      "id": "piyelo-1",
+      "patient": {
+        "name": "Aysel N.",
+        "age": 35,
+        "sex": "K",
+        "job": "Kasiyer"
+      },
+      "complaint": "İki gündür idrar yaparken yanma, dün akşamdan beri titremeyle gelen yüksek ateş ve sağ böğründe ağrı.",
+      "look": {
+        "skin": "#E4B995",
+        "hair": "#2E2018",
+        "hairStyle": "bun",
+        "mustache": false
+      },
+      "vitals": [
+        {
+          "label": "Tansiyon",
+          "value": "112/70",
+          "unit": "mmHg",
+          "flag": "normal"
+        },
+        {
+          "label": "Nabız",
+          "value": "104",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Solunum",
+          "value": "20",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Ateş",
+          "value": "39,2",
+          "unit": "°C",
+          "flag": "high"
+        },
+        {
+          "label": "SpO₂",
+          "value": "98",
+          "unit": "%",
+          "flag": "normal"
+        }
+      ],
+      "hr": 104,
+      "history": {
+        "ba_zaman": "İdrar yanması 2 gün önce, ateş dün akşam başladı.",
+        "ba_sekil": "Önce idrarda yanmayla başladı, sonra ateş ve yan ağrısı eklendi.",
+        "siddet": "Ağrı orta şiddette, titremeli ateş çok rahatsız edici.",
+        "yer": "Sağ böğür ve bele doğru.",
+        "kotulestiren": "Hareketle artıyor.",
+        "eslik": "Ateş, titreme, bulantı, sık idrara çıkma ve idrarda bulanıklık var.",
+        "daha_once": "Daha önce de birkaç kez sistit geçirmiş, bu kez tedavi almamış.",
+        "oncesinde": "İdrar yanması başlayınca su içmeyi azaltmış, tedavi olmamış.",
+        "gecmis_hastalik": "Tekrarlayan idrar yolu enfeksiyonu dışında bilinen hastalık yok.",
+        "ates": "Evet, 39 dereceye kadar çıkmış, titremeli.",
+        "halsizlik": "Evet.",
+        "istah": "İştahı azalmış.",
+        "bulanti": "Evet, var.",
+        "kusma": "Hayır.",
+        "karin_agri": "Hayır, ağrı sağ böğründe.",
+        "poliuri": "Sık ve az miktarda.",
+        "dizuri": "Evet, yanma var.",
+        "adet": "Adetleri düzenli, son adet 10 gün önce, gebelik testi negatif.",
+        "eklem_agri": "Hayır."
+      },
+      "exam": {
+        "gn_durum": "Ateşli, halsiz görünümlü; şuur açık, oryante, koopere.",
+        "bt_yuzeyel": "Suprapubik bölgede hafif hassasiyet var. Defans, rijidite yok.",
+        "bt_bobrek": "Sağ böbrek bölgesinde derin palpasyonla hassasiyet var.",
+        "bt_kva": "Sağ kostovertebral açıda belirgin hassasiyet (Giordano belirtisi pozitif).",
+        "ug_ureter": "Suprapubik bölgede hafif hassasiyet var. Üreter traseleri hassas değil.",
+        "cl_genel": "Cilt sıcak. Kızarıklık, döküntü, ekimoz yok."
+      },
+      "labs": {
+        "lokosit": [
+          "16.800",
+          "high"
+        ],
+        "crp": [
+          "124",
+          "high"
+        ],
+        "prokalsitonin": [
+          "1,6",
+          "high"
+        ],
+        "kreatinin": [
+          "0,9",
+          "normal"
+        ],
+        "idrar_le": [
+          "+++",
+          "high"
+        ],
+        "idrar_nitrit": [
+          "pozitif",
+          "high"
+        ],
+        "idrar_eritrosit": [
+          "10–20",
+          "high"
+        ],
+        "idrar_protein": [
+          "+",
+          "high"
+        ],
+        "batin_usg": [
+          "Sağ böbrekte hafif hidronefroz yok; korteks ekojenitesi artmış, taş saptanmadı.",
+          "high"
+        ]
+      },
+      "answer": [
+        "iye_piyelonefrit"
+      ],
+      "explanation": "Sistit semptomlarına ek olarak yüksek ateş, titreme, sağ yan ağrısı ve pozitif Giordano belirtisi üst idrar yolu tutulumunu gösterir. Lökositoz, yüksek CRP/prokalsitonin ve piyüri-nitrit pozitifliği ile akut piyelonefrit."
+    },
+    {
+      "id": "nstemi-1",
+      "patient": {
+        "name": "Nihat B.",
+        "age": 63,
+        "sex": "E",
+        "job": "Esnaf"
+      },
+      "complaint": "Dün akşamdan beri üç kez tekrarlayan, bu sabah dinlenirken de gelen göğüste sıkışma ve sol kola yayılan ağrı.",
+      "look": {
+        "skin": "#D2A17A",
+        "hair": "#8E8E8E",
+        "hairStyle": "thin",
+        "mustache": true
+      },
+      "vitals": [
+        {
+          "label": "Tansiyon",
+          "value": "148/88",
+          "unit": "mmHg",
+          "flag": "high"
+        },
+        {
+          "label": "Nabız",
+          "value": "84",
+          "unit": "/dk",
+          "flag": "normal"
+        },
+        {
+          "label": "Solunum",
+          "value": "18",
+          "unit": "/dk",
+          "flag": "normal"
+        },
+        {
+          "label": "Ateş",
+          "value": "36,7",
+          "unit": "°C",
+          "flag": "normal"
+        },
+        {
+          "label": "SpO₂",
+          "value": "96",
+          "unit": "%",
+          "flag": "normal"
+        }
+      ],
+      "hr": 84,
+      "history": {
+        "ba_zaman": "Dün akşam başladı; en son yarım saat önce.",
+        "ba_sekil": "Önce eforla geliyordu, bu sabah dinlenirken de geldi.",
+        "siddet": "Orta-şiddetli, baskı tarzı.",
+        "yer": "Göğüs ortasında, sol kola yayılıyor.",
+        "kotulestiren": "Eforla artıyor.",
+        "rahatlatan": "Dil altı nitrat ağrıyı bir süre geçirdi.",
+        "eslik": "Hafif terleme ve nefes darlığı var.",
+        "daha_once": "Son bir aydır eforla benzer ağrıları oluyormuş.",
+        "gecmis_hastalik": "Hipertansiyon ve yüksek kolesterol.",
+        "ilac_surekli": "Amlodipin kullanıyor; kolesterol ilacını bırakmış.",
+        "sigara": "Evet, günde 1 paket, 35 yıldır.",
+        "soy_kkh": "Evet, ağabeyi 50'sinde kalp krizi geçirmiş.",
+        "soy_ht": "Evet, annesinde yüksek tansiyon var.",
+        "gogus_agri": "Evet.",
+        "nefes": "Hafif nefes darlığı var.",
+        "bulanti": "Hafif.",
+        "efor": "Son bir aydır eforla göğüs sıkışması oluyor."
+      },
+      "exam": {
+        "gn_durum": "Ağrısı geçmiş ama endişeli; şuur açık, oryante, koopere.",
+        "gn_yapi": "Santral obezite var.",
+        "nb_nabiz": "Nabızlar dolgun, ritmik.",
+        "kl_mitral": "Ritmik. S1 ve S2 doğal. Üfürüm, frotman işitilmedi.",
+        "gg_osk": "Solunum sesleri doğal. Ral, ronküs işitilmedi."
+      },
+      "labs": {
+        "troponin": [
+          "180",
+          "high"
+        ],
+        "ckmb": [
+          "32",
+          "high"
+        ],
+        "ldl": [
+          "172",
+          "high"
+        ],
+        "kolesterol": [
+          "250",
+          "high"
+        ],
+        "kreatinin": [
+          "1,0",
+          "normal"
+        ],
+        "kan_sekeri": [
+          "108",
+          "normal"
+        ],
+        "ekg": [
+          "Sinüs ritmi, 84/dk. V4–V6 ve DII, DIII, aVF derivasyonlarında ST çökmesi ve T negatifliği; ST yükselmesi yok.",
+          "high"
+        ]
+      },
+      "answer": [
+        "nstemi",
+        "htn_esansiyel"
+      ],
+      "explanation": "Eforla gelen, son ataklarda istirahatte de gelen tipik anjinal ağrı, EKG'de ST çökmesi ve T negatifliği (ST yükselmesi yok) ve troponin pozitifliği ST yükselmesiz miyokard enfarktüsünü gösterir (troponin negatif olsaydı kararsız anjina). Zeminde esansiyel hipertansiyon var."
+    },
+    {
+      "id": "hhd-1",
+      "patient": {
+        "name": "Süleyman K.",
+        "age": 72,
+        "sex": "E",
+        "job": "Emekli memur"
+      },
+      "complaint": "Yakınları anlatıyor: bir haftadır çok su içiyor ve sık idrara çıkıyor, son iki gündür uykuya meyilli, kafası karışık.",
+      "look": {
+        "skin": "#D0A582",
+        "hair": "#E0E0E0",
+        "hairStyle": "thin",
+        "mustache": false
+      },
+      "informant": "yakin",
+      "vitals": [
+        {
+          "label": "Tansiyon",
+          "value": "96/58",
+          "unit": "mmHg",
+          "flag": "low"
+        },
+        {
+          "label": "Nabız",
+          "value": "112",
+          "unit": "/dk",
+          "flag": "high"
+        },
+        {
+          "label": "Solunum",
+          "value": "20",
+          "unit": "/dk",
+          "flag": "normal"
+        },
+        {
+          "label": "Ateş",
+          "value": "37,4",
+          "unit": "°C",
+          "flag": "normal"
+        },
+        {
+          "label": "SpO₂",
+          "value": "96",
+          "unit": "%",
+          "flag": "normal"
+        }
+      ],
+      "hr": 112,
+      "history": {
+        "ba_zaman": "Bir haftadır; son 2 gündür bilinci bulanık.",
+        "ba_sekil": "Giderek kötüleşti.",
+        "siddet": "Kendi başına kalkamıyor, soruları geç cevaplıyor.",
+        "eslik": "Çok su içme, sık idrara çıkma, halsizlik ve kilo kaybı var.",
+        "oncesinde": "10 gün önce idrar yolu enfeksiyonu için antibiyotik almış, son günlerde iştahsız.",
+        "gecmis_hastalik": "15 yıldır tip 2 diyabet.",
+        "ilac_surekli": "Metformin ve glimepirid kullanıyor; son bir haftadır ilaçlarını düzensiz almış.",
+        "yasam": "Eşiyle yaşıyor; eşi bakıyor.",
+        "kilo": "Son haftalarda belirgin kilo vermiş.",
+        "ates": "Hafif ateşi olmuş.",
+        "halsizlik": "Evet, çok halsiz.",
+        "istah": "İştahsız.",
+        "bulanti": "Hayır.",
+        "kusma": "Hayır.",
+        "poliuri": "Evet, çok idrara çıkıyor.",
+        "nokturi": "Evet.",
+        "bilinc": "Uykulu, kafası karışık.",
+        "uyku": "Gün boyu uykulu.",
+        "kuvvet": "Hayır, kol bacaklarında güç kaybı fark edilmedi.",
+        "nefes": "Hayır."
+      },
+      "exam": {
+        "gn_durum": "Uykulu, uyarılınca cevap veriyor, oryantasyonu bozuk; kooperasyon kısıtlı.",
+        "gn_koku": "Nefeste aseton kokusu yok.",
+        "nb_nabiz": "Nabızlar zayıf dolgunlukta, ritmik, hızlı.",
+        "bb_agiz": "Dil ve mukozalar çok kuru, gözler çökük.",
+        "gg_insp": "Göğüs simetrik. Solunum hızlı ama derin değil (Kussmaul değil).",
+        "bt_yuzeyel": "Hassasiyet ve rijidite yok.",
+        "cl_genel": "Cilt turgoru belirgin azalmış, cilt kuru.",
+        "sn_kranial": "Kranial sinir harabiyetini düşündürecek bulgu yok.",
+        "ki_kuvvet_ust": "Kooperasyon kısıtlı; belirgin asimetrik güç kaybı yok.",
+        "ki_kuvvet_alt": "Kooperasyon kısıtlı; belirgin asimetrik güç kaybı yok."
+      },
+      "labs": {
+        "kan_sekeri": [
+          "820",
+          "high"
+        ],
+        "hba1c": [
+          "13,2",
+          "high"
+        ],
+        "osmolalite": [
+          "372",
+          "high"
+        ],
+        "sodyum": [
+          "141",
+          "normal"
+        ],
+        "potasyum": [
+          "4,9",
+          "normal"
+        ],
+        "ure": [
+          "96",
+          "high"
+        ],
+        "kreatinin": [
+          "2,1",
+          "high"
+        ],
+        "ph": [
+          "7,36",
+          "normal"
+        ],
+        "hco3": [
+          "21",
+          "low"
+        ],
+        "idrar_keton": [
+          "eser",
+          "high"
+        ],
+        "idrar_glukoz": [
+          "+++",
+          "high"
+        ],
+        "lokosit": [
+          "15.200",
+          "high"
+        ],
+        "idrar_le": [
+          "++",
+          "high"
+        ],
+        "idrar_nitrit": [
+          "pozitif",
+          "high"
+        ]
+      },
+      "answer": [
+        "hhd",
+        "tip2_dm",
+        "dehid_siddetli"
+      ],
+      "explanation": "Yaşlı tip 2 diyabetlide enfeksiyon ve ilaç düzensizliği sonrası çok yüksek glukoz (820), yüksek serum osmolalitesi (372), belirgin dehidratasyon ve bilinç bulanıklığı; pH normal ve ketonüri eser ise ketoasidozdan çok hiperozmolar hiperglisemik durumu gösterir. Şiddetli hipovolemi (hipotansiyon, taşikardi, böbrek yetmezliği) eşlik ediyor."
+    },
+    {
+      "id": "pankreatit-1",
+      "patient": { "name": "Mehmet A.", "age": 54, "sex": "E", "job": "Esnaf" },
+      "complaint": "6 saattir süren, epigastriumda başlayıp kuşak tarzında sırta vuran şiddetli karın ağrısı ve tekrarlayan kusmalar.",
+      "look": { "skin": "#D6A37E", "hair": "#4A4A4A", "hairStyle": "thin", "mustache": true },
+      "vitals": [
+        { "label": "Tansiyon", "value": "105/68", "unit": "mmHg", "flag": "low" },
+        { "label": "Nabız", "value": "108", "unit": "/dk", "flag": "high" },
+        { "label": "Solunum", "value": "22", "unit": "/dk", "flag": "high" },
+        { "label": "Ateş", "value": "37,9", "unit": "°C", "flag": "high" },
+        { "label": "SpO₂", "value": "97", "unit": "%", "flag": "normal" }
+      ],
+      "hr": 108,
+      "history": {
+        "ba_zaman": "6 saat önce, ağır bir akşam yemeğinden hemen sonra başladı.",
+        "ba_sekil": "Ani başladı ve giderek şiddetlendi.",
+        "siddet": "10 üzerinden 9 şiddetinde; öne eğilince hafifliyor, sırtüstü yatınca artıyor.",
+        "yer": "Epigastrik bölgeden başlayıp kuşak tarzında her iki yana ve sırta yayılıyor.",
+        "eslik": "Çok şiddetli bulantı ve safralı kusma var. Kusmakla ağrı geçmiyor.",
+        "gecmis_hastalik": "Daha önce birkaç kez yağlı yemekler sonrası sağ üst kadran ağrısı olmuş ama doktora gitmemiş.",
+        "bulanti": "Evet, şiddetli bulantı var.",
+        "kusma": "Evet, 5-6 kez kustu.",
+        "karin_agri": "Evet, üst karında çok şiddetli ağrı var.",
+        "ates": "Hafif ateşi var."
+      },
+      "exam": {
+        "gn_durum": "Ağrı nedeniyle huzursuz, dizlerini karnına çekmiş öne eğik oturuyor.",
+        "bb_konjonktiva": "Skleralar hafif subikterik.",
+        "bt_osk": "Barsak sesleri azalmış (hipoaktif).",
+        "bt_yuzeyel": "Epigastrium ve sağ üst kadranda belirgin hassasiyet mevcut.",
+        "bt_derin": "Epigastriumda istemli defans var; rebound yok."
+      },
+      "labs": {
+        "lokosit": ["15.800", "high"],
+        "crp": ["64", "high"],
+        "amilaz": ["1.120", "high"],
+        "lipaz": ["980", "high"],
+        "alt": ["148", "high"],
+        "ast": ["132", "high"],
+        "bilirubin": ["2,4", "high"],
+        "alp": ["195", "high"],
+        "ggt": ["210", "high"],
+        "kan_sekeri": ["168", "high"],
+        "kalsiyum": ["8,2", "low"],
+        "batin_usg": ["Safra kesesinde çok sayıda milimetrik taş, duvar kalınlığı normal; koledok 8 mm hafif dilate.", "high"],
+        "batin_bt": ["Pankreas parankiminde diffüz ödem, peripankreatik yağ planlarında kirlenme (akut interstisyel pankreatit).", "high"]
+      },
+      "answer": ["pank_akut_safra"],
+      "explanation": "Yağlı yemek sonrası başlayan, kuşak tarzında sırta vuran epigastrik ağrı, öne eğilmekle azalma, normalin >3 katı yüksek lipaz/amilaz ve USG'de safra kesesi taşları + ALT/GGT/bilirubin yüksekliği safra taşına bağlı akut pankreatiti gösterir.",
+      "clinicalMeta": {
+        "seniorHint": "Kıdemli Dr. Selim: Epigastrik bölgeden kuşak tarzında sırta vuran ağrı, öne eğilince hafifleme ve kolestaz enzim yüksekliği var. Mutlaka amilaz/lipaz ve batın USG iste!",
+        "tusPearl": "Akut pankreatit tanısında serum LİPAZ düzeyi amilaza göre daha duyarlı ve daha özgüldür (normalin >3 katı). En sık nedenler safra taşları ve alkoldür.",
+        "txCorrect": "Oral alımın kesilmesi (NPO) + Agresif IV Ringer Laktat hidrasyonu + IV analjezi",
+        "txDistractors": [
+          "Acil total pankreatektomi",
+          "Oral yüksek kalorili diyet başlanması",
+          "Yüksek doz IV furosemid ile diürez"
+        ],
+        "txExplain": "Akut pankreatitin temel tedavisi erken agresif IV sıvı resüsitasyonu (Ringer Laktat), analjezi ve başlangıçta barsak istirahatidir; safra taşı nedenli olgularda stabilizasyon sonrası kolesistektomi planlanır."
+      }
+    },
+    {
+      "id": "kolesistit-1",
+      "patient": { "name": "Fatma B.", "age": 47, "sex": "K", "job": "Ev hanımı" },
+      "complaint": "Dün akşamdan beri geçmeyen sağ üst karın ağrısı, ateş ve bulantı.",
+      "look": { "skin": "#E3B898", "hair": "#3D2B1F", "hairStyle": "bun" },
+      "vitals": [
+        { "label": "Tansiyon", "value": "125/78", "unit": "mmHg", "flag": "normal" },
+        { "label": "Nabız", "value": "98", "unit": "/dk", "flag": "normal" },
+        { "label": "Solunum", "value": "19", "unit": "/dk", "flag": "normal" },
+        { "label": "Ateş", "value": "38,4", "unit": "°C", "flag": "high" },
+        { "label": "SpO₂", "value": "98", "unit": "%", "flag": "normal" }
+      ],
+      "hr": 98,
+      "history": {
+        "ba_zaman": "14 saat önce başladı.",
+        "ba_sekil": "Yağlı yemek sonrası başladı, önce kolik gibiydi ama sonra sabitlendi ve hiç geçmedi.",
+        "siddet": "Giderek artan künt ve keskin ağrı.",
+        "yer": "Sağ üst kadranda, sağ omuza ve kürek kemiğinin altına vuruyor.",
+        "eslik": "Bulantı, birkaç kez kusma ve üşüme-titreme eşlik ediyor.",
+        "ates": "Evet, 38,4 °C ateşi var.",
+        "bulanti": "Evet, var.",
+        "kusma": "Evet, iki kez kustu.",
+        "karin_agri": "Evet, sağ üst kadranda."
+      },
+      "exam": {
+        "gn_durum": "Halsiz ve ağrılı görünümlü, derin nefes almaktan kaçınıyor.",
+        "bt_yuzeyel": "Sağ üst kadranda belirgin hassasiyet var.",
+        "bt_derin": "Sağ üst kadranda istemli defans mevcut.",
+        "bt_murphy": "Murphy belirtisi POZİTİF (derin inspiryumda sağ üst kadran palpasyonuyla ağrı nedeniyle nefes kesiliyor)."
+      },
+      "labs": {
+        "lokosit": ["14.600", "high"],
+        "crp": ["78", "high"],
+        "alt": ["48", "high"],
+        "ast": ["42", "high"],
+        "alp": ["122", "high"],
+        "ggt": ["68", "high"],
+        "batin_usg": ["Safra kesesi hidropik, duvar kalınlığı 6 mm (kalınlaşmış), lümen içinde 14 mm taş ve perikolesistik sıvı; sonografik Murphy pozitif.", "high"]
+      },
+      "answer": ["kolesistit"],
+      "explanation": "6 saatten uzun süren sağ üst kadran ağrısı, ateş, lökositoz, pozitif Murphy belirtisi ve batın USG'de safra kesesi duvar kalınlaşması + taş + perikolesistik sıvı akut taşlı kolesistit için tanısaldır.",
+      "clinicalMeta": {
+        "seniorHint": "Kıdemli Dr. Selim: Sağ üst kadran ağrısı sağ skapulaya vuruyor ve ateşi var. Mutlaka Murphy belirtisine bak ve Batın USG iste!",
+        "tusPearl": "Akut kolesistitte ilk tercih görüntüleme Batın USG'dir (duvar kalınlığı >4 mm, perikolesistik sıvı, sonografik Murphy +). Biliyer kolik <6 saat sürer ve ateş/lökositoz yapmaz.",
+        "txCorrect": "NPO + IV sıvı + Geniş spektrumlu IV antibiyotik + Erken laparoskopik kolesistektomi",
+        "txDistractors": [
+          "Sadece oral antispazmodik verip eve göndermek",
+          "Acil endoskopik sfinkterotomi (ERCP) tek başına",
+          "Yüksek doz kortikosteroid başlanması"
+        ],
+        "txExplain": "Akut kolesistitte IV sıvı, analjezi, gram-negatif ve anaeroblara etkili antibiyotik sonrası erken (ilk 72 saatte) laparoskopik kolesistektomi standart tedavidir."
+      }
+    },
+    {
+      "id": "apandisit-perf-1",
+      "patient": { "name": "Kerem Y.", "age": 29, "sex": "E", "job": "Teknisyen" },
+      "complaint": "2 gündür süren ve son 4 saattir tüm karna yayılan çok şiddetli karın ağrısı, yüksek ateş.",
+      "look": { "skin": "#D8AD8A", "hair": "#1E1A18", "hairStyle": "short" },
+      "vitals": [
+        { "label": "Tansiyon", "value": "98/62", "unit": "mmHg", "flag": "low" },
+        { "label": "Nabız", "value": "116", "unit": "/dk", "flag": "high" },
+        { "label": "Solunum", "value": "24", "unit": "/dk", "flag": "high" },
+        { "label": "Ateş", "value": "39,1", "unit": "°C", "flag": "high" },
+        { "label": "SpO₂", "value": "97", "unit": "%", "flag": "normal" }
+      ],
+      "hr": 116,
+      "history": {
+        "ba_zaman": "2 gün önce göbek çevresinde hafif başladı, dün sağ alt kadrana indi, son 4 saattir tüm karna yayıldı.",
+        "siddet": "Hareket edince ve öksürünce bıçak saplanır gibi artıyor.",
+        "yer": "Başlangıçta sağ alt kadran, şimdi tüm alt karında yaygın.",
+        "eslik": "Yüksek ateş, iştahsızlık ve bulantı var.",
+        "ates": "Evet, 39 °C civarında.",
+        "istah": "2 gündür hiçbir şey yiyemiyor.",
+        "bulanti": "Evet, var.",
+        "karin_agri": "Evet, çok şiddetli."
+      },
+      "exam": {
+        "gn_durum": "Toksik görünümlü, hareket etmekten kaçınıyor, sırtüstü dizleri bükülü yatıyor.",
+        "nb_kapiller": "Kapiller dolum 3 saniye (uzamış).",
+        "bt_osk": "Barsak sesleri alınamıyor (sessiz batın).",
+        "bt_yuzeyel": "Sağ alt kadran başta olmak üzere tüm alt batında tahta sertliği (rijidite) mevcut.",
+        "bt_derin": "Belirgin yaygın defans ve rebound hassasiyeti pozitif.",
+        "bt_mcburney": "McBurney noktasında şiddetli hassasiyet ve rebound pozitif."
+      },
+      "labs": {
+        "lokosit": ["19.400", "high"],
+        "crp": ["142", "high"],
+        "prokalsitonin": ["2,8", "high"],
+        "laktat": ["2,9", "high"],
+        "batin_bt": ["Sağ alt kadranda duvarı düzensiz, çapı 13 mm apendiks, çevresinde serbest hava kabarcıkları ve 4x3 cm apse/sıvı koleksiyonu.", "high"]
+      },
+      "answer": ["apandisit_perfore"],
+      "explanation": "2 gün önce başlayıp sağ alt kadrana yerleşen ağrının son saatlerde yaygınlaşması, yüksek ateş (39,1 °C), taşikardi, yaygın defans/rebound (peritonit) ve Batın BT'de serbest hava + apse bulguları perfore apandisiti gösterir.",
+      "clinicalMeta": {
+        "seniorHint": "Kıdemli Dr. Selim: 2 gündür süren apandisit öyküsü, 39 °C ateş, taşikardi ve yaygın defans/rebound var. Basit değil, komplike/perfore tablo!",
+        "tusPearl": "Apandisitte ağrının 36-48 saatten uzun sürmesi, >38,5 °C ateş, yaygın peritonit (tahta karın, rebound) ve BT'de serbest hava/apse varlığı perforasyonu gösterir.",
+        "txCorrect": "IV sıvı resüsitasyonu + Geniş spektrumlu IV antibiyotik + Acil cerrahi / drenaj",
+        "txDistractors": [
+          "Yalnızca oral analjezik ile takip",
+          "Kolonoskopi ile apendiks lümeninin açılması",
+          "Oral antibiyotik verilip 1 hafta sonra kontrol"
+        ],
+        "txExplain": "Perfore apandisit cerrahi acildir; IV sıvı ve geniş spektrumlu antibiyotik başlanarak acil apendektomi (veya sınırlı apse ise perkütan drenaj + IV antibiyotik) uygulanır."
+      }
+    },
+    {
+      "id": "inme-iskemik-1",
+      "patient": { "name": "Mustafa K.", "age": 68, "sex": "E", "job": "Emekli öğretmen" },
+      "complaint": "90 dakika önce aniden başlayan sağ kolda ve bacakta güçsüzlük, konuşmada bozulma.",
+      "look": { "skin": "#D7A984", "hair": "#B8B8B8", "hairStyle": "short" },
+      "vitals": [
+        { "label": "Tansiyon", "value": "178/98", "unit": "mmHg", "flag": "high" },
+        { "label": "Nabız", "value": "88", "unit": "/dk", "flag": "normal" },
+        { "label": "Solunum", "value": "18", "unit": "/dk", "flag": "normal" },
+        { "label": "Ateş", "value": "36,7", "unit": "°C", "flag": "normal" },
+        { "label": "SpO₂", "value": "96", "unit": "%", "flag": "normal" }
+      ],
+      "hr": 88,
+      "informant": "yakin",
+      "history": {
+        "ba_zaman": "Tam 90 dakika önce, televizyon izlerken aniden başladı.",
+        "ba_sekil": "Saniyeler içinde gelişti.",
+        "eslik": "Sağ yüz yarısında kayma ve kelimeleri çıkaramama (afazi) eşlik ediyor.",
+        "gecmis_hastalik": "Hipertansiyon ve hiperlipidemi öyküsü var, ilaçlarını düzensiz kullanıyor.",
+        "sigara": "35 yıl günde 1 paket içmiş.",
+        "bilinc": "Bilinci açık ama konuşamıyor."
+      },
+      "exam": {
+        "gn_durum": "Uyanık, sözel emirlere kısmen uyuyor ancak motor afazisi var.",
+        "kl_karotis": "Sol karotis üzerinde sistolik üfürüm işitiliyor.",
+        "sn_kranial": "Sağ santral fasiyal paralizi mevcut (alın kırıştırma korunmuş, sağ nazolabial oluk silik).",
+        "ki_kuvvet_ust": "Sağ üst ekstremitede kas gücü 1/5 (plejik), sol 5/5.",
+        "ki_kuvvet_alt": "Sağ alt ekstremitede kas gücü 2/5, sol 5/5.",
+        "sn_refleks": "Sağda DTR artmış.",
+        "sn_meninks": "Sağda Babinski pozitif (ekstansör plantar yanıt); ense sertliği yok."
+      },
+      "labs": {
+        "kan_sekeri": ["112", "normal"],
+        "inr": ["1,0", "normal"],
+        "trombosit": ["235.000", "normal"],
+        "ekg": ["Sinüs ritmi, 88/dk. Sol ventrikül hipertrofisi bulguları.", "normal"],
+        "beyin_bt": ["İntrakraniyal kanama (hemoraji) saptanmadı. Sol MCA sulama alanında erken iskemik silikleşme.", "high"]
+      },
+      "answer": ["inme_iskemik", "htn_esansiyel"],
+      "explanation": "Ani başlayan sağ hemiparezi, sağ santral fasiyal paralizi, motor afazi, Babinski pozitifliği ve Kontrastsız Beyin BT'de kanamanın dışlanması akut iskemik inmeyi gösterir. İlk 4,5 saat içinde olunduğu için IV trombolitik penceresindedir.",
+      "clinicalMeta": {
+        "seniorHint": "Kıdemli Dr. Selim: Ani fokal nörolojik defisit (sağ hemiparezi + afazi) var! İlk yapacağın şey kan şekerine bakıp acil Kontrastsız Beyin BT ile kanamayı dışlamak.",
+        "tusPearl": "Akut inmede ilk istenen görüntüleme KONTRASTSIZ BEYİN BT'dir (kanamayı dışlamak için). İskemik inmede ilk 4,5 saatte kontrendikasyon yoksa IV alteplaz (rt-PA) verilir.",
+        "txCorrect": "Kanama dışlandıktan sonra ilk 4,5 saatte IV Alteplaz (rt-PA) trombolitik tedavisi",
+        "txDistractors": [
+          "Tansiyonu hemen 110/70 mmHg'ye düşürmek için agresif IV nitroprussid",
+          "Beyin BT çekmeden doğrudan yüksek doz IV heparin puşesi",
+          "Oral antibiyotik başlayıp serviste gözlem"
+        ],
+        "txExplain": "Akut iskemik inmede Kontrastsız Beyin BT ile hemoraji dışlandıktan sonra ilk 4,5 saatte IV alteplaz hayat/fonksiyon kurtarıcıdır. Penumbrayı korumak için kan basıncı agresif düşürülmez (tPA verilmeyecekse <220/120 mmHg hedeflenir)."
+      }
+    },
+    {
+      "id": "subaraknoid-1",
+      "patient": { "name": "Selin D.", "age": 41, "sex": "K", "job": "Mimar" },
+      "complaint": "Hayatımın en şiddetli, saniyeler içinde patlar tarzda başlayan baş ağrısı, bulantı ve boyun sertliği.",
+      "look": { "skin": "#E6C1A6", "hair": "#2E1E16", "hairStyle": "bun" },
+      "vitals": [
+        { "label": "Tansiyon", "value": "165/95", "unit": "mmHg", "flag": "high" },
+        { "label": "Nabız", "value": "94", "unit": "/dk", "flag": "normal" },
+        { "label": "Solunum", "value": "20", "unit": "/dk", "flag": "normal" },
+        { "label": "Ateş", "value": "37,1", "unit": "°C", "flag": "normal" },
+        { "label": "SpO₂", "value": "98", "unit": "%", "flag": "normal" }
+      ],
+      "hr": 94,
+      "history": {
+        "ba_zaman": "2 saat önce, ağır bir kutu kaldırırken aniden başladı.",
+        "ba_sekil": "Gök gürültüsü gibi (thunderclap) saniyeler içinde maksimum şiddete ulaştı.",
+        "siddet": "Hayatında yaşadığı en şiddetli baş ağrısı (10/10).",
+        "eslik": "Fışkırır tarzda kusma ve ışığa bakamama (fotofobi) var.",
+        "sigara": "15 yıldır günde 10 sigara içiyor.",
+        "bulanti": "Evet, şiddetli.",
+        "kusma": "Evet, 2 kez kustu."
+      },
+      "exam": {
+        "gn_durum": "Işıktan rahatsız oluyor, gözlerini kısıyor, baş ağrısı nedeniyle ajite.",
+        "bb_boyun": "Ense sertliği mevcut.",
+        "bb_pupil": "Pupiller izokorik, ışık refleksi bilateral pozitif.",
+        "sn_meninks": "Ense sertliği ve Kernig belirtisi pozitif; fokal motor defisit yok."
+      },
+      "labs": {
+        "beyin_bt": ["Bazal sisternalarda, Sylvian fissürlerde ve interhemisferik sulkuslarda yaygın hiperdens akut kanama (Subaraknoid kanama).", "high"],
+        "lokosit": ["11.800", "high"],
+        "ekg": ["Sinüs ritmi, T dalga inversiyonları (nörojenik EKG değişikliği).", "high"]
+      },
+      "answer": ["sak"],
+      "explanation": "Efor sırasında saniyeler içinde gelişen 'hayatımın en şiddetli baş ağrısı' (thunderclap), kusma, fotofobi, ense sertliği ve Kontrastsız Beyin BT'de bazal sisternalarda hiperdens kan görünümü subaraknoid kanama (SAK) için klasiktir.",
+      "clinicalMeta": {
+        "seniorHint": "Kıdemli Dr. Selim: Eforla ani başlayan 'gök gürültüsü' baş ağrısı + ense sertliği + ateş yok! Menenjit değil, acil Beyin BT iste!",
+        "tusPearl": "Subaraknoid kanamada (SAK) en sık non-travmatik neden sakküler (berry) anevrizma rüptürüdür. İlk tanı testi Kontrastsız Beyin BT'dir; vazospazm profilaksisinde Nimodipin verilir.",
+        "txCorrect": "Acil Beyin Cerrahisi konsültasyonu (anevrizma klipleme/koilleme) + Nimodipin + Kontrollü KB",
+        "txDistractors": [
+          "Yüksek doz IV alteplaz (trombolitik)",
+          "Sadece oral parasetamol verip eve göndermek",
+          "Hemen yüksek doz aspirin ve klopidogrel yüklemesi"
+        ],
+        "txExplain": "SAK'da antikoagülan/antiagregan/trombolitik kesinlikle kontrendikedir; acil nöroşirürji müdahalesi ve vazospazm önlenmesi için oral nimodipin başlanır."
+      }
+    },
+    {
+      "id": "pnx-gerilim-1",
+      "patient": { "name": "Burak Ö.", "age": 24, "sex": "E", "job": "Kurye" },
+      "complaint": "Aniden başlayan sağ göğüs ağrısı ve hızla kötüleşen şiddetli nefes darlığı.",
+      "look": { "skin": "#CBB2A8", "hair": "#1C1816", "hairStyle": "short" },
+      "vitals": [
+        { "label": "Tansiyon", "value": "80/50", "unit": "mmHg", "flag": "low" },
+        { "label": "Nabız", "value": "132", "unit": "/dk", "flag": "high" },
+        { "label": "Solunum", "value": "32", "unit": "/dk", "flag": "high" },
+        { "label": "Ateş", "value": "36,5", "unit": "°C", "flag": "normal" },
+        { "label": "SpO₂", "value": "84", "unit": "%", "flag": "low" }
+      ],
+      "hr": 132,
+      "history": {
+        "ba_zaman": "30 dakika önce aniden başladı.",
+        "ba_sekil": "Bıçak saplanır tarzda başladı ve nefes darlığı dakikalar içinde çok arttı.",
+        "nefes": "Evet, hava açlığı yaşıyor.",
+        "sigara": "6 yıldır günde 1 paket sigara içiyor."
+      },
+      "exam": {
+        "gn_durum": "Siyanoze, terli, aşırı sıkıntılı ve hava açlığı içinde.",
+        "gn_yapi": "Uzun boylu, zayıf (astenik) vücut yapısı.",
+        "bb_boyun": "Belirgin juguler venöz dolgunluk mevcut; trakea SOLA doğru deviye.",
+        "gg_insp": "Sağ hemitoraks solunuma katılmıyor ve şişkin görünüyor.",
+        "gg_fremitus": "Sağ hemitoraksta taktil fremitus alınamıyor.",
+        "gg_perk": "Sağ hemitoraksta yaygın HİPERSONORİTE (timpanik ses) alınıyor.",
+        "gg_osk": "Sağ hemitoraksta solunum sesleri TAMAMEN KAYIP; solda doğal."
+      },
+      "labs": {
+        "po2": ["54", "low"],
+        "akciger_grafisi": ["Sağ hemitoraksta yaygın hava (pnömotoraks), akciğer tamamen kollabe, mediasten ve trakea sola itilmiş, sağ diyafram düzleşmiş.", "high"]
+      },
+      "answer": ["pnx_gerilim"],
+      "explanation": "Ani plöritik göğüs ağrısı ve dispneye eşlik eden hipotansiyon (obstrüktif şok), juguler venöz dolgunluk, trakeanın karşı tarafa deviasyonu, sağda hipersonorite ve solunum sesi yokluğu gerilim pnömotoraksı tanısını koydurur.",
+      "clinicalMeta": {
+        "seniorHint": "Kıdemli Dr. Selim: Hipotansiyon + juguler dolgunluk + trakea deviasyonu + tek taraflı solunum sesi yokluğu ve hipersonorite! Gerçek hayatta röntgen bile beklenmeden dekompresyon yapılır!",
+        "tusPearl": "Gerilim pnömotoraksı KLİNİK bir tanıdır (hipotansiyon + JVD + tek taraflı ses kaybı + hipersonorite + karşıya trakea deviasyonu). Röntgen beklenmeden acil iğne dekompresyonu (torakostomi) yapılır!",
+        "txCorrect": "Acil iğne dekompresyonu (torakostomi) ve ardından tüp torakostomi (su altı drenajı)",
+        "txDistractors": [
+          "Yüksek basınçlı pozitif basınçlı ventilasyon (CPAP/BiPAP)",
+          "IV furosemid ile diürez",
+          "Oral bronkodilatör verip gözlemlemek"
+        ],
+        "txExplain": "Gerilim pnömotoraksında plevral boşluktaki basınç venöz dönüşü engeller (obstrüktif şok); acilen iğne dekompresyonu ve tüp torakostomi gerekir. Pozitif basınçlı ventilasyon tabloyu ölümcül şekilde kötüleştirir!"
+      }
+    },
+    {
+      "id": "anafilaksi-1",
+      "patient": { "name": "Zeynep Ç.", "age": 26, "sex": "K", "job": "Grafiker" },
+      "complaint": "Antibiyotik iğnesi yapıldıktan 10 dakika sonra gelişen yaygın kaşıntılı döküntü, dudaklarda şişme, nefes darlığı ve baş dönmesi.",
+      "look": { "skin": "#E5B49A", "hair": "#5A3825", "hairStyle": "bun" },
+      "vitals": [
+        { "label": "Tansiyon", "value": "76/46", "unit": "mmHg", "flag": "low" },
+        { "label": "Nabız", "value": "128", "unit": "/dk", "flag": "high" },
+        { "label": "Solunum", "value": "28", "unit": "/dk", "flag": "high" },
+        { "label": "Ateş", "value": "36,6", "unit": "°C", "flag": "normal" },
+        { "label": "SpO₂", "value": "89", "unit": "%", "flag": "low" }
+      ],
+      "hr": 128,
+      "history": {
+        "ba_zaman": "10 dakika önce penisilin enjeksiyonu sonrası aniden başladı.",
+        "eslik": "Boğazda tıkanıklık hissi, ses kısıklığı, karın krampı ve göz kararması var.",
+        "nefes": "Evet, nefes alırken ıslık sesi çıkarıyor.",
+        "bilinc": "Baş dönmesi ve bayılma hissi var."
+      },
+      "exam": {
+        "gn_durum": "Endişeli, ses kısıklığı ve inspiratuar stridoru mevcut.",
+        "bb_inspeksiyon": "Dudaklarda ve göz kapaklarında belirgin anjioödem (şişlik) var.",
+        "bb_orofarenks": "Uvula ve yumuşak damak ödemli.",
+        "gg_osk": "Her iki akciğerde yaygın ekspiratuar ronküsler (vizing) ve üst solunum yolundan stridor duyuluyor.",
+        "cl_genel": "Gövde ve ekstremitelerde yaygın, kabarık, kaşıntılı ürtiker plakları mevcut.",
+        "nb_kapiller": "Kapiller dolum 3,5 saniye."
+      },
+      "labs": {
+        "po2": ["62", "low"],
+        "eozinofil": ["6", "high"]
+      },
+      "answer": ["anafilaksi"],
+      "explanation": "Tetikleyici (penisilin) maruziyetinden dakikalar sonra hızla gelişen ürtiker/anjioödem ile birlikte solunum sıkıntısı (stridor, bronkospazm) ve hipotansiyon (distributif şok) anafilaksiyi tanımlar.",
+      "clinicalMeta": {
+        "seniorHint": "Kıdemli Dr. Selim: Enjeksiyon sonrası dakikalar içinde ürtiker + anjioödem + stridor + hipotansiyon (76/46)! Tetkik bekleme, hayat kurtarıcı ilk müdahaleyi seç!",
+        "tusPearl": "Anafilakside İLK ve hayat kurtarıcı ilaç İM ADRENALİN'dir (uyluk anterolateral kasına 0,3–0,5 mg). Antihistaminik ve steroidler adrenalin yerine GEÇMEZ, sadece yardımcıdır.",
+        "txCorrect": "Acil İM Adrenalin (Epinefrin 0,3–0,5 mg uyluk lateraline) + IV sıvı + O₂",
+        "txDistractors": [
+          "Yalnızca oral antihistaminik tablet verilmesi",
+          "IV kortikosteroid verip 1 saat beklemek",
+          "IV beta-bloker ile taşikardinin yavaşlatılması"
+        ],
+        "txExplain": "Anafilakside tek birinci basamak ve hayat kurtarıcı tedavi İM adrenalindir (beta-blokerler adrenalinin etkisini bloke ederek öldürücü olabilir)."
+      }
+    },
+    {
+      "id": "renal-kolik-1",
+      "patient": { "name": "Hakan S.", "age": 38, "sex": "E", "job": "Mühendis" },
+      "complaint": "Sabaha karşı aniden başlayan, sağ yanından kasığa doğru vuran dayanılmaz ağrı ve bulantı.",
+      "look": { "skin": "#DDB28E", "hair": "#2B2118", "hairStyle": "short" },
+      "vitals": [
+        { "label": "Tansiyon", "value": "148/90", "unit": "mmHg", "flag": "high" },
+        { "label": "Nabız", "value": "102", "unit": "/dk", "flag": "high" },
+        { "label": "Solunum", "value": "20", "unit": "/dk", "flag": "normal" },
+        { "label": "Ateş", "value": "36,8", "unit": "°C", "flag": "normal" },
+        { "label": "SpO₂", "value": "99", "unit": "%", "flag": "normal" }
+      ],
+      "hr": 102,
+      "history": {
+        "ba_zaman": "4 saat önce sabaha karşı aniden uyandırdı.",
+        "ba_sekil": "Dalgalar halinde gelip giden (kolik) ama geçmeyen çok şiddetli ağrı.",
+        "siddet": "10 üzerinden 10; yerinde duramıyor, sürekli pozisyon değiştiriyor.",
+        "yer": "Sağ böğürden (yan bölgeden) başlayıp sağ kasığa ve testise doğru yayılıyor.",
+        "eslik": "Bulantı, sık idrara çıkma isteği ve idrarda hafif pembelik fark etmiş.",
+        "bulanti": "Evet, bulantı var."
+      },
+      "exam": {
+        "gn_durum": "Çok huzursuz, yatakta kıvranıyor (peritonitten farklı olarak hareketsiz kalamıyor).",
+        "bt_yuzeyel": "Batın yumuşak, defans ve rebound yok.",
+        "bt_kva": "Sağ kostovertebral açı hassasiyeti (KVAH) belirgin POZİTİF.",
+        "ug_ureter": "Sağ üreter trasesi boyunca palpasyonla hassasiyet var."
+      },
+      "labs": {
+        "idrar_eritrosit": ["45", "high"],
+        "idrar_le": ["negatif", "normal"],
+        "idrar_nitrit": ["negatif", "normal"],
+        "lokosit": ["8.900", "normal"],
+        "kreatinin": ["1,1", "normal"],
+        "batin_usg": ["Sağ böbrekte grade 2 hidronefroz (pelvikalisiyel ektazi) ve sağ üreteropelvik bileşke distalinde akustik gölge veren 6 mm kalkül.", "high"]
+      },
+      "answer": ["renal_kolik"],
+      "explanation": "Huzursuz kıvrandırıcı, yandan kasığa vuran kolik ağrı, ateşsiz sağ KVA hassasiyeti, idrarda mikroskobik hematüri (45 eritrosit) ve USG'de hidronefroz + üreter taşı renal kolik (üreterolitiazis) tanısını doğrular.",
+      "clinicalMeta": {
+        "seniorHint": "Kıdemli Dr. Selim: Hasta yerinde duramıyor, ağrı sağ yandan kasığa vuruyor ve ateşi yok. Tam idrar tahlili ve Batın USG ile taş/hematüriyi yakala!",
+        "tusPearl": "Renal kolikte hasta ağrıdan kıvranır (peritonit hastası ise hareketsiz yatar). Tanıda kontrastsız spiral batın BT altın standarttır; başlangıçta USG + TİT (mikroskobik hematüri %85+) kullanılır.",
+        "txCorrect": "IV NSAİİ (Diklofenak / Ketorolak) ile analjezi + IV hidrasyon + Alfa-bloker (Tamsulosin) ekspulsif tedavi",
+        "txDistractors": [
+          "Acil radikal nefrektomi",
+          "Yüksek doz IV furosemid ile zorlu diürez",
+          "Hemen açık laparoskopik apendektomi"
+        ],
+        "txExplain": "Akut renal kolikte en etkili analjezik NSAİİ'lerdir (üreteral düz kas spazmını ve prostaglandin kaynaklı glomerüler basıncı azaltır); <10 mm taşlarda medikal ekspulsif tedavi (tamsulosin) pasajı kolaylaştırır."
+      }
+    },
+    {
+      "id": "gis-kanama-1",
+      "patient": { "name": "Cemal R.", "age": 63, "sex": "E", "job": "Emekli" },
+      "complaint": "2 kez kahve telvesi şeklinde kusma, siyah katran gibi dışkılama ve ayağa kalkınca baş dönmesi.",
+      "look": { "skin": "#C9B3A6", "hair": "#8C8C8C", "hairStyle": "thin", "mustache": true },
+      "vitals": [
+        { "label": "Tansiyon", "value": "88/56", "unit": "mmHg", "flag": "low" },
+        { "label": "Nabız", "value": "114", "unit": "/dk", "flag": "high" },
+        { "label": "Solunum", "value": "21", "unit": "/dk", "flag": "high" },
+        { "label": "Ateş", "value": "36,4", "unit": "°C", "flag": "normal" },
+        { "label": "SpO₂", "value": "96", "unit": "%", "flag": "normal" }
+      ],
+      "hr": 114,
+      "history": {
+        "ba_zaman": "Dün geceden beri siyah dışkılaması var, bu sabah 2 kez kahve telvesi gibi kustu.",
+        "gecmis_hastalik": "Diz ağrıları için son 3 haftadır her gün yüksek doz ağrı kesici (NSAEİ - diklofenak) kullanıyormuş.",
+        "ilac_surekli": "Diklofenak (3 haftadır düzenli).",
+        "kusma": "Evet, kahve telvesi renginde 2 kez kustu.",
+        "bilinc": "Ayağa kalkınca gözü kararıyor."
+      },
+      "exam": {
+        "gn_durum": "Soluk, halsiz, terli, ortostatik baş dönmesi var.",
+        "bb_konjonktiva": "Konjonktivalar belirgin soluk.",
+        "bt_osk": "Barsak sesleri artmış (hiperaktif).",
+        "bt_yuzeyel": "Epigastriumda hafif hassasiyet var, defans/rebound yok.",
+        "bt_rektal": "Rektal tuşede eldivene kötü kokulu, siyah, katran gibi dışkı (MELENA) bulaştı."
+      },
+      "labs": {
+        "hemoglobin": ["7,4", "low"],
+        "hematokrit": ["23", "low"],
+        "mcv": ["86", "normal"],
+        "ure": ["68", "high"],
+        "kreatinin": ["1,0", "normal"],
+        "endoskopi": ["Duodenum bulbus ön duvarda 1,5 cm çapında, tabanında görünür damar ve pıhtı bulunan aktif kanamalı peptik ülser (Forrest IIa).", "high"]
+      },
+      "answer": ["gis_kanama_ust"],
+      "explanation": "NSAEİ kullanım öyküsü sonrası kahve telvesi kusma (hematemez) ve rektal tuşede melena, normositer anemi (Hb 7,4), kreatinin normalken ürenin yükselmesi (BUN/kreatinin oranı artışı) ve endoskopide kanamalı duodenal ülser üst GİS kanamasını doğrular.",
+      "clinicalMeta": {
+        "seniorHint": "Kıdemli Dr. Selim: NSAEİ öyküsü + kahve telvesi kusma + siyah dışkı + hipotansiyon! Rektal tuşe yapmayı unutma ve hemogram + üre + endoskopi iste.",
+        "tusPearl": "Üst GİS kanamasında kanın barsakta sindirilmesiyle ÜRE yükselirken kreatinin normal kalır (BUN/Kreatinin > 20:1). En sık neden peptik ülserdir; acil IV PPI + endoskopik hemostaz uygulanır.",
+        "txCorrect": "Çift geniş IV damar yolu + Kristalloid resüsitasyonu + IV Pantoprazol (PPI) infüzyonu + Acil endoskopi",
+        "txDistractors": [
+          "Oral antiasit verip 2 gün sonra poliklinik kontrolü",
+          "Acil IV heparin infüzyonu",
+          "Sadece oral demir hapı başlanması"
+        ],
+        "txExplain": "Üst GİS kanamasında önce hemodinamik stabilizasyon (IV sıvı / gerekirse eritrosit süspansiyonu) ve IV PPI başlanır; ardından ilk 24 saat içinde üst GİS endoskopisi ile kanama odağına müdahale edilir."
+      }
+    },
+    {
+      "id": "perikardit-1",
+      "patient": { "name": "Deniz V.", "age": 32, "sex": "K", "job": "Avukat" },
+      "complaint": "2 gündür süren, derin nefes almakla ve sırtüstü yatmakla artan, öne eğilince azalan göğüs ağrısı.",
+      "look": { "skin": "#E1B79A", "hair": "#3B2820", "hairStyle": "bun" },
+      "vitals": [
+        { "label": "Tansiyon", "value": "118/74", "unit": "mmHg", "flag": "normal" },
+        { "label": "Nabız", "value": "104", "unit": "/dk", "flag": "high" },
+        { "label": "Solunum", "value": "20", "unit": "/dk", "flag": "normal" },
+        { "label": "Ateş", "value": "37,7", "unit": "°C", "flag": "high" },
+        { "label": "SpO₂", "value": "98", "unit": "%", "flag": "normal" }
+      ],
+      "hr": 104,
+      "history": {
+        "ba_zaman": "2 gün önce başladı.",
+        "siddet": "Keskin, batıcı karakterde; sırtüstü uzanınca artıyor, oturup öne eğilince belirgin şekilde hafifliyor.",
+        "oncesinde": "10 gün önce hafif bir üst solunum yolu enfeksiyonu (nezle, boğaz ağrısı) geçirmiş.",
+        "ates": "Hafif ateşi var."
+      },
+      "exam": {
+        "gn_durum": "Oturur ve hafif öne eğilmiş pozisyonda daha rahat nefes alıyor.",
+        "kl_mitral": "Sol sternal kenarda, öne eğilince daha net duyulan tırmalayıcı-cızırtılı perikardiyal frotman (sürtünme sesi) işitiliyor."
+      },
+      "labs": {
+        "crp": ["46", "high"],
+        "esh": ["38", "high"],
+        "troponin": ["8", "normal"],
+        "ekg": ["aVR ve V1 hariç neredeyse tüm derivasyonlarda konkav (yukarı bakan) yaygın ST segment yükselmesi ve PR segment çökmesi.", "high"],
+        "eko": ["Sol ventrikül sistolik fonksiyonları normal (EF %60), duvar hareket kusuru yok, minimal perikardiyal efüzyon mevcut.", "high"]
+      },
+      "answer": ["perikardit"],
+      "explanation": "Viral ÜSYE sonrası gelişen, sırtüstü yatmakla artıp öne eğilmekle azalan plöritik göğüs ağrısı, oskültasyonda perikardiyal frotman ve EKG'de yaygın konkav ST elevasyonu + PR depresyonu akut perikarditi (STEMI'den ayırarak) doğrular.",
+      "clinicalMeta": {
+        "seniorHint": "Kıdemli Dr. Selim: Genç hastada yakın zamanda viral ÜSYE öyküsü + öne eğilince azalan göğüs ağrısı + frotman! EKG ve Troponin isteyerek STEMI'den ayır.",
+        "tusPearl": "Akut perikarditte EKG'de aVR/V1 dışında yaygın yukarı bakan (konkav) ST elevasyonu ve PR segment depresyonu görülür; resiprokal ST çökmesi yoktur. Tedavide Yüksek doz NSAİİ + Kolşisin kullanılır.",
+        "txCorrect": "Yüksek doz İbuprofen (NSAİİ) + Kolşisin kombinasyonu",
+        "txDistractors": [
+          "Acil IV trombolitik (Alteplaz) infüzyonu",
+          "Acil primer koroner anjiyografi ve stent",
+          "Yüksek doz IV heparin + GP IIb/IIIa inhibitörü"
+        ],
+        "txExplain": "Akut idiyopatik/viral perikarditte birinci basamak tedavi yüksek doz NSAİİ (ibuprofen/aspirin) ve nüksü önlemek için kolşisindir. Antikoagülan ve trombolitikler hemoperikardiyuma yol açabileceği için kontrendikedir!"
+      }
+    },
+    {
+      "id": "af-1",
+      "patient": { "name": "Nermin G.", "age": 71, "sex": "K", "job": "Emekli bankacı" },
+      "complaint": "Dün geceden beri göğüste kuş kanadı çırpınması gibi düzensiz çarpıntı hissi ve hafif nefes darlığı.",
+      "look": { "skin": "#DFB89C", "hair": "#B5B5B5", "hairStyle": "bun" },
+      "vitals": [
+        { "label": "Tansiyon", "value": "134/84", "unit": "mmHg", "flag": "normal" },
+        { "label": "Nabız", "value": "126", "unit": "/dk", "flag": "high" },
+        { "label": "Solunum", "value": "20", "unit": "/dk", "flag": "normal" },
+        { "label": "Ateş", "value": "36,6", "unit": "°C", "flag": "normal" },
+        { "label": "SpO₂", "value": "97", "unit": "%", "flag": "normal" }
+      ],
+      "hr": 126,
+      "history": {
+        "ba_zaman": "12 saat önce akşam yemeğinden sonra başladı.",
+        "eslik": "Çarpıntı, hafif göğüs sıkıntısı ve eforla çabuk yorulma var.",
+        "gecmis_hastalik": "10 yıldır hipertansiyonu var."
+      },
+      "exam": {
+        "nb_nabiz": "Radial nabız tamamen düzensiz (aritmik) ve dolgunluğu değişiyor; apikal-radial nabız açığı (pulsus defisit) mevcut.",
+        "kl_mitral": "Kalp sesleri tamamen düzensiz ve hızlı (126/dk); S1 şiddeti vurudan vuruya değişiyor."
+      },
+      "labs": {
+        "ekg": ["P dalgaları seçilemiyor, izoelektrik hat fibrilasyon dalgalarıyla dalgalı ve R-R aralıkları tamamen düzensiz (126/dk yüksek ventrikül yanıtlı Atriyal Fibrilasyon).", "high"],
+        "tsh": ["1,6", "normal"],
+        "potasyum": ["4,1", "normal"],
+        "troponin": ["6", "normal"],
+        "eko": ["Sol atriyum hafif dilate (44 mm), EF %55, intrakardiyak trombüs saptanmadı.", "high"]
+      },
+      "answer": ["af", "htn_esansiyel"],
+      "explanation": "Düzensiz çarpıntı, nabız defisiti, EKG'de P dalgasının olmaması ve tamamen düzensiz R-R aralıkları yüksek ventrikül yanıtlı atriyal fibrilasyonu (AF) doğrular.",
+      "clinicalMeta": {
+        "seniorHint": "Kıdemli Dr. Selim: Nabız tamamen düzensiz ve apikal-radial nabız defisiti var! Hemen EKG çek ve sekonder neden (TSH, elektrolit) tara.",
+        "tusPearl": "Atriyal fibrilasyonda EKG'de P dalgası yoktur, R-R aralıkları düzensizdir. Hemodinamik olarak stabil hastada hız kontrolü (beta-bloker/diltiazem) + CHA₂DS₂-VASc skoruna göre antikoagülasyon yapılır.",
+        "txCorrect": "Hız kontrolü (IV/oral Metoprolol veya Diltiazem) + CHA₂DS₂-VASc skoruna göre antikoagülasyon değerlendirmesi",
+        "txDistractors": [
+          "Senkronize olmayan acil defibrilasyon şoku",
+          "IV atropin 1 mg puşe",
+          "Sadece oral antibiyotik başlanması"
+        ],
+        "txExplain": "Hemodinamisi stabil AF'de ilk hedef hız kontrolü (beta-bloker veya non-DHP kalsiyum kanal blokeri) ve inme riski yüksekse (CHA₂DS₂-VASc ≥2) oral antikoagülan başlanmasıdır."
+      }
+    },
+    {
+      "id": "anemi-b12-1",
+      "patient": { "name": "Ayşe T.", "age": 52, "sex": "K", "job": "Terzi" },
+      "complaint": "3 aydır giderek artan halsizlik, çabuk yorulma, dilde yanma ve el-ayak parmaklarında uyuşma karıncalanma.",
+      "look": { "skin": "#DFC2AC", "hair": "#695A52", "hairStyle": "bun" },
+      "vitals": [
+        { "label": "Tansiyon", "value": "112/70", "unit": "mmHg", "flag": "normal" },
+        { "label": "Nabız", "value": "94", "unit": "/dk", "flag": "normal" },
+        { "label": "Solunum", "value": "18", "unit": "/dk", "flag": "normal" },
+        { "label": "Ateş", "value": "36,6", "unit": "°C", "flag": "normal" },
+        { "label": "SpO₂", "value": "98", "unit": "%", "flag": "normal" }
+      ],
+      "hr": 94,
+      "history": {
+        "ba_zaman": "Son 3 aydır yavaş yavaş gelişti.",
+        "eslik": "Merdiven çıkarken nefes nefese kalma, dilde ağrı/kızarıklık ve ayak tabanlarında uyuşma-dengesizlik hissi var.",
+        "halsizlik": "Evet, belirgin halsizlik var.",
+        "yasam": "Uzun yıllardır katı vejetaryen besleniyor; hayvansal gıda tüketmiyor."
+      },
+      "exam": {
+        "bb_konjonktiva": "Konjonktivalar soluk, skleralar hafif subikterik.",
+        "bb_agiz": "Dil düz, parlak ve kırmızı görünümlü (atrofik glossit / Hunter glossiti).",
+        "sn_duyu": "Her iki alt ekstremitede eldiven-çorap tarzında vibrasyon ve pozisyon duyusu azalmış.",
+        "sn_serebellar": "Romberg testi pozitif (gözler kapalıyken denge kaybı)."
+      },
+      "labs": {
+        "hemoglobin": ["8,2", "low"],
+        "hematokrit": ["25", "low"],
+        "mcv": ["116", "high"],
+        "lokosit": ["3.600", "low"],
+        "trombosit": ["135.000", "low"],
+        "retikulosit": ["0,4", "low"],
+        "b12": ["88", "low"],
+        "ferritin": ["74", "normal"],
+        "bilirubin": ["1,6", "high"]
+      },
+      "answer": ["anemi_b12"],
+      "explanation": "Makrositer anemi (MCV 116 fL), hafif pansitopeni, atrofik glossit ve nörolojik bulgular (vibrasyon/pozisyon duyusu kaybı, Romberg +) ile düşük serum B12 düzeyi (88 pg/mL) Vitamin B12 eksikliği anemisini (megaloblastik anemi) doğrular.",
+      "clinicalMeta": {
+        "seniorHint": "Kıdemli Dr. Selim: Aneminin yanında dilde düzleşme (glossit) ve ayaklarda vibrasyon duyusu kaybı (nöropati) var! Hemogramda MCV'ye ve Vitamin B12 düzeyine bak!",
+        "tusPearl": "Vitamin B12 eksikliği ile Folat eksikliğinin ikisi de megaloblastik makrositer anemi (MCV >100 fL) yapar; ancak NÖROLOJİK bulgular (subakut kombine dejenerasyon: vibrasyon/propriosepsiyon kaybı) yalnızca B12 eksikliğinde görülür.",
+        "txCorrect": "Parenteral (İM) Siyanokobalamin / Hidroksokobalamin (B12 vitamini) replasmanı",
+        "txDistractors": [
+          "Tek başına yüksek doz folik asit verilmesi (nörolojik hasarı ilerletir!)",
+          "Yalnızca oral demir sülfat başlanması",
+          "Acil splenektomi"
+        ],
+        "txExplain": "B12 eksikliğinde tek başına folik asit verilmesi anemiyi düzeltse bile nörolojik dejenerasyonu maskeler ve kalıcı sinir hasarını artırır; mutlaka B12 replasmanı yapılmalıdır."
+      }
+    },
+    {
+      "id": "siadh-1",
+      "patient": { "name": "Orhan P.", "age": 61, "sex": "E", "job": "Muhasebeci" },
+      "complaint": "3 gündür giderek artan halsizlik, sersemlik, bulantı ve bugün başlayan hafif dalgınlık.",
+      "look": { "skin": "#D7AC8C", "hair": "#828282", "hairStyle": "short" },
+      "vitals": [
+        { "label": "Tansiyon", "value": "124/76", "unit": "mmHg", "flag": "normal" },
+        { "label": "Nabız", "value": "76", "unit": "/dk", "flag": "normal" },
+        { "label": "Solunum", "value": "17", "unit": "/dk", "flag": "normal" },
+        { "label": "Ateş", "value": "36,6", "unit": "°C", "flag": "normal" },
+        { "label": "SpO₂", "value": "97", "unit": "%", "flag": "normal" }
+      ],
+      "hr": 76,
+      "history": {
+        "ba_zaman": "3 gün önce başladı.",
+        "gecmis_hastalik": "Son 2 haftadır depresyon nedeniyle yeni bir SSRI (sertralin) ilacı kullanmaya başlamış.",
+        "ilac_surekli": "Sertralin (2 haftadır).",
+        "sigara": "30 yıl günde 1 paket.",
+        "bulanti": "Evet, son 2 gündür bulantısı var.",
+        "uyku": "Bugün biraz dalgın ve konsantre olamıyor."
+      },
+      "exam": {
+        "gn_durum": "Hafif letarjik ve dalgın ama uyaranla koopere.",
+        "bb_agiz": "Mukozalar nemli (dehidratasyon yok).",
+        "ki_alt_odem": "Pretibiyal ödem yok (övolemik)."
+      },
+      "labs": {
+        "sodyum": ["116", "low"],
+        "osmolalite": ["244", "low"],
+        "potasyum": ["4,0", "normal"],
+        "ure": ["15", "low"],
+        "kreatinin": ["0,7", "normal"],
+        "kan_sekeri": ["96", "normal"],
+        "tsh": ["1,8", "normal"],
+        "kortizol": ["16,5", "normal"],
+        "akciger_grafisi": ["Akciğer alanları temiz, kitle veya konsolidasyon yok.", "normal"]
+      },
+      "answer": ["siadh"],
+      "explanation": "SSRI başlanması sonrası gelişen ağır hiponatremi (Na 116), düşük serum osmolalitesi (244), ödem ve dehidratasyon olmaksızın övolemik tablo, düşük üre ve normal tiroid/kortizol düzeyleri ilaç kaynaklı SIADH (Uygunsuz ADH Sendromu) tanısını koydurur.",
+      "clinicalMeta": {
+        "seniorHint": "Kıdemli Dr. Selim: Hasta ne ödemli ne dehidrate (övolemik)! Yeni SSRI ilacı başlamış ve dalgınlığı var. Mutlaka Sodyum, Serum Osmolalitesi, TSH ve Kortizol iste!",
+        "tusPearl": "SIADH tanısı için hasta ÖVOLEMİK olmalı, serum Na <135, serum osmolalitesi <275 mOsm/kg iken idrar osmolalitesi >100 ve idrar Na >30-40 mEq/L olmalı; ayrıca hipotiroidi ve adrenal yetmezlik (kortizol) dışlanmalıdır.",
+        "txCorrect": "Sorumlu ilacın (SSRI) kesilmesi + Sıvı kısıtlaması (ve nörolojik semptom varsa kontrollü %3 hipertonik salin)",
+        "txDistractors": [
+          "Bol miktarda hipotonik %5 dekstroz infüzyonu",
+          "Hızlıca 24 saatte Na düzeyini 25 mEq/L yükseltmek (ozmotik demiyelinizasyon yapar!)",
+          "Sadece oral potasyum takviyesi"
+        ],
+        "txExplain": "SIADH'da hipotonik sıvılar (ve %0,9 NaCl bile bazen) hiponatremiyi derinleştirir! Temel tedavi sıvı kısıtlaması ve etiyolojinin (SSRI) kaldırılmasıdır; Na artışı 24 saatte en fazla 8–10 mEq/L ile sınırlandırılmalıdır (santral pontin miyelinozis riski!)."
+      }
+    }
+  ]
+}

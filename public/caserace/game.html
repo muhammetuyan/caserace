@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CaseRace // Klinik Vaka Düellosu</title>
+  <meta name="description" content="CaseRace: Rastgele bir rakiple eşleş, kendi odandaki hastayı incele, tanıyı önce sen koy.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M9 3h22l6 7v17c0 6.5-7.5 10.5-17 11C10.5 37.5 3 33.5 3 27V10l6-7Z' fill='%2307222B' stroke='%235EEAC4' stroke-width='2.5'/%3E%3Cpath d='M5.5 22h5.5l2.6-5.5 3.6 11.5 4.2-15 3.4 9h8.5' fill='none' stroke='%235EEAC4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="refresh.css">
+</head>
+<body>
+  <script>try{var _t=localStorage.getItem('vd-theme')==='light'?'theme-light':'theme-dark';document.body.classList.add(_t);if(localStorage.getItem('vd-lang')==='en')document.documentElement.lang='en';}catch(e){document.body.classList.add('theme-dark');}</script>
+  <header class="top">
+    <div class="brand" id="brandHomeBtn" role="button" tabindex="0" title="CaseRace Ana Menü" aria-label="CaseRace ana menü" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }">
+      <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="3" y="3" width="34" height="34" rx="10" fill="#0F2937" stroke="#10B981" stroke-width="2.4"/>
+        <path d="M11 10.5h4M13 8.5v4" stroke="#10B981" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M7 22.5h5.5l2.8-6 3.8 12 4.2-15 3.2 9H33" fill="none" stroke="#34D399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-wordmark" aria-label="CaseRace">
+        <span class="bw-case">CASE</span><span class="bw-slash">/</span><span class="bw-race">RACE</span>
+      </span>
+    </div>
+
+    <nav class="top-nav" aria-label="Menü">
+      <button type="button" class="top-nav-btn" data-open-modal="howModal">Nasıl Oynanır</button>
+      <button type="button" class="top-nav-btn" data-open-modal="guideModal">Tanı Rehberi</button>
+      <button type="button" class="top-nav-btn" id="openAchBtn">Başarımlar <b class="ach-count-pill" id="achCountPill">0/30</b></button>
+      <button type="button" class="top-nav-btn" data-open-modal="lbModal">Sıralama</button>
+      <button type="button" class="top-nav-btn prem-nav-btn" data-open-modal="premiumModal">
+        <svg class="nav-crown-svg" viewBox="0 0 18 18" width="14" height="14" aria-hidden="true"><path d="M2.5 13.5h13l1-8-4.2 3L9 4l-3.3 4.5-4.2-3 1 8Z" fill="currentColor"/></svg>
+        <span class="prem-nav-label">Premium</span>
+        <b class="prem-sale-tag" aria-label="Yüzde 33 indirim">-%33</b>
+      </button>
+    </nav>
+
+    <div class="top-right">
+      <div class="top-telemetry-cluster">
+        <div class="online" id="online" aria-live="polite"></div>
+
+        <button type="button" class="lang-pill" id="langToggleBtn" title="Dili Değiştir / Switch Language" aria-label="Dil seçimi">
+          <span class="lang-opt" data-lang-opt="tr">TR</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-opt" data-lang-opt="en">EN</span>
+        </button>
+
+        <button type="button" class="theme-pill icon-only" id="themeToggleBtn" title="Açık / Koyu Mod" aria-label="Tema değiştir" aria-pressed="true">
+          <svg class="theme-svg sun-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 2.5v2.4M12 19.1v2.4M4.93 4.93l1.7 1.7M17.37 17.37l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.93 19.07l1.7-1.7M17.37 6.63l1.7-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-svg moon-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button type="button" class="sound-pill icon-only" id="soundToggleBtn" title="Ses Açık (Kapatmak için tıkla)" aria-label="Ses efektlerini aç veya kapat" aria-pressed="true">
+          <svg class="sound-svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M11 5L6.5 9H3v6h3.5L11 19V5z" fill="currentColor"/>
+            <path class="snd-waves" d="M15.2 8.8a4.5 4.5 0 0 1 0 6.4M18.2 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path class="snd-mute" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button type="button" class="hearts-pill" id="heartsPill" title="Canların ve yenilenme bekleme süresi">
+          <span class="hp-icon" id="heartsPillIcon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="14" height="14"><path fill="currentColor" d="M10 17.2s-6.4-4.1-7.8-8.1C1.1 6 3.1 3 6.2 3c1.6 0 3 .8 3.8 2 .8-1.2 2.2-2 3.8-2 3.1 0 5.1 3 4 6.1-1.4 4-7.8 8.1-7.8 8.1Z"/></svg>
+          </span>
+          <b id="heartsCount">5</b>
+          <span class="hp-timer" id="heartsTopTimer" hidden>15:00</span>
+        </button>
+      </div>
+
+      <!-- Sağ üst hesap alanı -->
+      <div class="top-account" id="topAccount">
+        <button type="button" class="btn top-auth-btn" id="openAuthBtn">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0 10c4.42 0 8 1.79 8 4v2H2v-2c0-2.21 3.58-4 8-4Z"/></svg>
+          <span>Giriş Yap / Hesap Aç</span>
+        </button>
+
+        <div class="top-user-bar" id="authIn" hidden>
+          <button type="button" class="user-chip" id="profileBtn" title="Profilim ve Hata Analizi">
+            <span class="avatar-with-flame">
+              <span class="user-avatar" id="userAvatar">Dr</span>
+              <span class="avatar-flame-badge" id="avatarFlameBadge" title="Günlük nöbet serisi: 0 gün">
+                <svg class="flame-svg" viewBox="0 0 32 38" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="flOuterTop" x1="0.5" y1="1" x2="0.5" y2="0">
+                      <stop offset="0%" stop-color="#DC2626"/>
+                      <stop offset="52%" stop-color="#F97316"/>
+                      <stop offset="100%" stop-color="#FBBF24"/>
+                    </linearGradient>
+                    <linearGradient id="flMidTop" x1="0.5" y1="1" x2="0.5" y2="0">
+                      <stop offset="0%" stop-color="#EA580C"/>
+                      <stop offset="60%" stop-color="#FBBF24"/>
+                      <stop offset="100%" stop-color="#FEF08A"/>
+                    </linearGradient>
+                    <linearGradient id="flCoreTop" x1="0.5" y1="1" x2="0.5" y2="0">
+                      <stop offset="0%" stop-color="#FDE047"/>
+                      <stop offset="100%" stop-color="#FFFBEB"/>
+                    </linearGradient>
+                  </defs>
+                  <path class="fl-tongue-outer" fill="url(#flOuterTop)" d="M16 1.5C15.2 6.8 9.2 10.6 6.8 16.5C4.4 22.3 6.2 29.8 11.4 33.6C14.1 35.6 17.9 35.6 20.6 33.6C25.8 29.8 27.6 22.3 25.2 16.5C23.5 12.4 20.8 10.8 20.4 7.8C19.1 9.8 17.8 10.4 17.6 8.2C17.4 5.8 16.8 3.5 16 1.5Z"/>
+                  <path class="fl-tongue-side" fill="url(#flOuterTop)" opacity="0.88" d="M10.5 11.5C7.2 15.2 5.4 20.8 7.5 26.5C9.2 21.5 11.6 18.8 11.8 14.2C11.9 13.1 11.3 12.1 10.5 11.5Z"/>
+                  <path class="fl-tongue-mid" fill="url(#flMidTop)" d="M16 8.5C14.8 12.6 10.4 15.6 9.4 20.6C8.4 25.4 11.1 31.2 16 32.8C20.9 31.2 23.6 25.4 22.6 20.6C21.6 15.6 17.4 13.2 16 8.5Z"/>
+                  <path class="fl-tongue-core" fill="url(#flCoreTop)" d="M16 16.2C14.6 19.2 12.4 21.4 12.4 25.2C12.4 28.6 14.1 31.0 16 31.8C17.9 31.0 19.6 28.6 19.6 25.2C19.6 21.4 17.4 19.2 16 16.2Z"/>
+                  <circle class="fl-spark s1" cx="12.5" cy="7" r="1.2" fill="#FEF08A"/>
+                  <circle class="fl-spark s2" cx="20.2" cy="9" r="1.0" fill="#FDBA74"/>
+                </svg>
+                <b class="flame-num" id="streakCount">0</b>
+              </span>
+            </span>
+            <span class="user-chip-info">
+              <b id="userName">Doktor</b>
+              <small id="userSubStat">Profil &amp; Hata Analizi</small>
+            </span>
+          </button>
+          <button class="btn icon-btn logout-ico-btn" type="button" id="logoutBtn" title="Çıkış yap" aria-label="Çıkış yap">
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+              <path d="M7.5 3.5H5a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 5 16.5h2.5M13 6.5l3.5 3.5L13 13.5M8 10h8.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="conn" id="conn" role="status" hidden>Bağlantı koptu. Yeniden bağlanılıyor…</div>
+  <div id="scene" aria-hidden="true"></div>
+
+  <main>
+    <!-- Lobi -->
+    <section id="v-lobby" class="view lobby">
+      <!-- Sol Şerit: GeoGuessr Tarzı Klinik Oyun Modu Seçici -->
+      <aside class="lobby-left-rail">
+        <div class="rail-section-head">
+          <span class="rail-code">TRİYAJ // MOD SEÇİMİ</span>
+        </div>
+        <div class="hub-grid" id="gameHub">
+          <div class="hub-card featured-card" data-triage="duel">
+            <div class="hub-card-head">
+              <span class="hub-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12h4l2.5-6 4 12 3-8 2 2h2.5"/>
+                </svg>
+              </span>
+              <span class="hub-tag live">1v1 · DERECELİ</span>
+            </div>
+            <h3>Canlı Düello</h3>
+            <p class="hub-sub">Aynı anda iki hasta odası; doğru tanıyı önce koyan kazanır.</p>
+            <button class="btn cta block" type="button" id="playBtn">Düelloya Gir</button>
+          </div>
+
+          <div class="hub-card sim-card" data-triage="sim">
+            <div class="hub-card-head">
+              <span class="hub-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+                  <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+                  <circle cx="20" cy="10" r="2"/>
+                </svg>
+              </span>
+              <span class="hub-tag bot">SOLO NÖBET</span>
+            </div>
+            <h3>Bot Doktor</h3>
+            <p class="hub-sub">Klinik karar ve tetkik bütçesi antrenmanı.</p>
+            <div class="bot-levels" role="group" aria-label="Bot zorluk seviyesi">
+              <button type="button" class="lvl-btn" data-level="stajyer">Stajyer</button>
+              <button type="button" class="lvl-btn on" data-level="asistan">Asistan</button>
+              <button type="button" class="lvl-btn" data-level="uzman">Uzman</button>
+            </div>
+            <button class="btn primary block" type="button" id="lobbyBotBtn">Nöbete Başla</button>
+          </div>
+
+          <div class="hub-card room-card" data-triage="room">
+            <div class="hub-card-head">
+              <span class="hub-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="3"/>
+                  <path d="M12 8v8M8 12h8"/>
+                </svg>
+              </span>
+              <span class="hub-tag pin">ÖZEL ODA</span>
+            </div>
+            <h3>Konsültasyon</h3>
+            <p class="hub-sub">6 haneli oda koduyla arkadaşınla karşılıklı vaka çöz.</p>
+            <div class="pin-join-row">
+              <input id="roomCodeInput" type="text" inputmode="numeric" maxlength="6" placeholder="ODA PIN" aria-label="6 haneli oda kodu" aria-describedby="roomErr">
+              <button class="btn primary" type="button" id="joinRoomBtn">Katıl</button>
+            </div>
+            <button class="btn ghost-light block" type="button" id="createRoomBtn">+ Oda Oluştur</button>
+            <p class="err" id="roomErr" role="alert"></p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Orta Sahne: 3B Hastane Odası Açık Görünüm & Alt Servis İstasyonu -->
+      <div class="lobby-center">
+        <div class="ward-hud-tag">
+          <span class="ward-dot" aria-hidden="true"></span>
+          <span id="wardHudLabel">ACİL SERVİS // GÖZLEM ODASI 01 · CANLI TELEMETRİ</span>
+        </div>
+        <p class="err lobby-err" id="nameErr" role="alert"></p>
+
+        <!-- Alt Servis İstasyonu (Birleşik Klinik Dock) -->
+        <div class="lobby-dock" aria-label="Hızlı klinik araçlar">
+          <button type="button" class="dock-btn" id="openQuestsBtn" data-open-modal="questsModal">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="3" width="12" height="14" rx="2"/>
+              <path d="M7.5 7.5h5M7.5 11h5M7.5 14h3"/>
+            </svg>
+            <span>Nöbet Görevleri</span>
+            <b class="ach-count-pill" id="questsCountPill">0/3</b>
+          </button>
+          <button type="button" class="dock-btn" id="openWarmupBtn">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 2L4.5 11h5l-1 7L15.5 9h-5l.5-7Z"/>
+            </svg>
+            <span>Hızlı Vaka</span>
+          </button>
+          <button type="button" class="dock-btn" id="openLabRefBtn" data-open-modal="labRefModal">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7.5 3h5M8.5 3v4.5L4.8 14.8A1.6 1.6 0 0 0 6.2 17h7.6a1.6 1.6 0 0 0 1.4-2.2L11.5 7.5V3"/>
+              <path d="M6.5 12.5h7"/>
+            </svg>
+            <span>Lab Cetveli</span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="lobby-side">
+        <!-- Hastane Hekim Kimlik Kartı -->
+        <div class="side-profile-card id-badge-card" id="lobbyProfileCard">
+          <div class="id-card-slot" aria-hidden="true"></div>
+          <div class="sp-head">
+            <div class="sp-id-row">
+              <span class="avatar-with-flame lg">
+                <div class="sp-avatar" id="spAvatar">Dr</div>
+                <span class="avatar-flame-badge lg" id="spFlameBadge" title="Günlük nöbet serisi: 0 gün">
+                  <svg class="flame-svg" viewBox="0 0 32 38" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="flOuterSp" x1="0.5" y1="1" x2="0.5" y2="0">
+                        <stop offset="0%" stop-color="#DC2626"/>
+                        <stop offset="52%" stop-color="#F97316"/>
+                        <stop offset="100%" stop-color="#FBBF24"/>
+                      </linearGradient>
+                      <linearGradient id="flMidSp" x1="0.5" y1="1" x2="0.5" y2="0">
+                        <stop offset="0%" stop-color="#EA580C"/>
+                        <stop offset="60%" stop-color="#FBBF24"/>
+                        <stop offset="100%" stop-color="#FEF08A"/>
+                      </linearGradient>
+                      <linearGradient id="flCoreSp" x1="0.5" y1="1" x2="0.5" y2="0">
+                        <stop offset="0%" stop-color="#FDE047"/>
+                        <stop offset="100%" stop-color="#FFFBEB"/>
+                      </linearGradient>
+                    </defs>
+                    <path class="fl-tongue-outer" fill="url(#flOuterSp)" d="M16 1.5C15.2 6.8 9.2 10.6 6.8 16.5C4.4 22.3 6.2 29.8 11.4 33.6C14.1 35.6 17.9 35.6 20.6 33.6C25.8 29.8 27.6 22.3 25.2 16.5C23.5 12.4 20.8 10.8 20.4 7.8C19.1 9.8 17.8 10.4 17.6 8.2C17.4 5.8 16.8 3.5 16 1.5Z"/>
+                    <path class="fl-tongue-side" fill="url(#flOuterSp)" opacity="0.88" d="M10.5 11.5C7.2 15.2 5.4 20.8 7.5 26.5C9.2 21.5 11.6 18.8 11.8 14.2C11.9 13.1 11.3 12.1 10.5 11.5Z"/>
+                    <path class="fl-tongue-mid" fill="url(#flMidSp)" d="M16 8.5C14.8 12.6 10.4 15.6 9.4 20.6C8.4 25.4 11.1 31.2 16 32.8C20.9 31.2 23.6 25.4 22.6 20.6C21.6 15.6 17.4 13.2 16 8.5Z"/>
+                    <path class="fl-tongue-core" fill="url(#flCoreSp)" d="M16 16.2C14.6 19.2 12.4 21.4 12.4 25.2C12.4 28.6 14.1 31.0 16 31.8C17.9 31.0 19.6 28.6 19.6 25.2C19.6 21.4 17.4 19.2 16 16.2Z"/>
+                    <circle class="fl-spark s1" cx="12.5" cy="7" r="1.2" fill="#FEF08A"/>
+                    <circle class="fl-spark s2" cx="20.2" cy="9" r="1.0" fill="#FDBA74"/>
+                  </svg>
+                  <b class="flame-num" id="spStreakCount">0</b>
+                </span>
+              </span>
+              <div>
+                <span class="sp-kicker">HEKİM KİMLİK KARTI <b class="prem-badge-sm" id="spPremiumBadge" hidden>👑 PRO</b></span>
+                <h2 id="spTitle">Doktor Profili</h2>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="sp-rank-box" id="spRankBox" title="Ünvanları gör">
+            <span class="spr-top">
+              <span class="spr-badge" id="spRankTitle">Klinik Gözlemci</span>
+              <small class="spr-pts" id="spRankPts">0 / 1.000p</small>
+            </span>
+            <span class="spr-bar"><i id="spRankFill" style="width:2%"></i></span>
+            <small class="spr-next" id="spRankNext">Sonraki: Dönem 4 Stajyer Doktor</small>
+          </button>
+
+          <div class="sp-hearts-box" id="spHeartsBox">
+            <div class="sph-top">
+              <div class="sph-icons" id="spHeartsIcons" aria-label="Can durumu"></div>
+              <b class="sph-count" id="spHeartsLabel">5 / 5 Can</b>
+            </div>
+            <div class="sph-sub">
+              <span class="sph-timer" id="spHeartsTimer">Nöbet enerjisi tam · Düelloya hazırsın</span>
+              <button type="button" class="sph-refill-btn" id="spRefillBtn" hidden>+ Can Kazan</button>
+            </div>
+          </div>
+
+          <p class="sp-desc" id="spDesc">Giriş yaparak serini başlat.</p>
+          <div class="sp-mini-stats" id="spMiniStats" hidden>
+            <div class="sp-stat"><b id="spCases">0</b><span>Vaka</span></div>
+            <div class="sp-stat"><b id="spAcc">%0</b><span>İsabet</span></div>
+            <div class="sp-stat"><b id="spMistakes">0</b><span>Hata</span></div>
+          </div>
+          <button type="button" class="btn ghost-light block" id="lobbyProfileBtn">Klinik Karne &amp; Hata Analizi</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Özel Oda Bekleme (Kahoot PIN Ekranı) -->
+    <section id="v-room" class="view center-card" hidden>
+      <div class="panel narrow pin-panel">
+        <span class="pin-badge">ÖZEL DÜELLO ODASI</span>
+        <h2>Oda PIN Kodu Hazır</h2>
+        <p>Arkadaşın lobideki <b>"Oda Kodu ile Gir"</b> kutusuna bu 6 haneli kodu yazdığında düello anında başlar.</p>
+        <div class="pin-display-wrap">
+          <div class="pin-digits" id="roomPinDisplay" role="status" aria-live="polite" aria-atomic="true">------</div>
+          <button type="button" class="btn ghost sm" id="copyPinBtn">Kodu Kopyala</button>
+        </div>
+        <div class="pulse" aria-hidden="true"></div>
+        <p class="muted">Rakip doktor bekleniyor…</p>
+        <div class="row">
+          <button class="btn ghost" id="cancelRoomBtn" type="button">Odayı Kapat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Eşleşme bekleme -->
+    <section id="v-queue" class="view center-card" hidden>
+      <div class="panel narrow">
+        <div class="pulse" aria-hidden="true"></div>
+        <h2>Rakip aranıyor</h2>
+        <p>Çevrimiçi bir oyuncu bulunduğunda maç hemen başlar.</p>
+        <div class="row">
+          <button class="btn ghost" id="cancelBtn" type="button">İptal et</button>
+          <button class="btn primary" id="botBtn" type="button" hidden>Bot ile oyna</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Eşleşti -->
+    <section id="v-intro" class="view center-card" hidden>
+      <div class="panel narrow">
+        <h2 id="introTitle" role="status" aria-live="polite" aria-atomic="true">Eşleşti</h2>
+        <p id="introText"></p>
+      </div>
+    </section>
+
+    <!-- Oyun -->
+    <section id="v-game" class="view" hidden>
+      <!-- Son 30 Saniye Kırmızı Alan / Kritik Hasta Uyarısı -->
+      <div class="red-zone-banner" id="redZoneBanner" role="status" aria-live="polite" hidden>
+        <span class="rz-siren" aria-hidden="true">!</span>
+        <span id="redZoneText">KOD KIRMIZI · Hastanın kliniği ağırlaşıyor, son 30 saniye — acil tanı ve ilk müdahale bekleniyor!</span>
+      </div>
+
+      <div class="game">
+        <article class="chart" id="chart" aria-labelledby="chartTitle">
+          <div class="monitor" id="monitorBox" role="img" aria-label="EKG izlemi">
+            <canvas id="ecgCard"></canvas>
+            <div class="hr-badge"><div class="hr-top"><span class="hr-heart" id="hrHeart" aria-hidden="true">♥</span><b id="hrNum"></b></div><span>atım/dk</span></div>
+          </div>
+
+          <div class="body" id="chartBody"></div>
+        </article>
+        <div class="stage">
+          <div class="hud">
+            <div class="hud-side you"><span class="hud-name" id="hudYouName">Sen</span><span class="hud-score" id="hudYou">0</span></div>
+            <div class="hud-mid">
+              <div class="hud-top-row">
+                <div class="hud-round" id="hudRound" role="status" aria-live="polite"></div>
+                <button type="button" class="hud-hearts" id="hudHeartsBtn" title="Canların ve yenilenme süresi">
+                  <span id="hudHeartsIcons"></span>
+                  <small id="hudHeartsTimer" hidden></small>
+                </button>
+                <button type="button" class="hud-imaging-pill" id="hudImagingBtn" title="Çekilen radyoloji, EKG, USG ve işlev testi görüntülerini aç">
+                  <span>PACS</span>
+                  <b id="hudImagingCount">0</b>
+                </button>
+                <button type="button" class="hud-focus-pill" id="focusToggleBtn" aria-pressed="true" title="Odak modu: arka planı koyulaştırır, menüleri öne çıkarır">
+                  <span class="hf-ico" aria-hidden="true">◎</span><span id="focusToggleLabel">Odak</span>
+                </button>
+              </div>
+              <div class="timer"><div class="timer-bar" id="timerBar"></div></div>
+              <div class="hud-time" id="timerText" aria-live="off"></div>
+              <button type="button" class="btn ghost sm hud-quit-btn" id="quitGameBtn" title="Maçtan ayrıl ve ana menüye dön">✕ Maçtan Çık</button>
+            </div>
+            <div class="hud-side opp"><span class="hud-name" id="hudOppName">Rakip</span><span class="hud-score" id="hudOpp">0</span></div>
+          </div>
+        </div>
+
+        <div class="right-column">
+          <!-- Sağ Tarafta Küçük Ayrı Menü: İlk Acil Müdahale & Reçete (+8 Puan) -->
+          <aside class="first-tx-menu" id="firstTxBox" data-hud="action-panel" aria-label="İlk Acil Müdahale Menüsü" hidden>
+            <button type="button" class="ftx-menu-toggle" id="firstTxToggleBtn" aria-expanded="true">
+              <span class="ftx-menu-title">ACİL İLK MÜDAHALE</span>
+              <span class="ftx-menu-badges">
+                <em class="ftx-picked-badge" id="firstTxPickedBadge" hidden>✓ Seçildi</em>
+                <em class="ftx-bonus-tag">+8P</em>
+                <span class="ftx-caret" id="firstTxCaret" aria-hidden="true">▾</span>
+              </span>
+            </button>
+            <div class="ftx-menu-body" id="firstTxBody">
+              <p class="ftx-sub" id="firstTxPrompt">Bu hastada İLK ACİL YAKLAŞIM ne olmalıdır?</p>
+              <div class="ftx-options" id="firstTxOptions"></div>
+            </div>
+          </aside>
+
+          <aside class="clipboard" aria-label="Tanı ve hasta değerlendirme kontrolleri">
+            <div class="board">
+              <div class="paper">
+                <p class="form-title" id="chartTitle">KLİNİK TANI &amp; KARAR FORMU</p>
+                <p class="form-line">Hasta: <span id="pName"></span></p>
+                <h2>Tanıyı Kilitle</h2>
+
+                <!-- 1A vs 2A Seçici -->
+                <div class="diag-mode-tabs" role="tablist" aria-label="Tanı koyma yöntemi" aria-orientation="horizontal">
+                  <button type="button" role="tab" class="dm-tab on" id="tabMode2A" data-mode="2A" aria-selected="true" aria-controls="mode2ABox" tabindex="0">
+                    <b>2A · Genelden Özele</b>
+                    <small>5 Adımda Daralt (1 Geri Dönme Hakkı)</small>
+                  </button>
+                  <button type="button" role="tab" class="dm-tab" id="tabMode1A" data-mode="1A" aria-selected="false" aria-controls="mode1ABox" tabindex="-1">
+                    <b>1A · Klavye ile Yaz</b>
+                    <small>Direkt Yaz (1–3 Harf Hata Payı)</small>
+                  </button>
+                </div>
+
+                <!-- Yöntem 2A: Genelden Özele 5 Basamaklı Huni (1 Geri Dönme Hakkı, İpucusuz) -->
+                <div id="mode2ABox" class="diag-mode-box" role="tabpanel" aria-labelledby="tabMode2A" tabindex="0">
+                  <p class="hint">Seçtiğin basamak kilitlenir (vaka boyunca yalnızca <b>1 kez geri dönme hakkın</b> vardır) ve tur bitene kadar doğru/yanlış ipucu gösterilmez.</p>
+                  <div id="checklist" class="checklist funnel-box" aria-label="Tanı basamakları"></div>
+                </div>
+
+                <!-- Yöntem 1A: Klavye ile Direkt Yazma (1-3 Harf Hatası Toleranslı) -->
+                <div id="mode1ABox" class="diag-mode-box" role="tabpanel" aria-labelledby="tabMode1A" tabindex="0" hidden>
+                  <p class="hint">Tanıyı klavyeyle doğrudan yaz (1–3 harf yazım hatası kabul edilir; rastgele/anlamsız ifadeler reddedilir, sonuç tur sonunda açıklanır).</p>
+                  <div class="direct-input-row">
+                    <input type="text" id="directDiagInput" class="direct-diag-input" placeholder="Örn: Diyabetik ketoasidoz, STEMI…" autocomplete="off" spellcheck="false" aria-label="Tanını doğrudan yaz">
+                    <button type="button" class="btn primary sm" id="addTypedDiagBtn">Kilitle &amp; Ekle</button>
+                  </div>
+                  <div id="typedDiagList" class="typed-diag-list"></div>
+                </div>
+
+                <p class="count" id="selCount" role="status" aria-live="polite" aria-atomic="true"></p>
+                <button class="btn primary block" id="submitBtn" type="button" disabled>Cevabı gönder</button>
+                <p class="opp-status" id="oppStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Mobil Sekme Seçici (Sadece <= 860px ekranlarda görünür; hasta üstte sabit kalır) -->
+      <nav class="mob-game-nav" id="mobGameNav" aria-label="Mobil Oyun Menüsü">
+        <button type="button" class="mob-nav-btn on" data-mob-view="chart">
+          <span>Hasta Dosyası</span>
+        </button>
+        <button type="button" class="mob-nav-btn" data-mob-view="diag">
+          <span>Tanı &amp; Müdahale</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- Vaka sonucu -->
+    <section id="v-result" class="view" hidden>
+      <div class="panel result">
+        <h2 id="resTitle" role="status" aria-live="polite" aria-atomic="true"></h2>
+        <p class="diag">Doğru tanı: <strong id="resDiag"></strong></p>
+        <ul class="paths" id="resPaths"></ul>
+        <div class="funnel-result-box" id="resFunnelBox">
+          <h4>5 Basamaklı Klinik Akıl Yürütme Yolu</h4>
+          <div id="resFunnel" class="res-funnel-steps"></div>
+        </div>
+
+        <div class="score-row">
+          <div class="score-card you" data-hud="result-card" data-hud-role="you">
+            <div class="who-line"><span id="resYouName">Sen</span><span class="delta" id="resYouDelta"></span></div>
+            <div class="res-heart-banner" id="resHeartBanner"></div>
+            <div class="chips" id="resYouChips"></div>
+            <p class="break" id="resYouBreak"></p>
+            <p class="break used" id="resYouUsed"></p>
+          </div>
+          <div class="score-card opp" data-hud="result-card" data-hud-role="opp">
+            <div class="who-line"><span id="resOppName"></span><span class="delta" id="resOppDelta"></span></div>
+            <p class="opp-case" id="resOppCase"></p>
+            <p class="break" id="resOppBreak"></p>
+          </div>
+        </div>
+
+        <section class="explain">
+          <h3>Neden bu tanı?</h3>
+          <p id="resExplain"></p>
+        </section>
+
+        <!-- İlk Acil Müdahale Sonucu & TUS İncisi Spot Bilgi -->
+        <div class="res-clinical-extras">
+          <div class="res-tx-card" id="resTxBox" hidden></div>
+          <div class="res-pearl-card" id="resTusPearlBox" hidden></div>
+        </div>
+
+        <div class="totals" id="resTotals"></div>
+        <div class="row end">
+          <span class="auto" id="nextCount"></span>
+          <button class="btn ghost" id="resProfileBtn" type="button">Hata Analizim</button>
+          <button class="btn primary" id="nextBtn" type="button">Sonraki vaka</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Maç sonu -->
+    <section id="v-end" class="view center-card" hidden>
+      <div class="panel end-panel">
+        <h2 id="endTitle" role="status" aria-live="polite" aria-atomic="true"></h2>
+        <div class="end-score" id="endScore"></div>
+        <p class="muted" id="endNote"></p>
+        <h3>Sıralama</h3>
+        <div id="lbEnd"></div>
+        <div class="row">
+          <button class="btn ghost" id="lobbyBtn" type="button">Lobiye dön</button>
+          <button class="btn ghost" id="endProfileBtn" type="button">Hata Analizim</button>
+          <button class="btn primary" id="againBtn" type="button">Tekrar oyna</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rakip ayrıldı -->
+    <section id="v-left" class="view center-card" hidden>
+      <div class="panel narrow">
+        <h2>Rakibin ayrıldı</h2>
+        <p>Maç sona erdi ve sıralamaya yazılmadı. Yeni bir rakip arayabilirsin.</p>
+        <div class="row">
+          <button class="btn ghost" id="leftLobbyBtn" type="button">Lobiye dön</button>
+          <button class="btn primary" id="leftAgainBtn" type="button">Yeni rakip bul</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Başarımlar & Kariyer Ünvanları Penceresi -->
+  <div class="modal-backdrop" id="achModal" role="dialog" aria-modal="true" aria-labelledby="achModalTitle" hidden>
+    <div class="modal-card glass-dark ach-modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">AKADEMİK KARİYER &amp; ROZETLER</span>
+          <h2 id="achModalTitle">Başarımlar &amp; Ünvanlar</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeAchBtn" aria-label="Kapat">✕</button>
+      </div>
+
+      <section class="career-showcase" id="lobbyCareerShowcase" aria-label="Kariyer ünvanları ve başarımlar">
+        <div class="cs-head">
+          <div>
+            <span class="cs-kicker">Mevcut Ünvan</span>
+            <h3 id="csCurrentTitle">Klinik Gözlemci</h3>
+          </div>
+          <div class="cs-pts-pill">
+            <b id="csCurrentPts">0 Puan</b>
+            <small id="csNextRankHint">Sonraki ünvan: 1.000 puan</small>
+          </div>
+        </div>
+        <div class="cs-progress-bar"><i id="csProgressFill" style="width:2%"></i></div>
+
+        <div class="ach-tabs" role="tablist" aria-label="Başarım sekmeleri">
+          <button type="button" role="tab" class="ach-tab on" data-ach-tab="ach" aria-selected="true">Başarımlar <small id="csAchCount">0 / 30</small></button>
+          <button type="button" role="tab" class="ach-tab" data-ach-tab="ranks" aria-selected="false">Ünvanlar</button>
+        </div>
+
+        <div class="ach-pane" data-ach-pane="ach">
+          <div class="cs-ach-grid" id="csAchGrid"></div>
+        </div>
+        <div class="ach-pane" data-ach-pane="ranks" hidden>
+          <div class="cs-ranks-track" id="csRanksTrack"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Nasıl Oynanır (ilk açılışta otomatik gösterilir) -->
+  <div class="modal-backdrop" id="howModal" role="dialog" aria-modal="true" aria-labelledby="howModalTitle" hidden>
+    <div class="modal-card glass-dark info-modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">KLİNİK PROTOKOL</span>
+          <h2 id="howModalTitle">Nasıl Oynanır?</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
+      </div>
+      <ol class="how-steps">
+        <li><span class="hs-num">1</span><div><b>Hastayı incele</b><small>Anamnez, muayene ve tetkik iste. Basit istekler <b>1 hak</b>, ileri testler <b>3–4 hak</b>.</small></div></li>
+        <li><span class="hs-num">2</span><div><b>Sonuçları bekle</b><small>Kan ve idrar testleri <b>5–10 sn</b> sürer; bu sırada muayeneye devam et.</small></div></li>
+        <li><span class="hs-num">3</span><div><b>Tanıyı kilitle</b><small>Tanıyı doğrudan <b>yaz</b> ya da <b>5 adımda</b> genelden özele daralt.</small></div></li>
+      </ol>
+      <ul class="points how-points" aria-label="Puanlama">
+        <li class="plus">Vaka başı 0–100 puan</li>
+        <li class="speed" id="ruleFree">10 hak ücretsiz</li>
+        <li class="minus" id="rulePenalty">Aşımda hak başı −2 puan</li>
+      </ul>
+      <div class="how-foot">
+        <label class="how-dont"><input type="checkbox" id="howDontShow"> Bir daha gösterme</label>
+        <button type="button" class="btn cta" data-close-modal>Anladım</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Klinik Tanı Rehberi -->
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle" hidden>
+    <div class="modal-card glass-dark info-modal-card wide">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">AYIRICI TANI REHBERİ</span>
+          <h2 id="guideModalTitle">Genelden Özele 5 Basamak</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
+      </div>
+      <div class="rg-body guide-body">
+        <div class="rg-steps">
+          <div class="rg-step"><span>1</span><b>Sendromik Kategori</b><small>Geniş sistem grubu (Kardiyovasküler, GİS, Endokrin…)</small></div>
+          <div class="rg-step"><span>2</span><b>Mekanizma</b><small>İskemik, İnflamatuvar, Metabolik, Obstrüktif…</small></div>
+          <div class="rg-step"><span>3</span><b>Organ / Sistem</b><small>Koroner arterler, Endokrin pankreas, Alveoller…</small></div>
+          <div class="rg-step"><span>4</span><b>Etiyoloji</b><small>Plak rüptürü, İnsülin eksikliği, Bakteriyel invazyon…</small></div>
+          <div class="rg-step"><span>5</span><b>Spesifik Tanı</b><small>Hedef tetkiklerle nihai tanıyı doğrula.</small></div>
+        </div>
+        <div class="rg-warnings">
+          <span>Tek bulguya aşırı güvenme.</span>
+          <span>Negatif bulguları göz ardı etme.</span>
+          <span>Yeni veri geldikçe ayırıcı tanıyı güncelle.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sıralama -->
+  <div class="modal-backdrop" id="lbModal" role="dialog" aria-modal="true" aria-labelledby="lbModalTitle" hidden>
+    <div class="modal-card glass-dark info-modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">DERECELİ NÖBET LİSTESİ</span>
+          <h2 id="lbModalTitle">Genel Sıralama</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
+      </div>
+      <div class="lb-panel lb-modal-body"><div id="lbLobby"></div></div>
+    </div>
+  </div>
+
+  <!-- Sağ Üstten Açılan Giriş / Hesap Aç Modalı -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" hidden>
+    <div class="modal-card glass-dark" id="authBox">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">Doktor Hesabı</span>
+          <h2 id="authModalTitle">Case//RACE'e Giriş</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeAuthBtn" aria-label="Kapat">✕</button>
+      </div>
+      <p class="modal-sub">Günlük serini (streak) korumak, oda kurmak ve klinik hata analizini takip etmek için giriş yap.</p>
+
+      <div id="authOut">
+        <div class="tabs auth-tabs" role="tablist" aria-label="Hesap işlemi">
+          <button type="button" role="tab" class="tab on" id="tabLogin" aria-selected="true" aria-controls="authForm" tabindex="0">Giriş yap</button>
+          <button type="button" role="tab" class="tab" id="tabReg" aria-selected="false" aria-controls="authForm" tabindex="-1">Hesap aç</button>
+        </div>
+        <form id="authForm" novalidate>
+          <label class="fld" id="fName" hidden>Doktor adın
+            <input id="aName" maxlength="20" autocomplete="nickname" placeholder="Örn. Dr. Elif">
+          </label>
+          <label class="fld">E-posta
+            <input id="aEmail" type="email" autocomplete="email" placeholder="ornek@mail.com" required>
+          </label>
+          <label class="fld">Şifre
+            <input id="aPass" type="password" autocomplete="current-password" placeholder="En az 8 karakter" required>
+          </label>
+          <button class="btn cta block" type="submit" id="authSubmit">Giriş yap</button>
+        </form>
+        <div id="gWrap" hidden>
+          <div class="or"><span>ya da</span></div>
+          <div id="gBtn"></div>
+        </div>
+        <p class="err" id="authErr" role="alert"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Doktor Profili, Avatar Seçimi ve Minimal Klinik Hata Karnesi -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle" hidden>
+    <div class="modal-card profile-modal-card minimal-profile">
+      <div class="modal-head">
+        <div class="prof-id">
+          <button type="button" class="prof-avatar-lg prof-avatar-btn" id="profAvatar" title="Profil resmini değiştir">Dr</button>
+          <div>
+            <span class="modal-kicker">Doktor Profili <b class="prem-badge-sm" id="profPremiumBadge" hidden>👑 PREMIUM</b></span>
+            <h2 id="profileModalTitle">Dr. Oyuncu</h2>
+            <p class="prof-email" id="profEmail"></p>
+          </div>
+        </div>
+        <div class="prof-head-actions">
+          <button type="button" class="btn sm prem-cta-sm" id="profPremiumBtn">👑 Premium</button>
+          <button type="button" class="modal-close dark" id="closeProfileBtn" aria-label="Kapat">✕</button>
+        </div>
+      </div>
+
+      <!-- Kompakt Profil Resmi Seçici -->
+      <div class="avatar-picker-bar" id="avatarPickerBar">
+        <span class="ap-label">Profil Resmi:</span>
+        <div class="ap-presets" id="avatarPresets"></div>
+        <label class="ap-upload-btn" title="Kendi fotoğrafını yükle">
+          <span>Fotoğraf Yükle</span>
+          <input type="file" id="avatarUploadInput" accept="image/*" hidden>
+        </label>
+        <button type="button" class="ap-reset-btn" id="avatarResetBtn" title="Baş harflere dön">Sıfırla</button>
+      </div>
+
+      <!-- Kompakt Seri & 4 Ana Metrik -->
+      <div class="streak-banner compact-streak">
+        <div class="streak-main">
+          <span class="streak-big-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 28" width="22" height="26"><path fill="#F97316" d="M12 1C11.2 5.2 6.8 8.2 5 12.8 3.2 17.3 4.6 23 8.6 25.8c2 1.5 4.8 1.5 6.8 0 4-2.8 5.4-8.5 3.6-13-1.3-3.1-3.3-4.3-3.6-6.6-1 1.5-2 2-2.2.3-.2-1.8-.6-3.6-1.2-5.5Z"/><path fill="#FDE047" d="M12 11.5c-1.1 2.4-2.8 4-2.8 7 0 2.6 1.3 4.4 2.8 5 1.5-.6 2.8-2.4 2.8-5 0-3-1.7-4.6-2.8-7Z"/></svg>
+          </span>
+          <div class="streak-nums">
+            <b id="profStreakNow">0 Günlük Seri</b>
+            <span class="streak-best" id="profStreakBest">En iyi: 0 gün</span>
+          </div>
+        </div>
+        <div class="streak-week" id="streakWeek" aria-label="Son 7 gün aktivitesi"></div>
+      </div>
+
+      <div class="prof-kpi-grid compact-kpi">
+        <div class="kpi-box"><span class="kpi-lbl">Vaka</span><b class="kpi-val" id="kpiRounds">0</b><small id="kpiGames">0 maç</small></div>
+        <div class="kpi-box"><span class="kpi-lbl">Tam İsabet</span><b class="kpi-val ok" id="kpiAccuracy">%0</b><small id="kpiPerfect">0 hatasız</small></div>
+        <div class="kpi-box"><span class="kpi-lbl">Ort. Hak</span><b class="kpi-val" id="kpiAvgUnits">0.0</b><small>10 ücretsiz</small></div>
+        <div class="kpi-box"><span class="kpi-lbl">Klinik Puan</span><b class="kpi-val teal" id="kpiPoints">0</b><small id="kpiWins">0 galibiyet</small></div>
+      </div>
+
+      <!-- Profil Sekmeleri: Özet & Branş / Son Hatalar -->
+      <div class="prof-tabs" role="tablist">
+        <button type="button" role="tab" class="prof-tab on" data-prof-tab="overview" aria-selected="true">Branş Analizi &amp; Öneri</button>
+        <button type="button" role="tab" class="prof-tab" data-prof-tab="mistakes" aria-selected="false">Son Hatalar</button>
+      </div>
+
+      <div class="prof-pane" data-prof-pane="overview">
+        <div class="advice-banner" id="profAdviceBox">
+          <span class="adv-icon" aria-hidden="true">+</span>
+          <div>
+            <strong>Klinik Çalışma Önerisi</strong>
+            <p id="profAdviceText">Henüz yeterli vaka verisi yok. Birkaç vaka çözdükten sonra burada görünecek.</p>
+          </div>
+        </div>
+        <div class="prof-grid-2">
+          <section class="prof-sec">
+            <h3>Branş Dağılımı</h3>
+            <div id="catStatsList" class="stat-bars"></div>
+          </section>
+          <section class="prof-sec">
+            <h3>Zorlandığın Tanılar</h3>
+            <div id="weakDiseasesList" class="weak-list"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="prof-pane" data-prof-pane="mistakes" hidden>
+        <section class="prof-sec mistakes-sec">
+          <h3>Son Hata Yapılan Vakalar</h3>
+          <div id="recentMistakesList" class="mistakes-list"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- CaseRace Premium Modalı (3 Kademeli VIP Üyelik & Karşılaştırmalı Satış Planları) -->
+  <div class="modal-backdrop" id="premiumModal" role="dialog" aria-modal="true" aria-labelledby="premiumModalTitle" hidden>
+    <div class="modal-card glass-dark premium-modal-card prem-tiers-modal">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">KLİNİK AKADEMİ ÜYELİĞİ</span>
+          <h2 id="premiumModalTitle">CaseRace <span class="premium-name">Premium</span> Planları</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
+      </div>
+
+      <div class="prem-status-banner" id="premStatusBanner">
+        <span id="premStatusText">Standart Üyelik · Yalnızca 10 TL farklarla tam klinik ayrıcalıklara geç!</span>
+      </div>
+
+      <div class="prem-tiers-grid" id="premTiersGrid">
+        <!-- 1. PAKET: Klinik Plus -->
+        <article class="prem-tier-card" data-tier-card="1">
+          <div class="ptc-head">
+            <span class="ptc-tag">1. PAKET · BAŞLANGIÇ</span>
+            <h3>Klinik Plus</h3>
+            <div class="ptc-price-box">
+              <b class="ptc-price">79,99 <small>TL/ay</small></b>
+              <span class="ptc-sub">Temel nöbet desteği</span>
+            </div>
+          </div>
+          <ul class="ptc-features">
+            <li class="ok"><span>✓</span><div><b>İsim Yanında Taç Rozeti</b><small>Adının yanında prestij tacı görünür</small></div></li>
+            <li class="no"><span>✕</span><div><b>Altın Parlayan İsim Yok</b><small>Yalnızca 2. ve 3. pakette açık</small></div></li>
+            <li class="no"><span>✕</span><div><b>Vaka Sonu TUS İncileri Yok</b><small>Klinik spot notlar kilitli kalır</small></div></li>
+            <li class="ok"><span>✓</span><div><b>Aylık 2× Can Doldurma</b><small>Her ay 2 kez anında 5/5 can</small></div></li>
+            <li class="ok"><span>✓</span><div><b>1.2× Can Doldurma Hızı</b><small>30 dk yerine 25 dk bekleme</small></div></li>
+            <li class="ok"><span>✓</span><div><b>+%3 Kariyer Puanı Bonusu</b><small>Her vakadan +%3 ekstra puan</small></div></li>
+          </ul>
+          <button type="button" class="btn ghost-light block ptc-btn" data-select-tier="1">Klinik Plus Seç · 79,99 TL</button>
+        </article>
+
+        <!-- 2. PAKET: Uzman Pro (Ara Paket) -->
+        <article class="prem-tier-card tier-mid" data-tier-card="2">
+          <div class="ptc-head">
+            <span class="ptc-tag pro">2. PAKET · STANDART PRO</span>
+            <h3>Uzman Pro</h3>
+            <div class="ptc-price-box">
+              <b class="ptc-price">89,99 <small>TL/ay</small></b>
+              <span class="ptc-sub">+10 TL ile TUS &amp; Altın İsim açılır</span>
+            </div>
+          </div>
+          <ul class="ptc-features">
+            <li class="ok"><span>✓</span><div><b>Altın Parlayan İsim &amp; Taç</b><small>Tüm ekranlarda adın altın parlar</small></div></li>
+            <li class="ok"><span>✓</span><div><b>Vaka Sonu TUS İncileri Açık</b><small>Her vaka sonu yüksek verimli spotlar</small></div></li>
+            <li class="ok"><span>✓</span><div><b>Aylık 3× Can Doldurma</b><small>Her ay 3 kez anında 5/5 can</small></div></li>
+            <li class="ok"><span>✓</span><div><b>1.5× Can Doldurma Hızı</b><small>30 dk yerine 20 dk bekleme</small></div></li>
+            <li class="ok"><span>✓</span><div><b>+%5 Kariyer Puanı Bonusu</b><small>Her vakadan +%5 ekstra puan</small></div></li>
+          </ul>
+          <button type="button" class="btn primary block ptc-btn" data-select-tier="2">Uzman Pro Seç · 89,99 TL</button>
+        </article>
+
+        <!-- 3. PAKET: Ordinaryüs VIP (En Avantajlı Ana Hedef Paket) -->
+        <article class="prem-tier-card tier-vip featured" data-tier-card="3">
+          <div class="ptc-ribbon">ÖNERİLEN · +10 TL FARKLA 3× KARİYER BONUSU</div>
+          <div class="ptc-head">
+            <span class="ptc-tag vip">3. PAKET · TAM DONANIM VIP</span>
+            <h3>👑 <span class="premium-name">Ordinaryüs VIP</span></h3>
+            <div class="ptc-price-box">
+              <div class="ptc-anchor"><del>149,99 TL</del> <span class="ptc-save">%33 Avantaj</span></div>
+              <b class="ptc-price gold">99,99 <small>TL/ay</small></b>
+              <span class="ptc-sub">2. paketten yalnızca 10 TL farkla maksimum güç</span>
+            </div>
+          </div>
+          <ul class="ptc-features">
+            <li class="ok highlight"><span>✓</span><div><b>24K Altın Parlayan İsim &amp; VIP Taç</b><small>Lobi, düello ve sıralamada özel altın ışıltı</small></div></li>
+            <li class="ok highlight"><span>✓</span><div><b>Tüm TUS İncileri &amp; Klinik Spotlar</b><small>Sınav odaklı tüm ayırıcı tanı sırları açık</small></div></li>
+            <li class="ok highlight"><span>✓</span><div><b>Aylık 5× Anında Can Doldurma</b><small>Her ay tam 5 kez beklemeden can fulleme</small></div></li>
+            <li class="ok highlight"><span>✓</span><div><b>2× Maksimum Can Yenilenme Hızı</b><small>Yarı yarıya süre: 30 dk yerine 15 dk</small></div></li>
+            <li class="ok highlight"><span>✓</span><div><b>Tam +%15 Kariyer Puanı Bonusu</b><small>Pro paketin 3 katı hızla ünvan atla</small></div></li>
+          </ul>
+          <button type="button" class="btn prem-cta-lg block ptc-btn" id="activatePremiumBtn" data-select-tier="3">Ordinaryüs VIP Başlat · 99,99 TL</button>
+        </article>
+      </div>
+
+      <div class="prem-foot-row">
+        <p class="ppc-note" id="premSimNote">Ödeme sistemi simülasyon modundadır; kart bilgisi gerekmeden dilediğin paketi anında test edebilirsin.</p>
+        <button type="button" class="btn ghost sm prem-cancel-btn" id="cancelPremiumBtn" hidden>Aboneliği İptal Et</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nöbet Enerjisi (Can) & Klinik Pratik Modalı -->
+  <div class="modal-backdrop" id="heartsModal" role="dialog" aria-modal="true" aria-labelledby="heartsModalTitle" hidden>
+    <div class="modal-card glass-dark hearts-modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">NÖBET ENERJİSİ</span>
+          <h2 id="heartsModalTitle">Canların &amp; Yenilenme Süresi</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeHeartsBtn" aria-label="Kapat">✕</button>
+      </div>
+
+      <div class="hm-stage">
+        <div class="hm-hearts-row" id="hmHeartsRow" aria-label="Mevcut canların"></div>
+        <div class="hm-status-text" id="hmStatusText">5 / 5 Can Dolu</div>
+        <p class="hm-rule-note">Hatalı/eksik tanıda veya <b>devam eden maçtan çıkıldığında 1 can</b> eksilir. İlk 1–2 can kaybında yenilenme <b>30 dakika</b>, 3–5 can kaybında ise <b>60 dakika</b> sürer.</p>
+      </div>
+
+      <div class="hm-countdown-box" id="hmCountdownBox" hidden>
+        <div class="hmc-top">
+          <span class="hmc-label">Sonraki Canın Dolmasına Kalan Süre</span>
+          <b class="hmc-clock" id="hmClock">30:00</b>
+        </div>
+        <div class="hmc-bar"><i id="hmProgressBar" style="width:0%"></i></div>
+        <small class="hmc-all" id="hmAllFullText">Tüm canların dolması: 30:00</small>
+      </div>
+
+      <div class="hm-actions">
+        <button type="button" class="btn cta block hm-practice-btn" id="startPracticeQuizBtn">
+          Hızlı Klinik Soru Çöz (+1 Can Kazan)
+        </button>
+        <button type="button" class="btn ghost-light block hm-coffee-btn" id="instantRefillBtn">
+          Tüm Canları Anında Doldur (5/5)
+        </button>
+      </div>
+
+      <div class="hm-quiz-box" id="hmQuizBox" hidden>
+        <div class="hmq-head">
+          <span class="hmq-badge">KLİNİK PRATİK</span>
+          <small>Doğru tanıyı seçerek anında +1 can kazan</small>
+        </div>
+        <p class="hmq-who" id="hmqWho"></p>
+        <p class="hmq-complaint" id="hmqComplaint"></p>
+        <div class="hmq-vitals" id="hmqVitals"></div>
+        <div class="hmq-options" id="hmqOptions"></div>
+        <p class="hmq-feedback" id="hmqFeedback" hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PACS / Klinik Görüntüleme ve İşlev Testleri Arşivi Modalı -->
+  <div class="modal-backdrop" id="imagingModal" role="dialog" aria-modal="true" aria-labelledby="imagingModalTitle" hidden>
+    <div class="modal-card glass-dark imaging-modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">HASTANE PACS İSTASYONU</span>
+          <h2 id="imagingModalTitle">Görüntüleme &amp; İşlev Arşivi</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeImagingBtn" aria-label="Kapat">✕</button>
+      </div>
+      <div class="im-layout">
+        <aside class="im-sidebar" id="imagingThumbList" aria-label="Çekilen görüntüler listesi"></aside>
+        <section class="im-viewer" id="imagingViewerArea" aria-live="polite"></section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Günlük Nöbet Görevleri Modalı -->
+  <div class="modal-backdrop" id="questsModal" role="dialog" aria-modal="true" aria-labelledby="questsModalTitle" hidden>
+    <div class="modal-card glass-dark info-modal-card quests-modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">GÜNLÜK NÖBET HEDEFLERİ</span>
+          <h2 id="questsModalTitle">Nöbet Görevleri</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
+      </div>
+      <p class="qm-sub">Görevleri tamamlayarak ekstra <b>Kariyer Puanı</b> ve <b>+1 Nöbet Canı</b> kazanabilirsin.</p>
+      <div class="quests-list" id="dailyQuestsList"></div>
+    </div>
+  </div>
+
+  <!-- Hızlı Vaka Isınma (1-Soru Pratik) Modalı -->
+  <div class="modal-backdrop" id="warmupModal" role="dialog" aria-modal="true" aria-labelledby="warmupModalTitle" hidden>
+    <div class="modal-card glass-dark info-modal-card warmup-modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">RİSKSİZ TRİYAJ ANTRENMANI</span>
+          <h2 id="warmupModalTitle">Hızlı Vaka Isınma</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
+      </div>
+      <div class="wu-topbar">
+        <span class="wu-streak-pill" id="warmupStreakPill">Seri: 0</span>
+        <button type="button" class="btn primary sm" id="nextWarmupBtn">↻ Yeni Vaka Getir</button>
+      </div>
+      <div class="hm-quiz-box wu-quiz-box" id="warmupQuizBox">
+        <p class="hmq-who" id="wuWho">Hasta yükleniyor…</p>
+        <p class="hmq-complaint" id="wuComplaint"></p>
+        <div class="hmq-vitals" id="wuVitals"></div>
+        <div class="hmq-options" id="wuOptions"></div>
+        <p class="hmq-feedback" id="wuFeedback" hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Laboratuvar & Vital Referans Cep Cetveli Modalı -->
+  <div class="modal-backdrop" id="labRefModal" role="dialog" aria-modal="true" aria-labelledby="labRefModalTitle" hidden>
+    <div class="modal-card glass-dark info-modal-card wide labref-modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">KLİNİK REFERANS ARŞİVİ</span>
+          <h2 id="labRefModalTitle">Laboratuvar &amp; Vital Cetveli</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
+      </div>
+      <div class="lr-controls">
+        <input type="search" id="labRefSearch" class="lr-search" placeholder="Parametre ara (ör. Troponin, pH, Lökosit, Potasyum, SpO₂)…" aria-label="Parametre ara">
+        <div class="lr-cats" id="labRefCats">
+          <button type="button" class="lr-cat on" data-lrcat="all">Tümü</button>
+          <button type="button" class="lr-cat" data-lrcat="vital">Monitör &amp; Vital</button>
+          <button type="button" class="lr-cat" data-lrcat="hemogram">Hemogram</button>
+          <button type="button" class="lr-cat" data-lrcat="biyokimya">Biyokimya</button>
+          <button type="button" class="lr-cat" data-lrcat="kangazi">Kan Gazı &amp; Kardiyak</button>
+        </div>
+      </div>
+      <div class="lr-table-wrap">
+        <table class="lr-table">
+          <thead>
+            <tr><th>Parametre</th><th>Normal Aralık</th><th>Kritik / Klinik İpucu</th></tr>
+          </thead>
+          <tbody id="labRefBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">Eğitim amaçlıdır; gerçek hasta bakımında tıbbi tavsiye yerine geçmez.</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2714 @@
+{
+  "_not": "Bu dosya her vakada AYNI olan sabit içeriktir: muayene satırları, anamnez soruları, tetkik listesi ve tanı ağacı. Hasta oyuncuya ipucu vermesin diye bu listeler vakadan vakaya değişmez; vakaya özgü cevaplar cases.json içindedir. 'normal' alanı, vakada özel bir cevap yazılmadıysa gösterilen (olumsuz/normal) cevaptır.",
+  "exam": [
+    {
+      "id": "genel",
+      "label": "Genel görünüm",
+      "rows": [
+        {
+          "id": "gn_durum",
+          "label": "Genel durum, şuur, oryantasyon, kooperasyon",
+          "normal": "Genel durumu iyi, şuur açık, oryante, koopere."
+        },
+        {
+          "id": "gn_yapi",
+          "label": "Kilo ve vücut yapısı",
+          "normal": "Vücut yapısı normal, belirgin bir yapı bozukluğu yok."
+        },
+        {
+          "id": "gn_durus",
+          "label": "Duruş, motor aktivite ve yürüyüş",
+          "normal": "Duruş ve yürüyüş doğal, anormal hareket yok."
+        },
+        {
+          "id": "gn_koku",
+          "label": "Koku (olfaksasyon)",
+          "normal": "Belirgin bir koku yok."
+        }
+      ]
+    },
+    {
+      "id": "nabiz",
+      "label": "Vital & Nabız Muayenesi",
+      "rows": [
+        {
+          "id": "vt_tansiyon",
+          "label": "Kan basıncı (Tansiyon) ölçümü (sfomanometre)",
+          "normal": "Tansiyon: {bp} mmHg."
+        },
+        {
+          "id": "vt_ates",
+          "label": "Vücut sıcaklığı (Ateş) ölçümü (termometre)",
+          "normal": "Ateş: {temp} °C."
+        },
+        {
+          "id": "nb_nabiz",
+          "label": "Nabızlar (karotis, radial, ulnar, brakiyal, femoral, popliteal, pedal)",
+          "normal": "Tüm nabızlar dolgun, ritmik ve eşit palpe ediliyor."
+        },
+        {
+          "id": "nb_kapiller",
+          "label": "Kapiller dolum zamanı",
+          "normal": "2 saniyenin altında, periferik dolaşım doğal."
+        }
+      ]
+    },
+    {
+      "id": "lenf",
+      "label": "Lenf nodu muayenesi",
+      "rows": [
+        {
+          "id": "ln_basboyun",
+          "label": "Baş ve boyun (oksipital, postauriküler, preauriküler, parotis, submandibular, submental, servikal, supraklaviküler)",
+          "normal": "Palpe edilen lenf nodu yok."
+        },
+        {
+          "id": "ln_aksiller",
+          "label": "Aksiller lenf nodları",
+          "normal": "Palpe edilen lenf nodu yok."
+        },
+        {
+          "id": "ln_epitroklear",
+          "label": "Epitroklear lenf nodu",
+          "normal": "Palpe edilen lenf nodu yok."
+        },
+        {
+          "id": "ln_inguinal",
+          "label": "İnguinal lenf nodları",
+          "normal": "Palpe edilen lenf nodu yok."
+        },
+        {
+          "id": "ln_popliteal",
+          "label": "Popliteal lenf nodları",
+          "normal": "Palpe edilen lenf nodu yok."
+        }
+      ]
+    },
+    {
+      "id": "basboyun",
+      "label": "Baş ve boyun",
+      "rows": [
+        {
+          "id": "bb_inspeksiyon",
+          "label": "İnspeksiyon (şekil, saçlı deri, cilt, yüz ifadesi, göz kapakları, burun, dudaklar, kulaklar)",
+          "normal": "Baş boyun inspeksiyonunda özellik görülmedi."
+        },
+        {
+          "id": "bb_konjonktiva",
+          "label": "Konjonktiva ve sklera (solukluk, sarılık)",
+          "normal": "Konjonktivalar pembe, sklera anikterik."
+        },
+        {
+          "id": "bb_agiz",
+          "label": "Ağız içi (renk, nem, siyanoz)",
+          "normal": "Ağız içi doğal, mukozalar nemli, siyanoz yok."
+        },
+        {
+          "id": "bb_boyun",
+          "label": "Boyun (ense sertliği, juguler venöz dolgunluk)",
+          "normal": "Ense sertliği yok, juguler venöz dolgunluk yok."
+        },
+        {
+          "id": "bb_orofarenks",
+          "label": "Orofarenks, tonsiller ve kulak zarı (otoskopi)",
+          "normal": "Orofarenks doğal, tonsillerde hipertrofi/eksüda yok, kulak zarları doğal."
+        },
+        {
+          "id": "bb_pupil",
+          "label": "Pupiller (ışık refleksi, izokori) ve göz dibi",
+          "normal": "Pupiller izokorik, direkt ve indirekt ışık refleksleri bilateral pozitif."
+        }
+      ]
+    },
+    {
+      "id": "tiroid",
+      "label": "Tiroid",
+      "rows": [
+        {
+          "id": "td_insp",
+          "label": "İnspeksiyon",
+          "normal": "Boyunda görünür şişlik yok, yutkunmayla tiroid simetrik hareket ediyor."
+        },
+        {
+          "id": "td_palp",
+          "label": "Palpasyon",
+          "normal": "Palpasyonla tiroid ele gelmiyor."
+        },
+        {
+          "id": "td_osk",
+          "label": "Oskültasyon",
+          "normal": "Tiroid üzerinde üfürüm işitilmedi."
+        }
+      ]
+    },
+    {
+      "id": "kalp",
+      "label": "Kalp",
+      "rows": [
+        {
+          "id": "kl_insp",
+          "label": "İnspeksiyon (apeks vurusu, pulsasyonlar, skar, deformite)",
+          "normal": "Ek pulsasyon, skar ya da deformite yok."
+        },
+        {
+          "id": "kl_palp",
+          "label": "Palpasyon (apikal vuru, sağ ventrikül aktivitesi, tril)",
+          "normal": "Kalp tepe atımı 5. interkostal aralıkta, midklaviküler çizgide. Tril yok."
+        },
+        {
+          "id": "kl_mitral",
+          "label": "Oskültasyon: mitral odak",
+          "normal": "Ritmik. S1 ve S2 doğal. Ek ses yok. Üfürüm, frotman işitilmedi."
+        },
+        {
+          "id": "kl_trikuspit",
+          "label": "Oskültasyon: triküspit odak",
+          "normal": "S1 ve S2 doğal. Üfürüm işitilmedi."
+        },
+        {
+          "id": "kl_pulmoner",
+          "label": "Oskültasyon: pulmoner odak",
+          "normal": "S2 doğal. Üfürüm işitilmedi."
+        },
+        {
+          "id": "kl_aort",
+          "label": "Oskültasyon: aort odağı",
+          "normal": "S2 doğal. Üfürüm işitilmedi."
+        },
+        {
+          "id": "kl_karotis",
+          "label": "Oskültasyon: karotis arterleri",
+          "normal": "Karotis üzerinde üfürüm işitilmedi."
+        }
+      ]
+    },
+    {
+      "id": "gogus",
+      "label": "Göğüs (akciğer)",
+      "rows": [
+        {
+          "id": "gg_insp",
+          "label": "İnspeksiyon (şekil, deformite, simetri; sağ-sol, ön-arka)",
+          "normal": "Göğüs anomalisi saptanmadı, simetrik. Solunum rahat."
+        },
+        {
+          "id": "gg_ekspansiyon",
+          "label": "Palpasyon: solunuma katılım (ekspansiyon)",
+          "normal": "Her iki hemitoraks solunuma eşit katılıyor."
+        },
+        {
+          "id": "gg_fremitus",
+          "label": "Palpasyon: taktil fremitus",
+          "normal": "Taktil fremitus her iki tarafta eşit."
+        },
+        {
+          "id": "gg_perk",
+          "label": "Perküsyon (yukarıdan aşağıya, bilateral, üst-orta-alt zon)",
+          "normal": "Her iki hemitoraksta sonor (rezonans) ses alınıyor."
+        },
+        {
+          "id": "gg_osk",
+          "label": "Oskültasyon (ön, arka ve yan alanlar)",
+          "normal": "Solunum sesleri doğal. Ral, ronküs işitilmedi."
+        }
+      ]
+    },
+    {
+      "id": "batin",
+      "label": "Batın",
+      "rows": [
+        {
+          "id": "bt_insp",
+          "label": "İnspeksiyon (yara izi, distansiyon, kitle, stria)",
+          "normal": "İnspeksiyonla batında özellik görülmedi."
+        },
+        {
+          "id": "bt_osk",
+          "label": "Oskültasyon (barsak sesleri, aort ve renal arter üfürümleri)",
+          "normal": "Barsak sesleri doğal. Üfürüm işitilmedi."
+        },
+        {
+          "id": "bt_perk_kc",
+          "label": "Perküsyon: karaciğer üst sınırı ve Traube alanı",
+          "normal": "Karaciğer üst sınırı doğal. Traube açık."
+        },
+        {
+          "id": "bt_perk_asit",
+          "label": "Perküsyon: asit (ışınsal perküsyon, yer değiştiren matite)",
+          "normal": "Asit bulgusu yok."
+        },
+        {
+          "id": "bt_yuzeyel",
+          "label": "Yüzeyel palpasyon (rijidite, hassasiyet, ağrı yeri)",
+          "normal": "Hassasiyet ve rijidite yok."
+        },
+        {
+          "id": "bt_derin",
+          "label": "Derin palpasyon (defans, rebound, kitle, hepatomegali, splenomegali)",
+          "normal": "Defans ve rebound yok. Kitle saptanmadı. Karaciğer ve dalak ele gelmedi."
+        },
+        {
+          "id": "bt_murphy",
+          "label": "Murphy belirtisi",
+          "normal": "Murphy belirtisi negatif."
+        },
+        {
+          "id": "bt_mcburney",
+          "label": "McBurney noktası",
+          "normal": "McBurney noktasında hassasiyet yok."
+        },
+        {
+          "id": "bt_bobrek",
+          "label": "Böbrek palpasyonu",
+          "normal": "Böbrekler ele gelmiyor."
+        },
+        {
+          "id": "bt_kva",
+          "label": "Kostovertebral açı hassasiyeti",
+          "normal": "Kostovertebral açı hassasiyeti saptanmadı."
+        },
+        {
+          "id": "bt_rektal",
+          "label": "Rektal tuşe (melena, hematokezya, prostat, hassasiyet)",
+          "normal": "Anal tonus doğal, ele gelen kitle yok, eldivene bulaşan kan/melena yok."
+        }
+      ]
+    },
+    {
+      "id": "urogenital",
+      "label": "Ürogenital",
+      "rows": [
+        {
+          "id": "ug_ureter",
+          "label": "Üreter traseleri ve suprapubik bölge",
+          "normal": "Üreter traseleri ve suprapubik bölge palpasyonla hassas değil."
+        },
+        {
+          "id": "ug_glob",
+          "label": "Glob vesikale",
+          "normal": "Glob yok."
+        },
+        {
+          "id": "ug_genital",
+          "label": "Dış genital organlar",
+          "normal": "Genital organlar haricen doğal."
+        }
+      ]
+    },
+    {
+      "id": "kasiskelet",
+      "label": "Kas-iskelet",
+      "rows": [
+        {
+          "id": "ki_el",
+          "label": "Eller: tırnaklar ve cilt (kırılganlık, çukurlaşma, çizgilenme, çomak parmak)",
+          "normal": "Tırnaklar ve el cildi doğal, çomak parmak yok."
+        },
+        {
+          "id": "ki_ust",
+          "label": "Üst ekstremite eklemleri (omuz, dirsek, el bileği, el): inspeksiyon, palpasyon, hareket açıklığı",
+          "normal": "Şişlik, hassasiyet ve hareket kısıtlılığı yok."
+        },
+        {
+          "id": "ki_alt_odem",
+          "label": "Alt ekstremite ödemi",
+          "normal": "Pretibiyal ödem yok."
+        },
+        {
+          "id": "ki_alt_eklem",
+          "label": "Alt ekstremite eklemleri (kalça, diz, ayak bileği, ayak; FABERE testi)",
+          "normal": "Eklem hareketleri doğal, şişlik ve hassasiyet yok. FABERE negatif."
+        },
+        {
+          "id": "ki_homans",
+          "label": "Baldır muayenesi (Homans testi)",
+          "normal": "Baldırda hassasiyet yok, Homans negatif."
+        },
+        {
+          "id": "ki_omurga",
+          "label": "Omurga inspeksiyonu ve hareket açıklığı (Schober testi)",
+          "normal": "Omurga doğal, hareket açıklığı normal. Schober normal."
+        },
+        {
+          "id": "ki_kuvvet_ust",
+          "label": "Kas gücü: üst ekstremite (deltoid, biseps, triseps, el bileği, parmaklar)",
+          "normal": "Kas gücü her iki tarafta tam (5/5)."
+        },
+        {
+          "id": "ki_kuvvet_alt",
+          "label": "Kas gücü: alt ekstremite (iliopsoas, hamstring, kuadriseps, tibialis anterior, gastroknemius)",
+          "normal": "Kas gücü her iki tarafta tam (5/5)."
+        }
+      ]
+    },
+    {
+      "id": "cilt",
+      "label": "Cilt",
+      "rows": [
+        {
+          "id": "cl_genel",
+          "label": "Cilt (renk, nem, turgor, kızarıklık, döküntü, ekimoz, stria)",
+          "normal": "Cilt muayenesi doğal. Kızarıklık, döküntü, ekimoz ve stria yok."
+        }
+      ]
+    },
+    {
+      "id": "sinir",
+      "label": "Sinir sistemi",
+      "rows": [
+        {
+          "id": "sn_kranial",
+          "label": "Kranial sinirler",
+          "normal": "Kranial sinir harabiyetini düşündürecek bulgu yok."
+        },
+        {
+          "id": "sn_refleks",
+          "label": "Derin tendon refleksleri",
+          "normal": "Derin tendon refleksleri normoaktif."
+        },
+        {
+          "id": "sn_duyu",
+          "label": "Duyu muayenesi (yüzeyel dokunma, ağrı, vibrasyon)",
+          "normal": "Tüm dermatomlarda dokunma, ağrı ve vibrasyon duyusu doğal."
+        },
+        {
+          "id": "sn_serebellar",
+          "label": "Serebellar testler (parmak-burun, disdiadokokinezi, Romberg)",
+          "normal": "Parmak-burun ve ardışık hareketler doğal, dismetri yok, Romberg negatif."
+        },
+        {
+          "id": "sn_meninks",
+          "label": "Meninks iritasyon bulguları (Kernig, Brudzinski) ve Babinski",
+          "normal": "Kernig ve Brudzinski negatif, Babinski bilateral fleksör."
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "id": "oyku",
+      "label": "Yakınmanın öyküsü",
+      "questions": [
+        {
+          "id": "ba_zaman",
+          "ask": "Şikayetiniz ne zaman başladı?",
+          "normal": "Tam olarak hatırlanmıyor, belirgin bir zamanı yok."
+        },
+        {
+          "id": "ba_sekil",
+          "ask": "Ani mi, yavaş yavaş mı başladı?",
+          "normal": "Özel bir şey söylenemiyor."
+        },
+        {
+          "id": "siddet",
+          "ask": "Şiddeti nasıl? Günlük işlerinizi etkiliyor mu?",
+          "normal": "Günlük işleri belirgin etkilemiyor."
+        },
+        {
+          "id": "yer",
+          "ask": "Yakınmanın yeri neresi? Başka bir yere yayılıyor mu?",
+          "normal": "Belirli bir yeri yok, yayılma yok."
+        },
+        {
+          "id": "kotulestiren",
+          "ask": "Şikayetinizi kötüleştiren bir şey var mı?",
+          "normal": "Kötüleştiren belirli bir şey yok."
+        },
+        {
+          "id": "rahatlatan",
+          "ask": "Şikayetinizi rahatlatan bir şey var mı?",
+          "normal": "Rahatlatan belirli bir şey yok."
+        },
+        {
+          "id": "eslik",
+          "ask": "Buna eşlik eden başka şikayetleriniz var mı?",
+          "normal": "Başka bir şikayet yok."
+        },
+        {
+          "id": "daha_once",
+          "ask": "Daha önce de böyle bir şikayetiniz oldu mu?",
+          "normal": "Hayır, daha önce olmadı."
+        },
+        {
+          "id": "oncesinde",
+          "ask": "Şikayetler başlamadan önce neler oldu?",
+          "normal": "Hatırlanan belirgin bir olay yok."
+        }
+      ]
+    },
+    {
+      "id": "ozgecmis",
+      "label": "Özgeçmiş",
+      "questions": [
+        {
+          "id": "gecmis_hastalik",
+          "ask": "Daha önce geçirdiğiniz ya da bilinen hastalıklarınız var mı?",
+          "normal": "Bilinen bir hastalık yok."
+        },
+        {
+          "id": "ameliyat",
+          "ask": "Hiç ameliyat oldunuz mu?",
+          "normal": "Hayır, ameliyat öyküsü yok."
+        },
+        {
+          "id": "travma",
+          "ask": "Önemli bir kaza ya da travma geçirdiniz mi?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "yatis",
+          "ask": "Daha önce hastanede yattınız mı?",
+          "normal": "Hayır, hastane yatışı yok."
+        },
+        {
+          "id": "alerji",
+          "ask": "Bilinen bir ilaç ya da besin alerjiniz var mı?",
+          "normal": "Hayır, bilinen bir alerji yok."
+        }
+      ]
+    },
+    {
+      "id": "ilac",
+      "label": "Kullandığı ilaçlar",
+      "questions": [
+        {
+          "id": "ilac_surekli",
+          "ask": "Sürekli kullandığınız bir ilaç var mı?",
+          "normal": "Düzenli kullanılan bir ilaç yok."
+        },
+        {
+          "id": "ilac_alternatif",
+          "ask": "Bitkisel ürün, vitamin/takviye ya da reçetesiz ilaç kullanıyor musunuz?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "ilac_eski",
+          "ask": "Daha önce uzun süre kullandığınız ilaçlar oldu mu?",
+          "normal": "Hayır, hatırlanan bir şey yok."
+        }
+      ]
+    },
+    {
+      "id": "aliskanlik",
+      "label": "Alışkanlıklar",
+      "questions": [
+        {
+          "id": "sigara",
+          "ask": "Sigara kullanıyor musunuz? Ne kadar?",
+          "normal": "Hayır, sigara kullanımı yok."
+        },
+        {
+          "id": "alkol",
+          "ask": "Alkol kullanıyor musunuz?",
+          "normal": "Hayır, alkol kullanımı yok."
+        }
+      ]
+    },
+    {
+      "id": "kisisel",
+      "label": "Kişisel ve sosyal öykü",
+      "questions": [
+        {
+          "id": "meslek",
+          "ask": "Mesleğiniz nedir? Nasıl bir çalışma düzeniniz var?",
+          "normal": "Mesleği: {job}."
+        },
+        {
+          "id": "yasam",
+          "ask": "Kiminle yaşıyorsunuz? Aile ve sosyal durumunuz nasıl?",
+          "normal": "Aile ve sosyal yaşamda dikkat çeken bir sorun yok."
+        },
+        {
+          "id": "cocuk",
+          "ask": "Çocuk sahibi olma beklentiniz var mı?",
+          "normal": "Şu an için özel bir beklenti yok.",
+          "minAge": 18
+        }
+      ]
+    },
+    {
+      "id": "soygecmis",
+      "label": "Soygeçmişi",
+      "questions": [
+        {
+          "id": "soy_dm",
+          "ask": "Anne, baba ya da kardeşlerinizde şeker hastalığı var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "soy_ht",
+          "ask": "Birinci derece akrabalarınızda yüksek tansiyon var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "soy_kkh",
+          "ask": "Ailede kalp krizi ya da koroner kalp hastalığı geçiren var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "soy_diger",
+          "ask": "Ailede başka kalıtsal ya da önemli bir hastalık var mı? (tiroid hastalığı, kanser vb.)",
+          "normal": "Hayır, bilinen bir şey yok."
+        }
+      ]
+    },
+    {
+      "id": "s_genel",
+      "label": "Sistem sorgusu: genel durum",
+      "questions": [
+        {
+          "id": "kilo",
+          "ask": "Son zamanlarda kilo değişikliği oldu mu?",
+          "normal": "Hayır, kilo değişimi yok."
+        },
+        {
+          "id": "ates",
+          "ask": "Ateşiniz çıktı mı? Titreme oldu mu?",
+          "normal": "Hayır, ateş yok."
+        },
+        {
+          "id": "halsizlik",
+          "ask": "Halsizlik ya da çabuk yorulma var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "istah",
+          "ask": "İştahınız nasıl?",
+          "normal": "İştah normal."
+        }
+      ]
+    },
+    {
+      "id": "s_bas",
+      "label": "Sistem sorgusu: baş ve boyun",
+      "questions": [
+        {
+          "id": "bas_agri",
+          "ask": "Baş ağrınız var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "bas_donmesi",
+          "ask": "Baş dönmesi yaşıyor musunuz?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "isitme",
+          "ask": "İşitme kaybı ya da kulak çınlaması var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "gorme",
+          "ask": "Görme ile ilgili bir sorununuz var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "yutma",
+          "ask": "Yutma güçlüğü var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "boyun_sislik",
+          "ask": "Boyunda şişlik fark ettiniz mi?",
+          "normal": "Hayır, yok."
+        }
+      ]
+    },
+    {
+      "id": "s_solunum",
+      "label": "Sistem sorgusu: solunum",
+      "questions": [
+        {
+          "id": "nefes",
+          "ask": "Nefes darlığı var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "oksuruk",
+          "ask": "Öksürük var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "balgam",
+          "ask": "Balgam çıkarıyor musunuz? Rengi nasıl?",
+          "normal": "Hayır, balgam yok."
+        },
+        {
+          "id": "apne",
+          "ask": "Uykuda horlama ya da nefes durması oluyor mu?",
+          "normal": "Hayır, böyle bir şey yok."
+        }
+      ]
+    },
+    {
+      "id": "s_kv",
+      "label": "Sistem sorgusu: kalp ve damar",
+      "questions": [
+        {
+          "id": "gogus_agri",
+          "ask": "Göğüs ağrınız var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "carpinti",
+          "ask": "Çarpıntı hissediyor musunuz?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "efor",
+          "ask": "Merdiven çıkarken ya da yürürken nefes darlığı oluyor mu?",
+          "normal": "Hayır, efor kapasitesi normal."
+        }
+      ]
+    },
+    {
+      "id": "s_gis",
+      "label": "Sistem sorgusu: sindirim",
+      "questions": [
+        {
+          "id": "bulanti",
+          "ask": "Bulantı var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "kusma",
+          "ask": "Kusma oldu mu?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "karin_agri",
+          "ask": "Karın ağrısı var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "ishal",
+          "ask": "İshal var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "kabizlik",
+          "ask": "Kabızlık var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "gis_kanama",
+          "ask": "Dışkıda kan ya da siyah renkli dışkılama oldu mu?",
+          "normal": "Hayır, yok."
+        }
+      ]
+    },
+    {
+      "id": "s_ug",
+      "label": "Sistem sorgusu: idrar ve genital",
+      "questions": [
+        {
+          "id": "poliuri",
+          "ask": "Çok idrara çıkma (poliüri) var mı?",
+          "normal": "Hayır, idrar miktarı ve sıklığı normal."
+        },
+        {
+          "id": "nokturi",
+          "ask": "Geceleri idrar için kalkıyor musunuz?",
+          "normal": "Hayır, kalkmıyor."
+        },
+        {
+          "id": "dizuri",
+          "ask": "İdrar yaparken yanma ya da ağrı var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "adet",
+          "ask": "Adet düzeniniz nasıl? Kanama miktarı değişti mi?",
+          "normal": "Adetler düzenli, kanama miktarında değişiklik yok.",
+          "femaleOnly": true
+        }
+      ]
+    },
+    {
+      "id": "s_noro",
+      "label": "Sistem sorgusu: sinir sistemi ve ruh sağlığı",
+      "questions": [
+        {
+          "id": "kuvvet",
+          "ask": "Kol ya da bacaklarda güç kaybı var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "denge",
+          "ask": "Dengesizlik yaşıyor musunuz?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "bilinc",
+          "ask": "Bayılma ya da şuur kaybı oldu mu?",
+          "normal": "Hayır, olmadı."
+        },
+        {
+          "id": "uyku",
+          "ask": "Uykunuz nasıl?",
+          "normal": "Uyku düzeni normal."
+        },
+        {
+          "id": "anksiyete",
+          "ask": "Sıkıntı, endişe ya da ruhsal bir yakınmanız var mı?",
+          "normal": "Hayır, yok."
+        }
+      ]
+    },
+    {
+      "id": "s_kas",
+      "label": "Sistem sorgusu: kas ve eklem",
+      "questions": [
+        {
+          "id": "eklem_agri",
+          "ask": "Eklem ağrınız var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "yurume",
+          "ask": "Yürümede güçlük var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "eklem_sislik",
+          "ask": "Eklemlerde şişlik ya da kızarıklık var mı?",
+          "normal": "Hayır, yok."
+        }
+      ]
+    },
+    {
+      "id": "s_cilt",
+      "label": "Sistem sorgusu: cilt",
+      "questions": [
+        {
+          "id": "dokuntu",
+          "ask": "Ciltte döküntü var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "kasinti",
+          "ask": "Kaşıntı var mı?",
+          "normal": "Hayır, yok."
+        },
+        {
+          "id": "kizariklik",
+          "ask": "Ciltte kızarıklık var mı?",
+          "normal": "Hayır, yok."
+        }
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "hemogram",
+      "label": "Hemogram",
+      "tests": [
+        {
+          "id": "lokosit",
+          "label": "Lökosit",
+          "unit": "/µL",
+          "ref": "4.000–10.000",
+          "normal": "7.200",
+          "v": {
+            "child": {
+              "ref": "5.000–13.000",
+              "normal": "8.400"
+            }
+          },
+          "cost": 1,
+          "waitSec": 6
+        },
+        {
+          "id": "hemoglobin",
+          "label": "Hemoglobin",
+          "unit": "g/dL",
+          "ref": "12–16",
+          "normal": "13,4",
+          "v": {
+            "E": {
+              "ref": "13–17",
+              "normal": "14,8"
+            },
+            "child": {
+              "ref": "11,5–15,5",
+              "normal": "13,0"
+            }
+          },
+          "cost": 1,
+          "waitSec": 6
+        },
+        {
+          "id": "hematokrit",
+          "label": "Hematokrit",
+          "unit": "%",
+          "ref": "36–46",
+          "normal": "40",
+          "v": {
+            "E": {
+              "ref": "41–53",
+              "normal": "45"
+            },
+            "child": {
+              "ref": "35–45",
+              "normal": "39"
+            }
+          },
+          "cost": 1,
+          "waitSec": 6
+        },
+        {
+          "id": "mcv",
+          "label": "MCV",
+          "unit": "fL",
+          "ref": "80–100",
+          "normal": "89",
+          "cost": 1,
+          "waitSec": 6
+        },
+        {
+          "id": "trombosit",
+          "label": "Trombosit",
+          "unit": "/µL",
+          "ref": "150.000–450.000",
+          "normal": "260.000",
+          "cost": 1,
+          "waitSec": 6
+        },
+        {
+          "id": "eozinofil",
+          "label": "Eozinofil",
+          "unit": "%",
+          "ref": "1–4",
+          "normal": "2",
+          "cost": 1,
+          "waitSec": 6
+        }
+      ]
+    },
+    {
+      "id": "anemi",
+      "label": "Anemi incelemesi",
+      "tests": [
+        {
+          "id": "ferritin",
+          "label": "Ferritin",
+          "unit": "ng/mL",
+          "ref": "15–150",
+          "normal": "60",
+          "v": {
+            "E": {
+              "ref": "30–400",
+              "normal": "120"
+            }
+          },
+          "cost": 2,
+          "waitSec": 8
+        },
+        {
+          "id": "demir",
+          "label": "Serum demiri",
+          "unit": "µg/dL",
+          "ref": "60–170",
+          "normal": "95",
+          "cost": 2,
+          "waitSec": 7
+        },
+        {
+          "id": "tdbk",
+          "label": "Demir bağlama kapasitesi (TDBK)",
+          "unit": "µg/dL",
+          "ref": "250–400",
+          "normal": "320",
+          "cost": 2,
+          "waitSec": 7
+        },
+        {
+          "id": "b12",
+          "label": "Vitamin B12",
+          "unit": "pg/mL",
+          "ref": "200–900",
+          "normal": "420",
+          "cost": 2,
+          "waitSec": 8
+        },
+        {
+          "id": "retikulosit",
+          "label": "Retikülosit",
+          "unit": "%",
+          "ref": "0,5–2,5",
+          "normal": "1,2",
+          "cost": 2,
+          "waitSec": 7
+        }
+      ]
+    },
+    {
+      "id": "seker",
+      "label": "Glukoz ve diyabet",
+      "tests": [
+        {
+          "id": "kan_sekeri",
+          "label": "Kan şekeri (glukoz)",
+          "unit": "mg/dL",
+          "ref": "70–140",
+          "normal": "98",
+          "cost": 1,
+          "waitSec": 5
+        },
+        {
+          "id": "hba1c",
+          "label": "HbA1c",
+          "unit": "%",
+          "ref": "<5,7",
+          "normal": "5,2",
+          "cost": 2,
+          "waitSec": 8
+        }
+      ]
+    },
+    {
+      "id": "bobrek",
+      "label": "Böbrek işlevi ve elektrolitler",
+      "tests": [
+        {
+          "id": "ure",
+          "label": "Üre",
+          "unit": "mg/dL",
+          "ref": "17–43",
+          "normal": "28",
+          "cost": 1,
+          "waitSec": 6
+        },
+        {
+          "id": "kreatinin",
+          "label": "Kreatinin",
+          "unit": "mg/dL",
+          "ref": "0,5–1,0",
+          "normal": "0,8",
+          "v": {
+            "E": {
+              "ref": "0,7–1,3",
+              "normal": "1,0"
+            },
+            "child": {
+              "ref": "0,3–0,7",
+              "normal": "0,5"
+            }
+          },
+          "cost": 1,
+          "waitSec": 6
+        },
+        {
+          "id": "sodyum",
+          "label": "Sodyum",
+          "unit": "mEq/L",
+          "ref": "135–145",
+          "normal": "140",
+          "cost": 1,
+          "waitSec": 6
+        },
+        {
+          "id": "potasyum",
+          "label": "Potasyum",
+          "unit": "mEq/L",
+          "ref": "3,5–5,0",
+          "normal": "4,2",
+          "cost": 1,
+          "waitSec": 6
+        },
+        {
+          "id": "kalsiyum",
+          "label": "Kalsiyum",
+          "unit": "mg/dL",
+          "ref": "8,5–10,5",
+          "normal": "9,4",
+          "cost": 2,
+          "waitSec": 7
+        },
+        {
+          "id": "osmolalite",
+          "label": "Serum osmolalitesi",
+          "unit": "mOsm/kg",
+          "ref": "275–295",
+          "normal": "288",
+          "cost": 2,
+          "waitSec": 8
+        }
+      ]
+    },
+    {
+      "id": "karaciger",
+      "label": "Karaciğer ve pankreas işlevi",
+      "tests": [
+        {
+          "id": "alt",
+          "label": "ALT",
+          "unit": "U/L",
+          "ref": "0–40",
+          "normal": "22",
+          "cost": 1,
+          "waitSec": 7
+        },
+        {
+          "id": "ast",
+          "label": "AST",
+          "unit": "U/L",
+          "ref": "0–40",
+          "normal": "21",
+          "cost": 1,
+          "waitSec": 7
+        },
+        {
+          "id": "bilirubin",
+          "label": "Total bilirubin",
+          "unit": "mg/dL",
+          "ref": "0,2–1,2",
+          "normal": "0,6",
+          "cost": 2,
+          "waitSec": 7
+        },
+        {
+          "id": "albumin",
+          "label": "Albümin",
+          "unit": "g/dL",
+          "ref": "3,5–5,2",
+          "normal": "4,3",
+          "cost": 2,
+          "waitSec": 7
+        },
+        {
+          "id": "alp",
+          "label": "ALP (Alkalen fosfataz)",
+          "unit": "U/L",
+          "ref": "35–105",
+          "normal": "72",
+          "cost": 1,
+          "waitSec": 7
+        },
+        {
+          "id": "ggt",
+          "label": "GGT",
+          "unit": "U/L",
+          "ref": "5–40",
+          "normal": "24",
+          "cost": 1,
+          "waitSec": 7
+        },
+        {
+          "id": "amilaz",
+          "label": "Amilaz",
+          "unit": "U/L",
+          "ref": "28–100",
+          "normal": "56",
+          "cost": 2,
+          "waitSec": 7
+        },
+        {
+          "id": "lipaz",
+          "label": "Lipaz",
+          "unit": "U/L",
+          "ref": "13–60",
+          "normal": "32",
+          "cost": 2,
+          "waitSec": 7
+        }
+      ]
+    },
+    {
+      "id": "lipid",
+      "label": "Lipid profili",
+      "tests": [
+        {
+          "id": "kolesterol",
+          "label": "Total kolesterol",
+          "unit": "mg/dL",
+          "ref": "<200",
+          "normal": "172",
+          "cost": 2,
+          "waitSec": 7
+        },
+        {
+          "id": "ldl",
+          "label": "LDL kolesterol",
+          "unit": "mg/dL",
+          "ref": "<130",
+          "normal": "98",
+          "cost": 2,
+          "waitSec": 7
+        },
+        {
+          "id": "hdl",
+          "label": "HDL kolesterol",
+          "unit": "mg/dL",
+          "ref": ">40",
+          "normal": "52",
+          "cost": 2,
+          "waitSec": 7
+        },
+        {
+          "id": "trigliserit",
+          "label": "Trigliserit",
+          "unit": "mg/dL",
+          "ref": "<150",
+          "normal": "110",
+          "cost": 2,
+          "waitSec": 7
+        }
+      ]
+    },
+    {
+      "id": "tiroid",
+      "label": "Tiroid ve hormon testleri",
+      "tests": [
+        {
+          "id": "tsh",
+          "label": "TSH",
+          "unit": "mIU/L",
+          "ref": "0,4–4,0",
+          "normal": "1,9",
+          "cost": 3,
+          "waitSec": 9
+        },
+        {
+          "id": "st4",
+          "label": "Serbest T4",
+          "unit": "ng/dL",
+          "ref": "0,8–1,8",
+          "normal": "1,2",
+          "cost": 3,
+          "waitSec": 9
+        },
+        {
+          "id": "st3",
+          "label": "Serbest T3",
+          "unit": "pg/mL",
+          "ref": "2,0–4,4",
+          "normal": "3,1",
+          "cost": 3,
+          "waitSec": 9
+        },
+        {
+          "id": "antitpo",
+          "label": "Anti-TPO",
+          "unit": "IU/mL",
+          "ref": "<35",
+          "normal": "12",
+          "cost": 4,
+          "waitSec": 10
+        },
+        {
+          "id": "trab",
+          "label": "TSH reseptör antikoru (TRAb)",
+          "unit": "IU/L",
+          "ref": "<1,5",
+          "normal": "0,6",
+          "cost": 4,
+          "waitSec": 10
+        },
+        {
+          "id": "kortizol",
+          "label": "Serum kortizol (hormon)",
+          "unit": "µg/dL",
+          "ref": "6–23",
+          "normal": "14,2",
+          "cost": 3,
+          "waitSec": 9
+        }
+      ]
+    },
+    {
+      "id": "enflamasyon",
+      "label": "Enflamasyon, enfeksiyon ve antijen testleri",
+      "tests": [
+        {
+          "id": "crp",
+          "label": "CRP",
+          "unit": "mg/L",
+          "ref": "<5",
+          "normal": "2",
+          "cost": 2,
+          "waitSec": 6
+        },
+        {
+          "id": "esh",
+          "label": "Sedimentasyon (ESH)",
+          "unit": "mm/saat",
+          "ref": "0–20",
+          "normal": "8",
+          "cost": 1,
+          "waitSec": 6
+        },
+        {
+          "id": "prokalsitonin",
+          "label": "Prokalsitonin",
+          "unit": "ng/mL",
+          "ref": "<0,5",
+          "normal": "0,05",
+          "cost": 3,
+          "waitSec": 8
+        },
+        {
+          "id": "gaita_antijen",
+          "label": "Gaitada antijen testi (H. pylori / enterik patojen)",
+          "unit": "",
+          "ref": "Negatif",
+          "normal": "Negatif",
+          "cost": 3,
+          "waitSec": 6
+        },
+        {
+          "id": "kan_kulturu",
+          "label": "Kan kültürü",
+          "unit": "",
+          "ref": "Üreme yok",
+          "normal": "Üreme saptanmadı.",
+          "cost": 3,
+          "waitSec": 10
+        },
+        {
+          "id": "idrar_kulturu",
+          "label": "İdrar kültürü",
+          "unit": "",
+          "ref": "Üreme yok",
+          "normal": "Üreme saptanmadı.",
+          "cost": 2,
+          "waitSec": 9
+        }
+      ]
+    },
+    {
+      "id": "kardiyak",
+      "label": "Kardiyak ve pıhtılaşma belirteçleri",
+      "tests": [
+        {
+          "id": "troponin",
+          "label": "hs-Troponin I",
+          "unit": "ng/L",
+          "ref": "<20",
+          "normal": "4",
+          "cost": 3,
+          "waitSec": 8
+        },
+        {
+          "id": "ckmb",
+          "label": "CK-MB",
+          "unit": "U/L",
+          "ref": "<25",
+          "normal": "14",
+          "cost": 2,
+          "waitSec": 8
+        },
+        {
+          "id": "ntprobnp",
+          "label": "NT-proBNP",
+          "unit": "pg/mL",
+          "ref": "<125",
+          "normal": "60",
+          "cost": 3,
+          "waitSec": 9
+        },
+        {
+          "id": "ddimer",
+          "label": "D-dimer",
+          "unit": "ng/mL",
+          "ref": "<500",
+          "normal": "210",
+          "cost": 3,
+          "waitSec": 8
+        },
+        {
+          "id": "inr",
+          "label": "INR (Protrombin zamanı)",
+          "unit": "",
+          "ref": "0,8–1,2",
+          "normal": "1,0",
+          "cost": 2,
+          "waitSec": 7
+        }
+      ]
+    },
+    {
+      "id": "kangazi",
+      "label": "Arter kan gazı",
+      "tests": [
+        {
+          "id": "ph",
+          "label": "pH",
+          "unit": "",
+          "ref": "7,35–7,45",
+          "normal": "7,40",
+          "cost": 1,
+          "waitSec": 5
+        },
+        {
+          "id": "pco2",
+          "label": "pCO₂",
+          "unit": "mmHg",
+          "ref": "35–45",
+          "normal": "40",
+          "cost": 1,
+          "waitSec": 5
+        },
+        {
+          "id": "po2",
+          "label": "pO₂",
+          "unit": "mmHg",
+          "ref": "80–100",
+          "normal": "94",
+          "cost": 1,
+          "waitSec": 5
+        },
+        {
+          "id": "hco3",
+          "label": "HCO₃",
+          "unit": "mEq/L",
+          "ref": "22–28",
+          "normal": "24",
+          "cost": 1,
+          "waitSec": 5
+        },
+        {
+          "id": "laktat",
+          "label": "Laktat",
+          "unit": "mmol/L",
+          "ref": "0,5–2,2",
+          "normal": "1,1",
+          "cost": 2,
+          "waitSec": 5
+        }
+      ]
+    },
+    {
+      "id": "idrar",
+      "label": "Tam idrar tahlili",
+      "tests": [
+        {
+          "id": "idrar_le",
+          "label": "İdrar lökosit esteraz",
+          "unit": "",
+          "ref": "negatif",
+          "normal": "negatif",
+          "cost": 1,
+          "waitSec": 5
+        },
+        {
+          "id": "idrar_nitrit",
+          "label": "İdrar nitrit",
+          "unit": "",
+          "ref": "negatif",
+          "normal": "negatif",
+          "cost": 1,
+          "waitSec": 5
+        },
+        {
+          "id": "idrar_eritrosit",
+          "label": "İdrarda eritrosit",
+          "unit": "/HPF",
+          "ref": "0–2",
+          "normal": "1",
+          "cost": 1,
+          "waitSec": 5
+        },
+        {
+          "id": "idrar_keton",
+          "label": "İdrarda keton",
+          "unit": "",
+          "ref": "negatif",
+          "normal": "negatif",
+          "cost": 1,
+          "waitSec": 5
+        },
+        {
+          "id": "idrar_glukoz",
+          "label": "İdrarda glukoz",
+          "unit": "",
+          "ref": "negatif",
+          "normal": "negatif",
+          "cost": 1,
+          "waitSec": 5
+        },
+        {
+          "id": "idrar_protein",
+          "label": "İdrarda protein",
+          "unit": "",
+          "ref": "negatif",
+          "normal": "negatif",
+          "cost": 1,
+          "waitSec": 5
+        }
+      ]
+    },
+    {
+      "id": "diger",
+      "label": "Görüntüleme ve işlev testleri",
+      "tests": [
+        {
+          "id": "ekg",
+          "label": "EKG",
+          "unit": "",
+          "ref": "normal",
+          "normal": "Sinüs ritmi, {hr}/dk. ST-T değişikliği yok.",
+          "cost": 1,
+          "waitSec": 0
+        },
+        {
+          "id": "akciger_grafisi",
+          "label": "Akciğer grafisi (PA)",
+          "unit": "",
+          "ref": "normal",
+          "normal": "Akciğer alanları temiz, kardiyotorasik oran normal.",
+          "cost": 2,
+          "waitSec": 6
+        },
+        {
+          "id": "pef",
+          "label": "Tepe akım hızı (PEF)",
+          "unit": "% beklenen",
+          "ref": ">80",
+          "normal": "98",
+          "cost": 1,
+          "waitSec": 0
+        },
+        {
+          "id": "batin_usg",
+          "label": "Batın ultrasonografisi",
+          "unit": "",
+          "ref": "normal",
+          "normal": "Özellik saptanmadı.",
+          "cost": 3,
+          "waitSec": 7
+        },
+        {
+          "id": "bos",
+          "label": "Lomber ponksiyon / BOS analizi",
+          "unit": "",
+          "ref": "normal",
+          "normal": "Berrak. Hücre yok, protein ve glukoz normal.",
+          "cost": 3,
+          "waitSec": 8
+        },
+        {
+          "id": "bt_anjiyo",
+          "label": "BT pulmoner anjiyografi",
+          "unit": "",
+          "ref": "normal",
+          "normal": "Pulmoner arterlerde dolum defekti yok.",
+          "cost": 4,
+          "waitSec": 9
+        },
+        {
+          "id": "eko",
+          "label": "Transtorasik Ekokardiyografi (EKO)",
+          "unit": "",
+          "ref": "normal",
+          "normal": "EF %60, kapak yapıları ve duvar hareketleri doğal, perikardiyal efüzyon yok.",
+          "cost": 3,
+          "waitSec": 8
+        },
+        {
+          "id": "beyin_bt",
+          "label": "Kontrastsız Beyin BT",
+          "unit": "",
+          "ref": "normal",
+          "normal": "İntrakraniyal kanama, kitle veya akut iskemi bulgusu saptanmadı.",
+          "cost": 4,
+          "waitSec": 9
+        },
+        {
+          "id": "batin_bt",
+          "label": "Abdominal BT",
+          "unit": "",
+          "ref": "normal",
+          "normal": "Batın içi organlar doğal, serbest hava/sıvı veya kitle yok.",
+          "cost": 4,
+          "waitSec": 9
+        },
+        {
+          "id": "endoskopi",
+          "label": "Üst GİS Endoskopisi",
+          "unit": "",
+          "ref": "normal",
+          "normal": "Özofagus, mide ve duodenum mukozası doğal, aktif kanama odağı yok.",
+          "cost": 4,
+          "waitSec": 10
+        }
+      ]
+    }
+  ],
+  "diagnoses": [
+    {
+      "id": "g_acil",
+      "label": "Acil durumlar ve zehirlenmeler",
+      "children": [
+        {
+          "id": "anafilaksi",
+          "label": "Anafilaksi"
+        },
+        {
+          "id": "co_zehirlenme",
+          "label": "Karbonmonoksit zehirlenmesi"
+        },
+        {
+          "id": "parasetamol",
+          "label": "Parasetamol zehirlenmesi"
+        },
+        {
+          "id": "opioid",
+          "label": "Opioid zehirlenmesi"
+        },
+        {
+          "id": "sicak_carpmasi",
+          "label": "Sıcak çarpması"
+        },
+        {
+          "id": "hipotermi",
+          "label": "Hipotermi"
+        },
+        {
+          "id": "sok_hipovolemik",
+          "label": "Hipovolemik şok"
+        }
+      ]
+    },
+    {
+      "id": "g_apandisit",
+      "label": "Akut apandisit",
+      "children": [
+        {
+          "id": "apandisit_basit",
+          "label": "Komplike olmayan akut apandisit"
+        },
+        {
+          "id": "apandisit_perfore",
+          "label": "Komplike (perfore / apseli) apandisit"
+        }
+      ]
+    },
+    {
+      "id": "g_akut_koroner",
+      "label": "Akut koroner sendrom",
+      "children": [
+        {
+          "id": "g_stemi",
+          "label": "ST yükselmeli miyokard enfarktüsü (STEMI)",
+          "children": [
+            {
+              "id": "stemi_on",
+              "label": "Ön duvar STEMI"
+            },
+            {
+              "id": "stemi_inferior",
+              "label": "İnferior STEMI"
+            },
+            {
+              "id": "stemi_lateral",
+              "label": "Lateral / posterior STEMI"
+            }
+          ]
+        },
+        {
+          "id": "nstemi",
+          "label": "ST yükselmesiz miyokard enfarktüsü (NSTEMI)"
+        },
+        {
+          "id": "kararsiz_anjina",
+          "label": "Kararsız anjina"
+        }
+      ]
+    },
+    {
+      "id": "g_anemi",
+      "label": "Anemi",
+      "children": [
+        {
+          "id": "anemi_demir",
+          "label": "Demir eksikliği anemisi"
+        },
+        {
+          "id": "anemi_b12",
+          "label": "B12 / folat eksikliği anemisi"
+        },
+        {
+          "id": "anemi_kronik",
+          "label": "Kronik hastalık anemisi"
+        },
+        {
+          "id": "anemi_hemolitik",
+          "label": "Hemolitik anemi"
+        },
+        {
+          "id": "anemi_kanama",
+          "label": "Akut kanamaya bağlı anemi"
+        },
+        {
+          "id": "anemi_talasemi",
+          "label": "Talasemi / hemoglobinopati"
+        },
+        {
+          "id": "anemi_aplastik",
+          "label": "Aplastik anemi / kemik iliği yetmezliği"
+        }
+      ]
+    },
+    {
+      "id": "g_astim",
+      "label": "Astım",
+      "children": [
+        {
+          "id": "astim_atak_hafif",
+          "label": "Hafif–orta şiddette akut atak"
+        },
+        {
+          "id": "astim_atak_siddetli",
+          "label": "Şiddetli akut atak"
+        },
+        {
+          "id": "astim_stabil",
+          "label": "Atak dışı (kontrol altında) astım"
+        }
+      ]
+    },
+    {
+      "id": "g_bobrek",
+      "label": "Böbrek ve idrar yolları",
+      "children": [
+        {
+          "id": "g_aby",
+          "label": "Akut böbrek hasarı",
+          "children": [
+            {
+              "id": "aby_prerenal",
+              "label": "Prerenal"
+            },
+            {
+              "id": "aby_renal",
+              "label": "Renal (akut tübüler nekroz, glomerülonefrit)"
+            },
+            {
+              "id": "aby_postrenal",
+              "label": "Postrenal (obstrüktif)"
+            }
+          ]
+        },
+        {
+          "id": "g_kby",
+          "label": "Kronik böbrek hastalığı",
+          "children": [
+            {
+              "id": "kby_evre3",
+              "label": "Evre 3 KBH"
+            },
+            {
+              "id": "kby_evre5",
+              "label": "Evre 5 KBH / üremi"
+            }
+          ]
+        },
+        {
+          "id": "nefrotik",
+          "label": "Nefrotik sendrom"
+        },
+        {
+          "id": "nefritik",
+          "label": "Akut nefritik sendrom"
+        },
+        {
+          "id": "g_tas",
+          "label": "Üriner taş hastalığı",
+          "children": [
+            {
+              "id": "renal_kolik",
+              "label": "Renal kolik (üreter taşı)"
+            },
+            {
+              "id": "hidronefroz",
+              "label": "Obstrüktif üropati / hidronefroz"
+            }
+          ]
+        },
+        {
+          "id": "bph",
+          "label": "Benign prostat hiperplazisi"
+        }
+      ]
+    },
+    {
+      "id": "g_dehid",
+      "label": "Dehidratasyon",
+      "children": [
+        {
+          "id": "dehid_hafif",
+          "label": "Hafif–orta dehidratasyon"
+        },
+        {
+          "id": "dehid_siddetli",
+          "label": "Şiddetli dehidratasyon (hipovolemi / şok)"
+        }
+      ]
+    },
+    {
+      "id": "g_dm",
+      "label": "Diabetes mellitus",
+      "children": [
+        {
+          "id": "tip1_dm",
+          "label": "Tip 1 diabetes mellitus"
+        },
+        {
+          "id": "tip2_dm",
+          "label": "Tip 2 diabetes mellitus"
+        },
+        {
+          "id": "dm_diger",
+          "label": "Gestasyonel ve diğer özgül diyabet tipleri"
+        },
+        {
+          "id": "g_dm_kron",
+          "label": "Kronik komplikasyonlar",
+          "children": [
+            {
+              "id": "dm_noropati",
+              "label": "Diyabetik nöropati"
+            },
+            {
+              "id": "dm_nefropati",
+              "label": "Diyabetik nefropati"
+            },
+            {
+              "id": "dm_retinopati",
+              "label": "Diyabetik retinopati"
+            },
+            {
+              "id": "dm_ayak",
+              "label": "Diyabetik ayak enfeksiyonu / ülseri"
+            }
+          ]
+        },
+        {
+          "id": "g_dm_akut",
+          "label": "Akut komplikasyonlar",
+          "children": [
+            {
+              "id": "dka",
+              "label": "Diyabetik ketoasidoz"
+            },
+            {
+              "id": "hhd",
+              "label": "Hiperozmolar hiperglisemik durum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g_endokrin2",
+      "label": "Endokrin ve metabolik (diğer)",
+      "children": [
+        {
+          "id": "cushing",
+          "label": "Cushing sendromu"
+        },
+        {
+          "id": "g_adrenal",
+          "label": "Adrenal yetmezlik",
+          "children": [
+            {
+              "id": "addison",
+              "label": "Primer adrenal yetmezlik (Addison)"
+            },
+            {
+              "id": "adrenal_kriz",
+              "label": "Akut adrenal kriz"
+            }
+          ]
+        },
+        {
+          "id": "hiperparatiroidi",
+          "label": "Primer hiperparatiroidi"
+        },
+        {
+          "id": "hipoparatiroidi",
+          "label": "Hipoparatiroidi / hipokalsemi"
+        },
+        {
+          "id": "akromegali",
+          "label": "Akromegali"
+        },
+        {
+          "id": "prolaktinoma",
+          "label": "Prolaktinoma"
+        },
+        {
+          "id": "diabetes_insipidus",
+          "label": "Diabetes insipidus"
+        },
+        {
+          "id": "feokromasitoma",
+          "label": "Feokromasitoma"
+        },
+        {
+          "id": "pkos",
+          "label": "Polikistik over sendromu"
+        },
+        {
+          "id": "osteoporoz",
+          "label": "Osteoporoz"
+        },
+        {
+          "id": "obezite",
+          "label": "Obezite / metabolik sendrom"
+        },
+        {
+          "id": "dislipidemi",
+          "label": "Dislipidemi"
+        },
+        {
+          "id": "tiroid_ca",
+          "label": "Tiroid kanseri / tiroid nodülü"
+        }
+      ]
+    },
+    {
+      "id": "g_enfeksiyon",
+      "label": "Enfeksiyon hastalıkları",
+      "children": [
+        {
+          "id": "g_sepsis",
+          "label": "Sepsis",
+          "children": [
+            {
+              "id": "sepsis_basit",
+              "label": "Sepsis"
+            },
+            {
+              "id": "septik_sok",
+              "label": "Septik şok"
+            }
+          ]
+        },
+        {
+          "id": "mononukleoz",
+          "label": "Enfeksiyöz mononükleoz"
+        },
+        {
+          "id": "bruselloz",
+          "label": "Bruselloz"
+        },
+        {
+          "id": "selulit",
+          "label": "Selülit / erizipel"
+        },
+        {
+          "id": "hiv",
+          "label": "HIV enfeksiyonu"
+        },
+        {
+          "id": "malarya",
+          "label": "Sıtma"
+        },
+        {
+          "id": "tifo",
+          "label": "Tifo / paratifo"
+        },
+        {
+          "id": "beyin_apsesi",
+          "label": "Beyin apsesi / ensefalit"
+        },
+        {
+          "id": "tonsillit",
+          "label": "Akut bakteriyel tonsillit / farenjit"
+        },
+        {
+          "id": "kdh",
+          "label": "Clostridioides difficile kolit"
+        }
+      ]
+    },
+    {
+      "id": "g_hemato2",
+      "label": "Hematoloji ve onkoloji",
+      "children": [
+        {
+          "id": "g_losemi",
+          "label": "Lösemi",
+          "children": [
+            {
+              "id": "aml",
+              "label": "Akut miyeloid lösemi"
+            },
+            {
+              "id": "all",
+              "label": "Akut lenfoblastik lösemi"
+            },
+            {
+              "id": "kll",
+              "label": "Kronik lenfositik lösemi"
+            },
+            {
+              "id": "kml",
+              "label": "Kronik miyeloid lösemi"
+            }
+          ]
+        },
+        {
+          "id": "g_lenfoma",
+          "label": "Lenfoma",
+          "children": [
+            {
+              "id": "hodgkin",
+              "label": "Hodgkin lenfoma"
+            },
+            {
+              "id": "nhl",
+              "label": "Non-Hodgkin lenfoma"
+            }
+          ]
+        },
+        {
+          "id": "itp",
+          "label": "İmmün trombositopenik purpura"
+        },
+        {
+          "id": "multiple_miyelom",
+          "label": "Multipl miyelom"
+        },
+        {
+          "id": "hemofili",
+          "label": "Hemofili / kalıtsal kanama bozukluğu"
+        },
+        {
+          "id": "dik",
+          "label": "Yaygın damar içi pıhtılaşma (DİK)"
+        },
+        {
+          "id": "polisitemia",
+          "label": "Polisitemia vera"
+        }
+      ]
+    },
+    {
+      "id": "g_htn",
+      "label": "Hipertansiyon",
+      "children": [
+        {
+          "id": "htn_esansiyel",
+          "label": "Esansiyel (primer) hipertansiyon"
+        },
+        {
+          "id": "g_htn_sek",
+          "label": "Sekonder hipertansiyon",
+          "children": [
+            {
+              "id": "htn_renal",
+              "label": "Renal parankimal / renovasküler"
+            },
+            {
+              "id": "htn_endokrin",
+              "label": "Endokrin (feokromasitoma, hiperaldosteronizm, Cushing)"
+            },
+            {
+              "id": "htn_ilac",
+              "label": "İlaç veya maddeye bağlı"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g_hipertiroidi",
+      "label": "Hipertiroidi",
+      "children": [
+        {
+          "id": "graves",
+          "label": "Graves hastalığı"
+        },
+        {
+          "id": "toksik_nodul",
+          "label": "Toksik nodüler guatr / toksik adenom"
+        },
+        {
+          "id": "tiroidit_subakut",
+          "label": "Subakut tiroidit (geçici tirotoksikoz)"
+        },
+        {
+          "id": "hipertiroidi_subklinik",
+          "label": "Subklinik hipertiroidi"
+        },
+        {
+          "id": "hipertiroidi_ilac",
+          "label": "İlaç kaynaklı (amiodaron, aşırı levotiroksin) tirotoksikoz"
+        },
+        {
+          "id": "tiroid_firtinasi",
+          "label": "Tirotoksik kriz (tiroid fırtınası)"
+        }
+      ]
+    },
+    {
+      "id": "g_hipoglisemi",
+      "label": "Hipoglisemi",
+      "children": [
+        {
+          "id": "hipo_ilac",
+          "label": "İlaca bağlı hipoglisemi (insülin, sülfonilüre)"
+        },
+        {
+          "id": "hipo_reaktif",
+          "label": "Reaktif (postprandiyal) hipoglisemi"
+        },
+        {
+          "id": "hipo_aclik",
+          "label": "Açlık hipoglisemisi (insülinoma, adrenal yetmezlik vb.)"
+        }
+      ]
+    },
+    {
+      "id": "g_hipotiroidi",
+      "label": "Hipotiroidi",
+      "children": [
+        {
+          "id": "hipotiroidi_hashimoto",
+          "label": "Primer hipotiroidi: Hashimoto tiroiditi"
+        },
+        {
+          "id": "hipotiroidi_diger",
+          "label": "Primer hipotiroidi: iyot eksikliği, ilaç ya da tedavi sonrası"
+        },
+        {
+          "id": "hipotiroidi_santral",
+          "label": "Santral (sekonder) hipotiroidi"
+        },
+        {
+          "id": "hipotiroidi_subklinik",
+          "label": "Subklinik hipotiroidi"
+        },
+        {
+          "id": "miksodem",
+          "label": "Miksödem koması"
+        }
+      ]
+    },
+    {
+      "id": "g_iye",
+      "label": "İdrar yolu enfeksiyonu",
+      "children": [
+        {
+          "id": "iye_sistit",
+          "label": "Komplike olmayan sistit"
+        },
+        {
+          "id": "iye_komplike",
+          "label": "Komplike idrar yolu enfeksiyonu"
+        },
+        {
+          "id": "iye_piyelonefrit",
+          "label": "Akut piyelonefrit"
+        },
+        {
+          "id": "iye_asemptomatik",
+          "label": "Asemptomatik bakteriüri"
+        },
+        {
+          "id": "iye_prostatit",
+          "label": "Akut bakteriyel prostatit / epididimit"
+        }
+      ]
+    },
+    {
+      "id": "g_kadin",
+      "label": "Kadın hastalıkları ve gebelik",
+      "children": [
+        {
+          "id": "ektopik",
+          "label": "Ektopik gebelik"
+        },
+        {
+          "id": "preeklampsi",
+          "label": "Preeklampsi / eklampsi"
+        },
+        {
+          "id": "gdm",
+          "label": "Gestasyonel diyabet"
+        },
+        {
+          "id": "overtorsiyon",
+          "label": "Over torsiyonu / over kisti"
+        },
+        {
+          "id": "pid",
+          "label": "Pelvik inflamatuvar hastalık"
+        }
+      ]
+    },
+    {
+      "id": "g_kv2",
+      "label": "Kalp ve damar hastalıkları (diğer)",
+      "children": [
+        {
+          "id": "g_ritim",
+          "label": "Ritim bozuklukları",
+          "children": [
+            {
+              "id": "af",
+              "label": "Atriyal fibrilasyon"
+            },
+            {
+              "id": "svt",
+              "label": "Supraventriküler taşikardi"
+            },
+            {
+              "id": "vt",
+              "label": "Ventriküler taşikardi"
+            },
+            {
+              "id": "av_blok",
+              "label": "Tam atriyoventriküler blok"
+            }
+          ]
+        },
+        {
+          "id": "g_perikard",
+          "label": "Perikard hastalıkları",
+          "children": [
+            {
+              "id": "perikardit",
+              "label": "Akut perikardit"
+            },
+            {
+              "id": "tamponad",
+              "label": "Kardiyak tamponad"
+            }
+          ]
+        },
+        {
+          "id": "g_kapak",
+          "label": "Kapak hastalıkları",
+          "children": [
+            {
+              "id": "ao_darlik",
+              "label": "Aort darlığı"
+            },
+            {
+              "id": "mitral_yetmezlik",
+              "label": "Mitral yetmezlik"
+            },
+            {
+              "id": "mitral_darlik",
+              "label": "Mitral darlığı"
+            }
+          ]
+        },
+        {
+          "id": "aort_diseksiyon",
+          "label": "Akut aort diseksiyonu"
+        },
+        {
+          "id": "endokardit",
+          "label": "İnfektif endokardit"
+        },
+        {
+          "id": "dvt",
+          "label": "Derin ven trombozu"
+        },
+        {
+          "id": "hipertansif_acil",
+          "label": "Hipertansif acil"
+        },
+        {
+          "id": "kardiyomiyopati",
+          "label": "Dilate kardiyomiyopati"
+        },
+        {
+          "id": "pah",
+          "label": "Pulmoner hipertansiyon"
+        }
+      ]
+    },
+    {
+      "id": "g_ky",
+      "label": "Kalp yetmezliği",
+      "children": [
+        {
+          "id": "ky_dusuk_ef",
+          "label": "Azalmış EF'li (sistolik) kalp yetmezliği"
+        },
+        {
+          "id": "ky_korunmus_ef",
+          "label": "Korunmuş EF'li (diyastolik) kalp yetmezliği"
+        },
+        {
+          "id": "ky_akut",
+          "label": "Akut dekompanse kalp yetmezliği / akut akciğer ödemi"
+        },
+        {
+          "id": "ky_sag",
+          "label": "İzole sağ kalp yetmezliği (kor pulmonale)"
+        }
+      ]
+    },
+    {
+      "id": "g_koah",
+      "label": "KOAH",
+      "children": [
+        {
+          "id": "koah_stabil",
+          "label": "Stabil KOAH"
+        },
+        {
+          "id": "koah_alevlenme",
+          "label": "KOAH akut alevlenmesi"
+        },
+        {
+          "id": "koah_amfizem",
+          "label": "Amfizem baskın KOAH"
+        },
+        {
+          "id": "bronsektazi",
+          "label": "Bronşektazi"
+        }
+      ]
+    },
+    {
+      "id": "g_menenjit",
+      "label": "Menenjit",
+      "children": [
+        {
+          "id": "menenjit_bakteriyel",
+          "label": "Akut bakteriyel menenjit"
+        },
+        {
+          "id": "menenjit_viral",
+          "label": "Viral (aseptik) menenjit"
+        },
+        {
+          "id": "menenjit_tbc",
+          "label": "Tüberküloz menenjit"
+        }
+      ]
+    },
+    {
+      "id": "g_noro",
+      "label": "Nörolojik hastalıklar",
+      "children": [
+        {
+          "id": "g_inme",
+          "label": "İnme",
+          "children": [
+            {
+              "id": "inme_iskemik",
+              "label": "İskemik inme"
+            },
+            {
+              "id": "inme_hemorajik",
+              "label": "Hemorajik inme (intraserebral kanama)"
+            },
+            {
+              "id": "sak",
+              "label": "Subaraknoid kanama"
+            },
+            {
+              "id": "tia",
+              "label": "Geçici iskemik atak"
+            }
+          ]
+        },
+        {
+          "id": "g_bas_agri",
+          "label": "Baş ağrısı",
+          "children": [
+            {
+              "id": "migren",
+              "label": "Migren"
+            },
+            {
+              "id": "gerilim_basagrisi",
+              "label": "Gerilim tipi baş ağrısı"
+            },
+            {
+              "id": "kume_basagrisi",
+              "label": "Küme baş ağrısı"
+            }
+          ]
+        },
+        {
+          "id": "g_epilepsi",
+          "label": "Nöbet bozuklukları",
+          "children": [
+            {
+              "id": "epilepsi_jeneralize",
+              "label": "Jeneralize tonik-klonik nöbet"
+            },
+            {
+              "id": "epilepsi_fokal",
+              "label": "Fokal epilepsi"
+            },
+            {
+              "id": "status",
+              "label": "Status epileptikus"
+            }
+          ]
+        },
+        {
+          "id": "ms",
+          "label": "Multipl skleroz"
+        },
+        {
+          "id": "parkinson",
+          "label": "Parkinson hastalığı"
+        },
+        {
+          "id": "gbs",
+          "label": "Guillain-Barré sendromu"
+        },
+        {
+          "id": "myasteni",
+          "label": "Myastenia gravis"
+        },
+        {
+          "id": "vertigo_bppv",
+          "label": "Benign paroksismal pozisyonel vertigo"
+        },
+        {
+          "id": "demans",
+          "label": "Demans (Alzheimer vb.)"
+        }
+      ]
+    },
+    {
+      "id": "g_pnomoni",
+      "label": "Pnömoni",
+      "children": [
+        {
+          "id": "pnomoni_tko_tipik",
+          "label": "Toplum kökenli pnömoni: tipik (lobar, bakteriyel)"
+        },
+        {
+          "id": "pnomoni_tko_atipik",
+          "label": "Toplum kökenli pnömoni: atipik"
+        },
+        {
+          "id": "pnomoni_hastane",
+          "label": "Hastane kökenli pnömoni"
+        },
+        {
+          "id": "pnomoni_aspirasyon",
+          "label": "Aspirasyon pnömonisi"
+        },
+        {
+          "id": "pnomoni_viral",
+          "label": "Viral pnömoni"
+        }
+      ]
+    },
+    {
+      "id": "g_pe",
+      "label": "Pulmoner emboli",
+      "children": [
+        {
+          "id": "pe_yuksek",
+          "label": "Yüksek riskli (masif) pulmoner emboli"
+        },
+        {
+          "id": "pe_diger",
+          "label": "Orta / düşük riskli pulmoner emboli"
+        }
+      ]
+    },
+    {
+      "id": "g_romatoloji",
+      "label": "Romatolojik hastalıklar",
+      "children": [
+        {
+          "id": "ra",
+          "label": "Romatoid artrit"
+        },
+        {
+          "id": "sle",
+          "label": "Sistemik lupus eritematozus"
+        },
+        {
+          "id": "gut",
+          "label": "Gut artriti"
+        },
+        {
+          "id": "ankilozan",
+          "label": "Ankilozan spondilit"
+        },
+        {
+          "id": "osteoartrit",
+          "label": "Osteoartrit"
+        },
+        {
+          "id": "septik_artrit",
+          "label": "Septik artrit"
+        },
+        {
+          "id": "vaskulit",
+          "label": "Vaskülit (dev hücreli arterit, IgA vaskuliti)"
+        },
+        {
+          "id": "fibromiyalji",
+          "label": "Fibromiyalji"
+        },
+        {
+          "id": "skleroderma",
+          "label": "Sistemik skleroz"
+        }
+      ]
+    },
+    {
+      "id": "g_psikiyatri",
+      "label": "Ruh sağlığı",
+      "children": [
+        {
+          "id": "depresyon",
+          "label": "Majör depresyon"
+        },
+        {
+          "id": "anksiyete_bozuklugu",
+          "label": "Yaygın anksiyete / panik bozukluk"
+        },
+        {
+          "id": "alkol_yoksunluk",
+          "label": "Alkol yoksunluğu / deliryum tremens"
+        },
+        {
+          "id": "deliryum",
+          "label": "Deliryum"
+        }
+      ]
+    },
+    {
+      "id": "g_gis",
+      "label": "Sindirim sistemi",
+      "children": [
+        {
+          "id": "gastroenterit",
+          "label": "Akut infeksiyöz gastroenterit"
+        },
+        {
+          "id": "g_pept",
+          "label": "Peptik ülser hastalığı",
+          "children": [
+            {
+              "id": "ulser_duodenum",
+              "label": "Duodenum ülseri"
+            },
+            {
+              "id": "ulser_mide",
+              "label": "Mide ülseri"
+            },
+            {
+              "id": "ulser_kanama",
+              "label": "Kanamalı peptik ülser"
+            }
+          ]
+        },
+        {
+          "id": "gerd",
+          "label": "Gastroözofageal reflü hastalığı"
+        },
+        {
+          "id": "g_pank",
+          "label": "Pankreatit",
+          "children": [
+            {
+              "id": "pank_akut_safra",
+              "label": "Akut pankreatit (safra taşına bağlı)"
+            },
+            {
+              "id": "pank_akut_alkol",
+              "label": "Akut pankreatit (alkole bağlı)"
+            },
+            {
+              "id": "pank_kronik",
+              "label": "Kronik pankreatit"
+            }
+          ]
+        },
+        {
+          "id": "g_safra",
+          "label": "Safra yolu hastalıkları",
+          "children": [
+            {
+              "id": "kolesistit",
+              "label": "Akut kolesistit"
+            },
+            {
+              "id": "koledokolitiazis",
+              "label": "Koledokolitiazis"
+            },
+            {
+              "id": "kolanjit",
+              "label": "Akut kolanjit"
+            }
+          ]
+        },
+        {
+          "id": "g_karaciger",
+          "label": "Karaciğer hastalıkları",
+          "children": [
+            {
+              "id": "hepatit_a",
+              "label": "Akut viral hepatit A"
+            },
+            {
+              "id": "hepatit_b",
+              "label": "Hepatit B"
+            },
+            {
+              "id": "hepatit_c",
+              "label": "Hepatit C"
+            },
+            {
+              "id": "steatoz",
+              "label": "Yağlı karaciğer hastalığı (MASLD)"
+            },
+            {
+              "id": "siroz",
+              "label": "Siroz ve komplikasyonları"
+            },
+            {
+              "id": "alkolik_hepatit",
+              "label": "Alkolik hepatit"
+            }
+          ]
+        },
+        {
+          "id": "g_ibd",
+          "label": "İnflamatuvar barsak hastalıkları",
+          "children": [
+            {
+              "id": "crohn",
+              "label": "Crohn hastalığı"
+            },
+            {
+              "id": "uc",
+              "label": "Ülseratif kolit"
+            }
+          ]
+        },
+        {
+          "id": "ibs",
+          "label": "İrritabl barsak sendromu"
+        },
+        {
+          "id": "colyak",
+          "label": "Çölyak hastalığı"
+        },
+        {
+          "id": "gis_kanama_ust",
+          "label": "Üst gastrointestinal sistem kanaması"
+        },
+        {
+          "id": "ileus",
+          "label": "Mekanik barsak tıkanıklığı (ileus)"
+        },
+        {
+          "id": "divertikulit",
+          "label": "Akut divertikülit"
+        },
+        {
+          "id": "kolon_ca",
+          "label": "Kolorektal kanser"
+        }
+      ]
+    },
+    {
+      "id": "g_elektrolit",
+      "label": "Sıvı, elektrolit ve asit-baz",
+      "children": [
+        {
+          "id": "g_hipona",
+          "label": "Hiponatremi",
+          "children": [
+            {
+              "id": "hipona_hipovolemik",
+              "label": "Hipovolemik hiponatremi"
+            },
+            {
+              "id": "siadh",
+              "label": "SIADH"
+            },
+            {
+              "id": "hipona_hipervolemik",
+              "label": "Hipervolemik hiponatremi"
+            }
+          ]
+        },
+        {
+          "id": "hiperkalemi",
+          "label": "Hiperkalemi"
+        },
+        {
+          "id": "hipokalemi",
+          "label": "Hipokalemi"
+        },
+        {
+          "id": "hiperkalsemi",
+          "label": "Hiperkalsemi"
+        },
+        {
+          "id": "met_asidoz",
+          "label": "Metabolik asidoz (diyabetik olmayan)"
+        },
+        {
+          "id": "met_alkaloz",
+          "label": "Metabolik alkaloz"
+        }
+      ]
+    },
+    {
+      "id": "g_solunum2",
+      "label": "Solunum sistemi (diğer)",
+      "children": [
+        {
+          "id": "g_pnomotoraks",
+          "label": "Pnömotoraks",
+          "children": [
+            {
+              "id": "pnx_spontan",
+              "label": "Primer spontan pnömotoraks"
+            },
+            {
+              "id": "pnx_gerilim",
+              "label": "Gerilim pnömotoraksı"
+            }
+          ]
+        },
+        {
+          "id": "plevral_efuzyon",
+          "label": "Plevral efüzyon"
+        },
+        {
+          "id": "ampiyem",
+          "label": "Ampiyem"
+        },
+        {
+          "id": "akciger_ca",
+          "label": "Akciğer kanseri"
+        },
+        {
+          "id": "tbc",
+          "label": "Akciğer tüberkülozu"
+        },
+        {
+          "id": "sarkoidoz",
+          "label": "Sarkoidoz"
+        },
+        {
+          "id": "ards",
+          "label": "Akut solunum sıkıntısı sendromu (ARDS)"
+        },
+        {
+          "id": "uyku_apnesi",
+          "label": "Obstrüktif uyku apnesi"
+        },
+        {
+          "id": "covid_influenza",
+          "label": "Influenza / COVID-19 (viral üst solunum yolu enfeksiyonu)"
+        }
+      ]
+    }
+  ]
+}
