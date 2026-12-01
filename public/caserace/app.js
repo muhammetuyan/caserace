@@ -54,6 +54,7 @@ const VITAL_LABELS_EN = {
 const vitalLabel = lbl => (isEn() ? (VITAL_LABELS_EN[lbl] || lbl) : lbl);
 
 let ws;
+let oppIsBot = false;
 let cfg = { google: '', rounds: 2, roundMs: 300000, freeUnits: 10, penaltyPerUnit: 2 };
 let token = '';
 let user = null;
@@ -3254,6 +3255,7 @@ function handle(m) {
       currentRoomPin = '';
       sfx.match();
       oppIsPremium = !!(m.opponent && m.opponent.isPremium);
+      oppIsBot = !!(m.opponent && m.opponent.isBot);
       oppPremTier = m.opponent && m.opponent.premiumTier ? Number(m.opponent.premiumTier) : (oppIsPremium ? 3 : 0);
       oppName = m.opponent.name + (m.opponent.isBot && !m.opponent.name.includes('Bot') ? ' (bot)' : '');
       $('#introTitle').textContent = tr('Eşleşti', 'Match Found');
@@ -3559,7 +3561,9 @@ function paintEndView(m) {
     `<div><span class="big opp">${esc(m.opp)}</span><span class="nm${oppPremCls}">${esc(formatDoctorDisplayName(m.oppName, endOppTier))}</span></div>`;
   $('#endNote').textContent = m.ranked
     ? tr('Puanların sıralamaya ve klinik profiline eklendi.', 'Your points were added to the leaderboard and your clinical profile.')
-    : tr('Bot antrenmanı klinik hata analizine ve günlük seriye eklendi (sıralamaya yazılmaz).', 'Simulation added to your error analytics and daily streak (unranked).');
+    : oppIsBot
+      ? tr('Bot antrenmanı klinik hata analizine ve günlük seriye eklendi (sıralamaya yazılmaz).', 'Simulation added to your error analytics and daily streak (unranked).')
+      : tr('Özel oda maçı klinik hata analizine ve günlük seriye eklendi (sıralamaya yazılmaz).', 'Private room match added to your error analytics and daily streak (unranked).');
   renderLB(m.leaderboard, $('#lbEnd'));
 }
 

@@ -10,8 +10,8 @@
   "capability": "code: game server (matchmaking, bot, private rooms, rounds, scoring, hearts, premium tiers, achievements, quests, practice quiz)",
   "source": "server.js, reasoning.js (Node + ws)",
   "outcome": "migrate",
-  "status": "partially verified",
-  "next_action": "bot match checked in the browser; a live two-player duel and private rooms still need a two-person try"
+  "status": "verified",
+  "next_action": "none; ranked duel, private room, leave/disconnect and queue cancel played end to end with two signed-in players"
  },
  {
   "capability": "schema",
@@ -46,7 +46,7 @@
   "source": "auth.js (scrypt passwords, HMAC tokens, Google ID token)",
   "outcome": "migrate",
   "status": "partially verified",
-  "next_action": "email sign-up with verification and old-account takeover seen working; Google sign-in not yet tried"
+  "next_action": "email sign-up and old-account takeover seen working; Google button reaches the Google sign-in page, completing it needs a real Google account"
  },
  {
   "capability": "authorization",
@@ -66,8 +66,8 @@
   "capability": "external providers",
   "source": "Google Identity Services (GOOGLE_CLIENT_ID), Google Fonts",
   "outcome": "replace Google sign-in with managed Google; keep fonts",
-  "status": "pending",
-  "next_action": "try Google sign-in once"
+  "status": "partially verified",
+  "next_action": "owner signs in with a real Google account once"
  },
  {
   "capability": "payments",
@@ -102,6 +102,6 @@
   "source": "test.js",
   "outcome": "migrate",
   "status": "partially verified",
-  "next_action": "two-player duel, private room, Google sign-in"
+  "next_action": "finish one Google sign-in with a real account"
  }
 ]

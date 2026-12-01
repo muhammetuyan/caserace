@@ -3938,7 +3938,7 @@ body.theme-dark .panel {
   .top { flex-wrap: nowrap; }
   .top-right { flex-wrap: nowrap; flex-shrink: 0; }
 }
-@media (min-width: 861px) and (max-width: 1260px) {
+@media (min-width: 861px) and (max-width: 1480px) {
   .top { gap: 8px; padding: 0 12px; }
   .top-nav { margin-left: 4px; gap: 0; }
   .top-nav-btn { padding: 0 8px; font-size: 0.71rem; }
@@ -4081,3 +4081,48 @@ body.theme-light .prem-nav-btn .prem-nav-label {
 }
 .top-nav .prem-nav-btn .prem-crown-wrap { color: #FBBF24; }
 body.theme-light .top-nav .prem-nav-btn .prem-crown-wrap { color: #D97706; }
+
+/* ---------- Üst bar: dar masaüstü genişliklerinde sağdaki hesap alanı ekrandan taşmasın ---------- */
+.user-chip-info { min-width: 0; }
+.user-chip-info b {
+  display: block;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (min-width: 861px) and (max-width: 1400px) {
+  .user-chip-info small { display: none; }
+  .user-chip-info b { max-width: 96px; }
+}
+@media (min-width: 861px) and (max-width: 1370px) {
+  .top-telemetry-cluster .online { display: none; }
+}
+@media (min-width: 861px) and (max-width: 1260px) {
+  .user-chip-info { display: none; }
+  .user-chip { gap: 0; padding-right: 2px; }
+  /* yazı gizlenir ama düğmenin adı ekran okuyucular için kalır */
+  .top-auth-btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (min-width: 861px) and (max-width: 1140px) {
+  .brand-wordmark { display: none; }
+  .top-nav .ach-count-pill { display: none; }
+  .top-nav-btn { padding: 0 6px; font-size: 0.66rem; }
+}
+@media (min-width: 861px) and (max-width: 1020px) {
+  .top { gap: 5px; padding: 0 8px; }
+  .top-nav { margin-left: 0; }
+  .top-nav-btn { padding: 0 3px; font-size: 0.6rem; }
+  .top-telemetry-cluster .hp-timer { display: none; }
+}
+@media (min-width: 861px) and (max-width: 930px) {
+  .top-telemetry-cluster .theme-pill.icon-only,
+  .top-telemetry-cluster .sound-pill.icon-only { display: none; }
+}
