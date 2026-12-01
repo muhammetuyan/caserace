@@ -3,6 +3,7 @@
 // server memory (queue, rooms, matches) lives in the database.
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import {
+  abandonMatch,
   ACCOUNT_TYPES,
   LOBBY_TYPES,
   MATCH_TYPES,
@@ -193,7 +194,30 @@ export async function handleAuthed(userId, raw) {
     patch[k] = v;
   };
 
-  if (body.hello) out.push({ m: helloPayload(Math.max(1, await onlineCount()), await getLB()) });
+  // "hello" means a fresh page: like the old socket closing, whatever this player was in ends.
+  if (body.hello) {
+    if (session.match_id) {
+      for (let attempt = 0; attempt < 5; attempt++) {
+        const { data: row } = await supabaseAdmin
+          .from("game_matches")
+          .select("state, version")
+          .eq("id", session.match_id)
+          .maybeSingle();
+        if (!row || !abandonMatch(row.state, userId)) break;
+        const { data: upd } = await supabaseAdmin
+          .from("game_matches")
+          .update({ state: row.state, version: row.version + 1, finished: true, updated_at: new Date(now).toISOString() })
+          .eq("id", session.match_id)
+          .eq("version", row.version)
+          .select("id");
+        if (upd && upd.length) break;
+      }
+      setS("match_id", null);
+    }
+    if (session.queued_at) setS("queued_at", null);
+    if (session.room_code) setS("room_code", null);
+    out.push({ m: helloPayload(Math.max(1, await onlineCount()), await getLB()) });
+  }
 
   const deliver = (m) => {
     if (m.t === "round" && m.catalog === CATALOG_MARK) return { ...m, catalog };

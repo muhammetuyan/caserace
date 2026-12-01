@@ -83,3 +83,13 @@ describe("CaseRace bot match flow", () => {
     expect(match.players[0].outbox.at(-1).m.t).toBe("opp_left");
   });
 });
+
+describe("CaseRace reconnect", () => {
+  it("ends the running match when a player's page is reloaded", () => {
+    const { match } = engine.createMatch({ uid: "a", name: "A", tier: 0 }, { uid: "b", name: "B", tier: 0 }, true, null, 1);
+    expect(engine.abandonMatch(match, "a")).toBe(true);
+    expect(match.finished).toBe(true);
+    expect(match.players[1].outbox.at(-1).m.t).toBe("opp_left");
+    expect(engine.abandonMatch(match, "a")).toBe(false);
+  });
+});

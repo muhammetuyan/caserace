@@ -1015,6 +1015,15 @@ function abandon(match, leaver) {
   push(opp, { t: "opp_left" });
 }
 
+// A player's connection is gone (page reloaded or closed): same as the old socket "close".
+export function abandonMatch(match, uid) {
+  if (match.finished) return false;
+  const p = match.players.find((x) => x.uid === uid);
+  if (!p) return false;
+  abandon(match, p);
+  return true;
+}
+
 // Runs everything that used to be a server timer: round start, bot answer, delayed lab
 // results, round timeout and dropped players. Called on every poll from either player.
 export async function tick(match, now, ctx) {

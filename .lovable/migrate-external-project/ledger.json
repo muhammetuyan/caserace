@@ -1,17 +1,107 @@
 [
-  {"capability": "code: game client (lobby, 3D room, ECG, checklists, modals)", "source": "public/index.html, app.js, scene.js, ecg.js, css", "outcome": "migrate", "status": "in_progress", "next_action": "serve unchanged client inside the app shell with a transport bridge"},
-  {"capability": "code: game server (matchmaking, bot, private rooms, rounds, scoring, hearts, premium tiers, achievements, quests, practice quiz)", "source": "server.js, reasoning.js (Node + ws)", "outcome": "migrate", "status": "in_progress", "next_action": "port to server functions with match state in Lovable Cloud; WebSocket replaced by short polling"},
-  {"capability": "schema", "source": "data/users.json, data/lb.json (JSON files)", "outcome": "migrate", "status": "in_progress", "next_action": "tables: profiles, legacy_users, leaderboard, game_sessions, game_matches"},
-  {"capability": "records: users (2 accounts with stats)", "source": "data/users.json", "outcome": "migrate", "status": "in_progress", "next_action": "import identity + stats without credential fields"},
-  {"capability": "records: leaderboard", "source": "data/lb.json (not in archive)", "outcome": "migrate", "status": "pending", "next_action": "user to supply data/lb.json if rankings should carry over"},
-  {"capability": "records: cases and catalog content", "source": "cases.json, catalog.json", "outcome": "migrate", "status": "in_progress", "next_action": "bundle as server-only content"},
-  {"capability": "auth identities", "source": "auth.js (scrypt passwords, HMAC tokens, Google ID token)", "outcome": "migrate", "status": "in_progress", "next_action": "Lovable Cloud email+password and Google; imported users re-register with the same email, verify it and choose a new password"},
-  {"capability": "authorization", "source": "token check on websocket 'auth'", "outcome": "migrate", "status": "in_progress", "next_action": "all game writes go through signed-in server functions; tables closed to browsers"},
-  {"capability": "uploaded file bytes: 3D models (8 GLB, ~150 MB)", "source": "public/models", "outcome": "migrate", "status": "in_progress", "next_action": "upload to asset CDN and repoint loader"},
-  {"capability": "external providers", "source": "Google Identity Services (GOOGLE_CLIENT_ID), Google Fonts", "outcome": "replace Google sign-in with managed Google; keep fonts", "status": "in_progress", "next_action": "none"},
-  {"capability": "payments", "source": "none (premium tiers are activated without payment in source)", "outcome": "preserve as-is", "status": "in_progress", "next_action": "none"},
-  {"capability": "public endpoints / webhooks / schedules", "source": "/api/config, /api/register, /api/login, /api/google only", "outcome": "replaced by auth migration", "status": "in_progress", "next_action": "none"},
-  {"capability": "secrets", "source": "AUTH_SECRET, GOOGLE_CLIENT_ID, data/secret.txt", "outcome": "not needed after auth migration", "status": "accepted", "next_action": "none"},
-  {"capability": "cutover", "source": "local Node server / tunnels (bat files)", "outcome": "publish on Lovable", "status": "pending", "next_action": "user publishes when ready"},
-  {"capability": "verification", "source": "test.js", "outcome": "migrate", "status": "pending", "next_action": "scoring tests + browser run of a bot match"}
+ {
+  "capability": "code: game client (lobby, 3D room, ECG, checklists, modals)",
+  "source": "public/index.html, app.js, scene.js, ecg.js, css",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "code: game server (matchmaking, bot, private rooms, rounds, scoring, hearts, premium tiers, achievements, quests, practice quiz)",
+  "source": "server.js, reasoning.js (Node + ws)",
+  "outcome": "migrate",
+  "status": "partially verified",
+  "next_action": "bot match checked in the browser; a live two-player duel and private rooms still need a two-person try"
+ },
+ {
+  "capability": "schema",
+  "source": "data/users.json, data/lb.json (JSON files)",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "records: users (2 accounts with stats)",
+  "source": "data/users.json",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "imported; one of the two accounts has already been claimed by its owner"
+ },
+ {
+  "capability": "records: leaderboard",
+  "source": "data/lb.json (not in archive)",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "user to supply data/lb.json if rankings should carry over"
+ },
+ {
+  "capability": "records: cases and catalog content",
+  "source": "cases.json, catalog.json",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "auth identities",
+  "source": "auth.js (scrypt passwords, HMAC tokens, Google ID token)",
+  "outcome": "migrate",
+  "status": "partially verified",
+  "next_action": "email sign-up with verification and old-account takeover seen working; Google sign-in not yet tried"
+ },
+ {
+  "capability": "authorization",
+  "source": "token check on websocket 'auth'",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "uploaded file bytes: 3D models (8 GLB, ~150 MB)",
+  "source": "public/models",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "external providers",
+  "source": "Google Identity Services (GOOGLE_CLIENT_ID), Google Fonts",
+  "outcome": "replace Google sign-in with managed Google; keep fonts",
+  "status": "pending",
+  "next_action": "try Google sign-in once"
+ },
+ {
+  "capability": "payments",
+  "source": "none (premium tiers are activated without payment in source)",
+  "outcome": "preserve as-is",
+  "status": "accepted",
+  "next_action": "none"
+ },
+ {
+  "capability": "public endpoints / webhooks / schedules",
+  "source": "/api/config, /api/register, /api/login, /api/google only",
+  "outcome": "replaced by auth migration",
+  "status": "accepted",
+  "next_action": "none"
+ },
+ {
+  "capability": "secrets",
+  "source": "AUTH_SECRET, GOOGLE_CLIENT_ID, data/secret.txt",
+  "outcome": "not needed after auth migration",
+  "status": "accepted",
+  "next_action": "none"
+ },
+ {
+  "capability": "cutover",
+  "source": "local Node server / tunnels (bat files)",
+  "outcome": "publish on Lovable",
+  "status": "pending",
+  "next_action": "user publishes when ready"
+ },
+ {
+  "capability": "verification",
+  "source": "test.js",
+  "outcome": "migrate",
+  "status": "partially verified",
+  "next_action": "two-player duel, private room, Google sign-in"
+ }
 ]
