@@ -3970,3 +3970,114 @@ body.theme-dark .panel {
   .first-tx-menu .ftx-menu-title::after { animation: none !important; }
   .lobby-main > *, .lobby-dock, .ach-modal-card .cs-ach-card, .ach-modal-card .cs-rank-step { animation: none !important; }
 }
+
+/* ---------- Üst bar Premium: parlayan yazı + taçtan iple sarkan indirim etiketi ---------- */
+.top-nav .prem-nav-btn {
+  position: relative;
+  overflow: visible;
+  gap: 7px;
+}
+.prem-nav-btn .prem-nav-label {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: transparent !important;
+  background-image: linear-gradient(100deg, #F59E0B 0%, #FDE68A 28%, #FFFBEB 46%, #FCD34D 60%, #F59E0B 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.55));
+  animation: premLabelShine 2.6s linear infinite;
+}
+body.theme-light .prem-nav-btn .prem-nav-label {
+  background-image: linear-gradient(100deg, #B45309 0%, #F59E0B 30%, #FDE68A 48%, #D97706 62%, #B45309 100%);
+  filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.35));
+}
+@keyframes premLabelShine {
+  from { background-position: 120% 0; }
+  to { background-position: -100% 0; }
+}
+
+.prem-crown-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  transform-origin: 50% 85%;
+  animation: premCrownRock 3.2s ease-in-out infinite;
+}
+.prem-crown-wrap .nav-crown-svg {
+  filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.7));
+}
+@keyframes premCrownRock {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+
+/* ip + etiket: tacın altından sarkar, kendi ekseninde sallanır */
+.prem-tag-hang {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 50%;
+  width: 0;
+  padding-top: 9px; /* ipin boyu */
+  display: flex;
+  justify-content: center;
+  transform-origin: 50% 0;
+  animation: premTagSwing 2.1s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+.prem-tag-hang::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 12px;
+  margin-left: -0.5px;
+  background: linear-gradient(#FDE68A, #D6B36A);
+  border-radius: 1px;
+}
+@keyframes premTagSwing {
+  0%, 100% { transform: rotate(13deg); }
+  50% { transform: rotate(-13deg); }
+}
+.top-nav .prem-nav-btn .prem-sale-tag {
+  position: relative;
+  flex: none;
+  display: block;
+  margin: 0;
+  padding: 7px 5px 3px;
+  border: 0;
+  border-radius: 0;
+  font: 800 9.5px/1 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: #FFFFFF;
+  background: linear-gradient(160deg, #F87171, #DC2626 55%, #B91C1C);
+  clip-path: polygon(50% 0, 100% 30%, 100% 100%, 0 100%, 0 30%);
+  filter: none;
+  box-shadow: none;
+  transform: none;
+  vertical-align: baseline;
+}
+/* etiketin ip deliği */
+.top-nav .prem-nav-btn .prem-sale-tag::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  margin-left: -1.5px;
+  border-radius: 50%;
+  background: #7F1D1D;
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .prem-nav-btn .prem-nav-label,
+  .prem-crown-wrap,
+  .prem-tag-hang { animation: none; }
+}
+.top-nav .prem-nav-btn .prem-crown-wrap { color: #FBBF24; }
+body.theme-light .top-nav .prem-nav-btn .prem-crown-wrap { color: #D97706; }
