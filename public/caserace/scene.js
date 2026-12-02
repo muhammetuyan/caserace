@@ -1743,26 +1743,40 @@ export function createScene(host) {
   // Fizik muayene sırasında hastanın ilgili anatomik bölgesinde parlayan 3B klinik odak halkası
   const examRingGroup = new THREE.Group();
   examRingGroup.visible = false;
-  const ringMatOuter = new THREE.MeshBasicMaterial({ color: '#38BDF8', transparent: true, opacity: 0.75, side: THREE.DoubleSide });
-  const ringMatInner = new THREE.MeshBasicMaterial({ color: '#5EEAC4', transparent: true, opacity: 0.35, side: THREE.DoubleSide });
+  const ringMatOuter = new THREE.MeshBasicMaterial({ color: '#38BDF8', transparent: true, opacity: 0.75, side: THREE.DoubleSide, depthTest: false });
+  const ringMatInner = new THREE.MeshBasicMaterial({ color: '#5EEAC4', transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthTest: false });
   const ringOuter = new THREE.Mesh(new THREE.RingGeometry(0.11, 0.145, 36), ringMatOuter);
   const ringInner = new THREE.Mesh(new THREE.CircleGeometry(0.105, 36), ringMatInner);
   ringOuter.rotation.x = -Math.PI / 2;
   ringInner.rotation.x = -Math.PI / 2;
+  ringOuter.renderOrder = 20;
+  ringInner.renderOrder = 19;
   examRingGroup.add(ringOuter, ringInner);
   scene.add(examRingGroup);
 
-  // Sadece gerçekten hastanın yakınına gelmeyi gerektiren fizik muayenelerde (stetoskop, yakın palpasyon, göz/ağız/ense) kamera yaklaşır
-  const CLOSE_EXAM_ROWS = new Set([
-    'bb_goz', 'bb_agiz', 'bb_boyun',
-    'td_palp', 'td_osk',
-    'kl_palp', 'kl_mitral', 'kl_trikuspit', 'kl_pulmoner', 'kl_aort', 'kl_karotis',
-    'gg_perk', 'gg_osk',
-    'bt_osk', 'bt_perk_kc', 'bt_perk_asit', 'bt_yuzeyel', 'bt_derin', 'bt_murphy', 'bt_mcburney', 'bt_kva',
-    'ug_ureter',
-    'ki_homans',
-    'sn_meninks'
-  ]);
+  // Sadece gerçekten hastanın yakınına gelmeyi gerektiren fizik muayenelerde (stetoskop, yakın palpasyon, göz/ağız/ense) kamera yaklaşır.
+  // Her satırın odak noktası ayakta duran model uzayında [x, boy, ön] olarak verilir (+x hastanın solu) ve
+  // POSTURE_MAPPER ile yataktaki gerçek konumuna çevrilir; böylece çocuk/yetişkin ölçeğinde de doğru yere düşer.
+  const EXAM_LANDMARKS = {
+    bb_konjonktiva: [0, 1.715, 0.10], bb_pupil: [0, 1.715, 0.10],
+    bb_agiz: [0, 1.655, 0.10], bb_orofarenks: [0, 1.655, 0.10],
+    bb_boyun: [0, 1.55, 0.05], sn_meninks: [0, 1.55, 0.05],
+    td_palp: [0, 1.535, 0.06], td_osk: [0, 1.535, 0.06],
+    kl_karotis: [0.045, 1.555, 0.05],
+    kl_aort: [-0.04, 1.415, 0.14], kl_pulmoner: [0.04, 1.415, 0.14],
+    kl_trikuspit: [0.015, 1.29, 0.15], kl_mitral: [0.085, 1.285, 0.14], kl_palp: [0.085, 1.285, 0.14],
+    gg_perk: [0, 1.36, 0.15], gg_osk: [0, 1.36, 0.15],
+    bt_osk: [0, 1.07, 0.15], bt_perk_asit: [0, 1.07, 0.15], bt_yuzeyel: [0, 1.07, 0.15], bt_derin: [0, 1.07, 0.15],
+    bt_perk_kc: [-0.09, 1.25, 0.14], bt_murphy: [-0.08, 1.19, 0.14],
+    bt_mcburney: [-0.085, 0.99, 0.13],
+    bt_kva: [-0.15, 1.17, 0.02],
+    ug_ureter: [0, 0.93, 0.12],
+    ki_homans: [0.17, 0.33, 0.04]
+  };
+  const CLOSE_EXAM_ROWS = new Set(Object.keys(EXAM_LANDMARKS));
+  const examRay = new THREE.Raycaster();
+  const examRayOrigin = new THREE.Vector3();
+  const examRayDir = new THREE.Vector3();
 
   function focusExamRegion(rowId = '', isPainful = false) {
     if (mode !== 'game') return;
@@ -1778,31 +1792,35 @@ export function createScene(host) {
     }
 
     // Kameranın hastaya yaklaşması gerekmiyorsa olduğu yerde kalsın
-    if (!CLOSE_EXAM_ROWS.has(id)) {
+    const lm = EXAM_LANDMARKS[id];
+    if (!lm || !patient || !patient.root) {
       return;
     }
 
-    let fx = 0.0, fy = 1.00, fz = -0.15;
-    let cx = 0.22, cy = 1.50, cz = 2.65;
-    if (/^(bb_|td_|sn_meninks)/.test(id)) {
-      fx = 0.0; fy = 1.12; fz = -0.48;
-      cx = 0.18; cy = 1.48; cz = 2.30;
-    } else if (/^(gg_|kl_)/.test(id)) {
-      fx = 0.0; fy = 1.01; fz = -0.18;
-      cx = 0.24; cy = 1.46; cz = 2.52;
-    } else if (/^(bt_mcburney)/.test(id)) {
-      fx = -0.09; fy = 0.94; fz = 0.12;
-      cx = -0.25; cy = 1.40; cz = 2.45;
-    } else if (/^(bt_|ug_)/.test(id)) {
-      fx = 0.0; fy = 0.95; fz = 0.08;
-      cx = 0.26; cy = 1.42; cz = 2.58;
-    } else if (/^(ki_)/.test(id)) {
-      fx = 0.14; fy = 0.89; fz = 0.34;
-      cx = 0.34; cy = 1.38; cz = 2.82;
+    const mp = POSTURE_MAPPER.mapPoint(lm[0], lm[1], lm[2]);
+    const sc = patient.root.scale.x;
+    let fx = patient.root.position.x + mp.x * sc;
+    let fy = patient.root.position.y + mp.y * sc;
+    let fz = patient.root.position.z + mp.z * sc;
+    const ny = Math.cos(mp.theta);
+    const nz = Math.sin(mp.theta);
+
+    // Halkayı tahmini noktaya değil, o noktanın tam üstündeki gerçek vücut (ya da yorgan) yüzeyine oturt
+    patient.root.rotation.z = 0;
+    patient.root.updateMatrixWorld(true);
+    examRayOrigin.set(fx, fy + ny * 0.5, fz + nz * 0.5);
+    examRayDir.set(0, -ny, -nz);
+    examRay.set(examRayOrigin, examRayDir);
+    examRay.far = 0.9;
+    const hits = examRay.intersectObject(patient.root, true);
+    if (hits.length) {
+      fx = hits[0].point.x; fy = hits[0].point.y; fz = hits[0].point.z;
     }
+
     focusLookAt.set(fx, fy, fz);
-    focusCamPos.set(cx, cy, cz);
-    examRingGroup.position.set(fx, fy + 0.04, fz);
+    focusCamPos.set(fx * 0.6 + 0.15, fy + 0.85, fz + 2.0);
+    examRingGroup.position.set(fx, fy + ny * 0.02, fz + nz * 0.02);
+    examRingGroup.rotation.set(mp.theta, 0, 0);
     ringMatOuter.color.set(isPainful ? '#FB7185' : '#38BDF8');
     ringMatInner.color.set(isPainful ? '#F43F5E' : '#5EEAC4');
     examRingGroup.visible = true;
@@ -1829,7 +1847,7 @@ export function createScene(host) {
       curCamPos.lerp(focusCamPos, 0.09);
       curLookAt.lerp(focusLookAt, 0.11);
       const pulse = 1 + Math.sin(elapsed * 8.5) * 0.14;
-      examRingGroup.scale.set(pulse, 1, pulse);
+      examRingGroup.scale.set(pulse * 0.6, 1, pulse * 0.6);
       ringMatOuter.opacity = 0.72;
       ringMatInner.opacity = 0.30;
     } else {
