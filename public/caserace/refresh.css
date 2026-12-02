@@ -4147,3 +4147,49 @@ body.theme-light .top-nav .prem-nav-btn .prem-crown-wrap { color: #D97706; }
 body.theme-light .auth-link, body.theme-light .auth-info { color: #0F766E; }
 body.theme-light .auth-link:hover { color: #115E59; }
 body.theme-light .auth-hint { color: rgba(15, 23, 42, 0.8); }
+
+/* ==========================================================================
+   Profil penceresi — koyu tema: bölüm kutuları, branş satırları, zor tanılar
+   ========================================================================== */
+body.theme-dark .prof-sec {
+  background: #0D2131;
+  border-color: rgba(125, 211, 252, 0.16);
+  color: #E6F1F8;
+}
+.prof-sec h3 { margin-bottom: 12px; }
+body.theme-dark .prof-sec h3 { color: #F8FAFC; }
+body.theme-dark .prof-sec .empty,
+body.theme-dark .sec-sub { color: #94B4C8; }
+
+/* Branş satırı kutu değil, ince çizgiyle ayrılan bir satır */
+body.theme-dark .cat-stat-row {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid rgba(125, 211, 252, 0.12);
+  padding-top: 12px;
+}
+body.theme-dark .cat-stat-row:first-child { border-top: 0; padding-top: 0; }
+body.theme-dark .cat-bar { background: rgba(125, 211, 252, 0.14); }
+body.theme-dark .cat-rate.ok { color: #4ADE80; }
+body.theme-dark .cat-rate.mid { color: #FBBF24; }
+body.theme-dark .cat-rate.bad { color: #F87171; }
+
+body.theme-dark .ctag.ok { background: rgba(74, 222, 128, 0.14); color: #86EFAC; }
+body.theme-dark .ctag.miss,
+body.theme-dark .wbadge.miss { background: rgba(251, 191, 36, 0.15); color: #FCD34D; }
+body.theme-dark .ctag.bad,
+body.theme-dark .wbadge.bad { background: rgba(248, 113, 113, 0.15); color: #FCA5A5; }
+body.theme-dark .ctag.near { background: rgba(192, 132, 252, 0.16); color: #D8B4FE; }
+
+body.theme-dark .weak-item { padding: 10px 12px; }
+body.theme-dark .weak-main { min-width: 0; }
+body.theme-dark .weak-main small { color: #94B4C8; }
+.weak-main b, .weak-main small { overflow-wrap: anywhere; }
+.wbadge { white-space: nowrap; }
+
+body.theme-dark .mc-units { background: rgba(125, 211, 252, 0.12); color: #B6CFDD; }
+body.theme-dark .mc-complaint,
+body.theme-dark .mc-exp { color: #D5E6F0; }
+body.theme-dark .mc-exp { border-top-color: rgba(125, 211, 252, 0.18); }
+body.theme-dark .mc-box.ok { background: rgba(74, 222, 128, 0.10); border-color: rgba(74, 222, 128, 0.30); color: #BBF7D0; }
+body.theme-dark .mc-box.bad { background: rgba(248, 113, 113, 0.10); border-color: rgba(248, 113, 113, 0.30); color: #FECACA; }
