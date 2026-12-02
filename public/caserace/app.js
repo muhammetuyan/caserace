@@ -759,6 +759,7 @@ function show(v) {
   if (scene) { scene.setMode(inGame ? 'game' : 'lobby'); scene.start(); }
   if (heroEcg) { heroEcg.active = v === 'lobby'; if (v === 'lobby') heroEcg.resize(); }
   if (cardEcg) cardEcg.active = inGame;
+  if (v === 'queue') paintQueueTip(true);
   window.scrollTo(0, 0);
 }
 
@@ -1547,10 +1548,10 @@ function renderChart() {
     <section><h3>${tr('Vital bulgular', 'Vital Signs')}</h3><div class="vitals" id="vitalsGrid">${vitals}</div></section>
     <div class="budget" id="budget" aria-live="polite"></div>
     <div class="tabs" role="tablist">
-      <button type="button" role="tab" class="tab" data-tab="anamnez">${tr('Anamnez', 'History')}</button>
-      <button type="button" role="tab" class="tab" data-tab="muayene">${tr('Muayene', 'Exam')}</button>
-      <button type="button" role="tab" class="tab" data-tab="tetkik" id="tabBtnTetkik">${tr('Tetkik', 'Labs')}</button>
-      <button type="button" role="tab" class="tab" data-tab="goruntuleme" id="tabBtnGoruntuleme">${tr('Görüntüler', 'Imaging')}</button>
+      <button type="button" role="tab" class="tab" data-tab="anamnez" data-key="1">${tr('Anamnez', 'History')}</button>
+      <button type="button" role="tab" class="tab" data-tab="muayene" data-key="2">${tr('Muayene', 'Exam')}</button>
+      <button type="button" role="tab" class="tab" data-tab="tetkik" data-key="3" id="tabBtnTetkik">${tr('Tetkik', 'Labs')}</button>
+      <button type="button" role="tab" class="tab" data-tab="goruntuleme" data-key="4" id="tabBtnGoruntuleme">${tr('Görüntüler', 'Imaging')}</button>
     </div>
     <div id="panel" class="panel-body"></div>`;
   $('#pName').textContent = `${p.name}, ${p.age} ${tr('yaş', 'y/o')}`;
@@ -3577,6 +3578,7 @@ function paintEndView(m) {
       ? tr('Bot antrenmanı klinik hata analizine ve günlük seriye eklendi (sıralamaya yazılmaz).', 'Simulation added to your error analytics and daily streak (unranked).')
       : tr('Özel oda maçı klinik hata analizine ve günlük seriye eklendi (sıralamaya yazılmaz).', 'Private room match added to your error analytics and daily streak (unranked).');
   renderLB(m.leaderboard, $('#lbEnd'));
+  paintShareBtn(false);
 }
 
 /* ---------- Bağlantı ---------- */
@@ -4972,6 +4974,14 @@ function applyLanguage(nextLang) {
   if (lastEndMsg && $('#v-end') && !$('#v-end').hidden) {
     paintEndView(lastEndMsg);
   }
+  paintQueueTip(false);
+  paintShareBtn(false);
+  if ($('#howKeys')) {
+    $('#howKeys').innerHTML = tr(
+      'Klavye kısayolu: <kbd>1</kbd> Anamnez · <kbd>2</kbd> Muayene · <kbd>3</kbd> Tetkik · <kbd>4</kbd> Görüntüler',
+      'Keyboard: <kbd>1</kbd> History · <kbd>2</kbd> Exam · <kbd>3</kbd> Labs · <kbd>4</kbd> Imaging'
+    );
+  }
 }
 
 if ($('#themeToggleBtn')) {
@@ -5010,3 +5020,81 @@ Promise.resolve({}).then(c => {
   initGoogle();
 }).catch(() => {});
 connect();
+/* ---------- Bekleme ekranı ipuçları, sonuç paylaşma, klavye kısayolları ---------- */
+var queueTipIdx = -1; // var: applyLanguage() reads it during start-up, before this line runs
+function queueTips() {
+  return [
+    tr('Kan ve idrar tetkikleri 5–10 saniyede çıkar. Beklerken anamnez ve muayeneye devam et.', 'Blood and urine tests take 5–10 seconds. Keep taking history and examining while they run.'),
+    tr('Basit istekler 1 hak, ileri testler 3–4 hak harcar. Ücretsiz hakların bitince her ek istek puan düşürür.', 'Routine requests cost 1 credit, advanced tests 3–4. Once your free credits run out, every extra request costs points.'),
+    tr('Tanıyı doğrudan yazabilir ya da 5 adımda genelden özele daraltabilirsin.', 'You can type the diagnosis directly or narrow it down in 5 steps.'),
+    tr('5 adımlı daraltmada vaka boyunca yalnızca 1 kez geri dönebilirsin. Basamağı kilitlemeden önce emin ol.', 'In the 5-step funnel you can step back only once per case. Be sure before you lock a step.'),
+    tr('Hastada birden fazla tanı olabilir. İlk zinciri kilitledikten sonra eşlik eden tanı için yeni bir zincir başlat.', 'A patient can have more than one diagnosis. After locking your first chain, start another for a secondary diagnosis.'),
+    tr('Oskültasyon bulgularını stetoskopla sesli dinleyebilirsin.', 'You can listen to auscultation findings with your stethoscope.'),
+    tr('En az bir bulgu topladıktan sonra kıdemli asistana danışabilirsin.', 'Once you have gathered at least one finding you can consult the senior resident.'),
+    tr('Son 30 saniyede KOD KIRMIZI başlar: hastanın kliniği ağırlaşır, tanıyı kilitlemeyi geciktirme.', 'CODE RED starts in the last 30 seconds: the patient deteriorates, so do not delay locking your diagnosis.'),
+    tr('Klavyede 1–4 tuşlarıyla Anamnez, Muayene, Tetkik ve Görüntüler arasında geçebilirsin.', 'Press 1–4 on your keyboard to switch between History, Exam, Labs and Imaging.'),
+  ];
+}
+function paintQueueTip(advance) {
+  const box = $('#queueTipText');
+  if (!box) return;
+  const tips = queueTips();
+  if (queueTipIdx === undefined || queueTipIdx < 0) queueTipIdx = Math.floor(Math.random() * tips.length);
+  else if (advance) queueTipIdx = (queueTipIdx + 1) % tips.length;
+  box.textContent = tips[queueTipIdx];
+  $('#queueTipKicker').textContent = tr('NÖBET İPUCU', 'ON-CALL TIP');
+  $('#queueTipNext').textContent = tr('Başka ipucu →', 'Another tip →');
+}
+if ($('#queueTipNext')) {
+  $('#queueTipNext').addEventListener('click', () => { sfx.click(); paintQueueTip(true); });
+}
+
+function shareText(m) {
+  const me = myName || tr('Ben', 'Me');
+  const score = `${m.you}–${m.opp}`;
+  const opp = m.oppName || tr('rakip', 'opponent');
+  const line = isEn()
+    ? ({ win: `I beat ${opp} ${score} in a CaseRace clinical case duel! 🩺`, lose: `I lost ${score} to ${opp} in a CaseRace clinical case duel. Rematch time! 🩺`, draw: `I drew ${score} with ${opp} in a CaseRace clinical case duel. 🩺` }[m.outcome] || '')
+    : ({ win: `CaseRace vaka düellosunda ${opp} karşısında ${score} kazandım! 🩺`, lose: `CaseRace vaka düellosunda ${opp} karşısında ${score} kaybettim. Rövanş zamanı! 🩺`, draw: `CaseRace vaka düellosunda ${opp} ile ${score} berabere kaldım. 🩺` }[m.outcome] || '');
+  let url = '';
+  try { url = window.parent.location.origin; } catch { url = location.origin; }
+  return { title: 'CaseRace', text: `${line}\n${tr('Sen de dene:', 'Try it:')} ${url}`, me };
+}
+function paintShareBtn(done) {
+  const b = $('#shareBtn');
+  if (!b) return;
+  b.textContent = done ? tr('✓ Kopyalandı', '✓ Copied') : tr('Sonucu paylaş', 'Share result');
+}
+if ($('#shareBtn')) {
+  $('#shareBtn').addEventListener('click', async () => {
+    if (!lastEndMsg) return;
+    sfx.click();
+    const s = shareText(lastEndMsg);
+    const touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (touch && navigator.share) {
+      try { await navigator.share({ title: s.title, text: s.text }); return; } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(s.text);
+      paintShareBtn(true);
+    } catch {
+      window.prompt(tr('Metni kopyala:', 'Copy this text:'), s.text);
+    }
+  });
+}
+
+// Oyun içinde 1–4 tuşları hasta dosyası sekmelerini değiştirir (yazı alanında değilken).
+document.addEventListener('keydown', e => {
+  if (!document.body.classList.contains('in-game')) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if (!['1', '2', '3', '4'].includes(e.key)) return;
+  const el = e.target;
+  if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+  if (document.querySelector('.modal-backdrop:not([hidden])')) return;
+  const btn = document.querySelector(`#chartBody .tab[data-key="${e.key}"]`);
+  if (!btn) return;
+  e.preventDefault();
+  btn.click();
+});

@@ -332,6 +332,11 @@
         <div class="pulse" aria-hidden="true"></div>
         <h2>Rakip aranıyor</h2>
         <p>Çevrimiçi bir oyuncu bulunduğunda maç hemen başlar.</p>
+        <aside class="queue-tip" id="queueTip" aria-live="polite">
+          <span class="qt-kicker" id="queueTipKicker">NÖBET İPUCU</span>
+          <p class="qt-text" id="queueTipText"></p>
+          <button type="button" class="qt-next" id="queueTipNext">Başka ipucu →</button>
+        </aside>
         <div class="row">
           <button class="btn ghost" id="cancelBtn" type="button">İptal et</button>
           <button class="btn primary" id="botBtn" type="button" hidden>Bot ile oyna</button>
@@ -519,6 +524,7 @@
         <div class="row">
           <button class="btn ghost" id="lobbyBtn" type="button">Lobiye dön</button>
           <button class="btn ghost" id="endProfileBtn" type="button">Hata Analizim</button>
+          <button class="btn ghost" id="shareBtn" type="button">Sonucu paylaş</button>
           <button class="btn primary" id="againBtn" type="button">Tekrar oyna</button>
         </div>
       </div>
@@ -591,6 +597,7 @@
         <li><span class="hs-num">2</span><div><b>Sonuçları bekle</b><small>Kan ve idrar testleri <b>5–10 sn</b> sürer; bu sırada muayeneye devam et.</small></div></li>
         <li><span class="hs-num">3</span><div><b>Tanıyı kilitle</b><small>Tanıyı doğrudan <b>yaz</b> ya da <b>5 adımda</b> genelden özele daralt.</small></div></li>
       </ol>
+      <p class="how-keys" id="howKeys">Klavye kısayolu: <kbd>1</kbd> Anamnez · <kbd>2</kbd> Muayene · <kbd>3</kbd> Tetkik · <kbd>4</kbd> Görüntüler</p>
       <ul class="points how-points" aria-label="Puanlama">
         <li class="plus">Vaka başı 0–100 puan</li>
         <li class="speed" id="ruleFree">10 hak ücretsiz</li>

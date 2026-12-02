@@ -4222,3 +4222,32 @@ body.theme-dark.in-game .pend-top { color: #D5E6F0; }
 body.theme-dark.in-game .pend-top b { color: #F8FAFC; }
 body.theme-dark.in-game .pend-top .pend-sec { color: #FCD34D; }
 body.theme-dark.in-game .pend-bar { background: rgba(251, 191, 36, 0.16); }
+
+/* ==========================================================================
+   Bekleme ekranı ipucu kartı, sonuç paylaşma, klavye kısayolu rozetleri
+   ========================================================================== */
+.queue-tip {
+  margin: 18px 0 0; padding: 12px 14px 10px; border-radius: 12px; text-align: left;
+  background: var(--teal-soft); border: 1px solid #A9D3D6; border-left: 4px solid var(--teal);
+}
+.qt-kicker { display: block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; color: var(--teal); }
+.panel.narrow .queue-tip .qt-text { margin-top: 4px; font-size: 0.9rem; line-height: 1.45; color: var(--ink); min-height: 3.9em; }
+.qt-next {
+  font: inherit; font-size: 0.78rem; font-weight: 700; padding: 4px 0; margin-top: 2px;
+  background: none; border: 0; color: var(--teal); cursor: pointer;
+}
+.qt-next:hover { text-decoration: underline; }
+body.theme-dark .queue-tip {
+  background: #0D2131; border-color: rgba(125, 211, 252, 0.18); border-left-color: #38BDF8;
+}
+body.theme-dark .qt-kicker,
+body.theme-dark .qt-next { color: #7DD3FC; }
+body.theme-dark .panel.narrow .queue-tip .qt-text { color: #E6F1F8; }
+
+.how-keys { margin: 10px 0 0; font-size: 0.8rem; opacity: 0.85; }
+.how-keys kbd {
+  display: inline-block; min-width: 1.35em; padding: 0 4px; border-radius: 5px;
+  font: 700 0.68rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; text-align: center;
+  border: 1px solid currentColor; opacity: 0.6;
+}
+@media (hover: none), (pointer: coarse) { .how-keys { display: none; } }
