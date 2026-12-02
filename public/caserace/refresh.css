@@ -4193,3 +4193,32 @@ body.theme-dark .mc-exp { color: #D5E6F0; }
 body.theme-dark .mc-exp { border-top-color: rgba(125, 211, 252, 0.18); }
 body.theme-dark .mc-box.ok { background: rgba(74, 222, 128, 0.10); border-color: rgba(74, 222, 128, 0.30); color: #BBF7D0; }
 body.theme-dark .mc-box.bad { background: rgba(248, 113, 113, 0.10); border-color: rgba(248, 113, 113, 0.30); color: #FECACA; }
+
+/* ==========================================================================
+   Oyun içi — koyu tema okunabilirlik: kilitli tanı zinciri, tetkik iste
+   çubuğu, laboratuvar süreci kutusu
+   ========================================================================== */
+body.theme-dark.in-game .lcc-head { color: #7DD3FC; }
+body.theme-dark.in-game .lcc-head small { color: #94B4C8; }
+body.theme-dark.in-game .lcc-steps { color: #E6F1F8; }
+body.theme-dark.in-game .lcc-steps .st-num { color: #7DD3FC; }
+body.theme-dark.in-game .funnel-done-note { color: #C5DAE6; }
+body.theme-dark.in-game .funnel-done-note b { color: #F8FAFC; }
+body.theme-dark.in-game .undo-used-note { color: #B6CFDD; }
+
+body.theme-dark.in-game .order-bar {
+  background: linear-gradient(#121E27 70%, transparent);
+}
+body.theme-dark.in-game .order-bar .btn:disabled {
+  opacity: 1;
+  background: #16324A !important;
+  color: #9DBDD1 !important;
+  box-shadow: 0 4px 0 #0E2233 !important;
+}
+
+body.theme-dark.in-game .pend-head span { color: #FBBF24; }
+body.theme-dark.in-game .pend-head small { color: #A9C3D3; }
+body.theme-dark.in-game .pend-top { color: #D5E6F0; }
+body.theme-dark.in-game .pend-top b { color: #F8FAFC; }
+body.theme-dark.in-game .pend-top .pend-sec { color: #FCD34D; }
+body.theme-dark.in-game .pend-bar { background: rgba(251, 191, 36, 0.16); }
