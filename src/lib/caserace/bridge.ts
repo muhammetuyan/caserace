@@ -20,6 +20,8 @@ const ACTIVE_POLL_MS = 1000;
 const IDLE_POLL_MS = 8000;
 const ONLINE_EVERY_MS = 10000;
 
+const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
+
 const fail = (error: string): AuthResult => ({ ok: false, error });
 
 export interface CaseRaceBridge {
@@ -163,7 +165,7 @@ export function createBridge(callPublic: Call, callAuthed: Call): CaseRaceBridge
       const password = String(body.password ?? "");
       if (url === "/api/register") {
         const name = String(body.name ?? "").replace(/[\u0000-\u001f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 20);
-        if (!/^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/.test(email)) return fail("Geçerli bir e-posta adresi yaz.");
+        if (!EMAIL_RE.test(email)) return fail("Geçerli bir e-posta adresi yaz.");
         if (name.length < 2) return fail("Adın en az 2 karakter olmalı.");
         if (password.length < 8 || password.length > 200) return fail("Şifre en az 8 karakter olmalı.");
         const { data, error } = await supabase.auth.signUp({
@@ -185,6 +187,21 @@ export function createBridge(callPublic: Call, callAuthed: Call): CaseRaceBridge
         }
         bridge.hasSession = true;
         return { ok: true, token: "session", user: null };
+      }
+      if (url === "/api/forgot") {
+        if (!EMAIL_RE.test(email)) return fail("Geçerli bir e-posta adresi yaz.");
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: `${window.location.origin}/reset-password`,
+        });
+        if (error) {
+          if (/rate|too many|security purposes/i.test(error.message)) {
+            return fail("Çok fazla deneme. Biraz bekleyip tekrar dene.");
+          }
+          if (/not allowed|invalid/i.test(error.message)) return fail("Geçerli bir e-posta adresi yaz.");
+          return fail("Bağlantı gönderilemedi. Lütfen tekrar dene.");
+        }
+        // Same answer whether or not the address has an account, so it cannot be used to probe.
+        return { ok: true };
       }
       if (url === "/api/login") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });

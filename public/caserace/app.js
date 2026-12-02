@@ -2909,6 +2909,7 @@ function paintPremiumUI() {
 
 function openAuthModal(promptMsg = '') {
   $('#authModal').hidden = false;
+  if (authMode === 'forgot') setAuthMode('login');
   if (promptMsg) $('#authErr').textContent = promptMsg;
   else $('#authErr').textContent = '';
   setTimeout(() => {
@@ -3094,14 +3095,25 @@ function renderProfileModal() {
 function setAuthMode(m) {
   authMode = m;
   const reg = m === 'reg';
+  const forgot = m === 'forgot';
+  // 'forgot' modu: yalnızca e-posta alanı görünür (gizleme kuralları refresh.css içinde, data-mode ile)
+  $('#authOut').dataset.mode = m;
   $('#tabLogin').classList.toggle('on', !reg);
   $('#tabReg').classList.toggle('on', reg);
   $('#tabLogin').setAttribute('aria-selected', String(!reg));
   $('#tabReg').setAttribute('aria-selected', String(reg));
   $('#fName').hidden = !reg;
-  $('#authSubmit').textContent = reg ? tr('Hesap aç', 'Create Account') : tr('Giriş yap', 'Sign In');
+  $('#authSubmit').textContent = forgot
+    ? tr('Sıfırlama bağlantısı gönder', 'Send reset link')
+    : reg ? tr('Hesap aç', 'Create Account') : tr('Giriş yap', 'Sign In');
   $('#aPass').autocomplete = reg ? 'new-password' : 'current-password';
+  $('#forgotBtn').textContent = tr('Şifremi unuttum', 'Forgot my password');
+  $('#backToLoginBtn').textContent = tr('← Girişe dön', '← Back to sign in');
+  $('#forgotHint').textContent = tr(
+    'Hesabının e-posta adresini yaz; yeni şifre belirlemen için sana bir bağlantı gönderelim.',
+    'Enter your account email and we will send you a link to set a new password.');
   $('#authErr').textContent = '';
+  $('#authInfo').textContent = '';
 }
 
 function saveToken(t) {
@@ -3805,9 +3817,27 @@ document.querySelectorAll('.mob-nav-btn').forEach(btn => {
 $('#tabLogin').addEventListener('click', () => setAuthMode('login'));
 $('#tabReg').addEventListener('click', () => setAuthMode('reg'));
 
+$('#forgotBtn').addEventListener('click', () => { setAuthMode('forgot'); $('#aEmail').focus(); });
+$('#backToLoginBtn').addEventListener('click', () => { setAuthMode('login'); $('#aEmail').focus(); });
+
 $('#authForm').addEventListener('submit', async e => {
   e.preventDefault();
   $('#authErr').textContent = '';
+  $('#authInfo').textContent = '';
+  if (authMode === 'forgot') {
+    $('#authSubmit').disabled = true;
+    const fr = await post('/api/forgot', { email: $('#aEmail').value.trim() });
+    $('#authSubmit').disabled = false;
+    if (fr.ok) {
+      // Hesabın var olup olmadığını açığa vurmamak için her zaman aynı mesaj gösterilir.
+      $('#authInfo').textContent = tr(
+        'Bu e-postayla bir hesap varsa şifre sıfırlama bağlantısı gönderildi. Gelen kutunu ve spam klasörünü kontrol et.',
+        'If an account exists for this email, a password reset link has been sent. Check your inbox and spam folder.');
+    } else {
+      $('#authErr').textContent = fr.error || 'Bir hata oluştu.';
+    }
+    return;
+  }
   const body = { email: $('#aEmail').value.trim(), password: $('#aPass').value };
   if (authMode === 'reg') body.name = $('#aName').value.trim();
   $('#authSubmit').disabled = true;

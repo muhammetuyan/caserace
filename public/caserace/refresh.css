@@ -4126,3 +4126,24 @@ body.theme-light .top-nav .prem-nav-btn .prem-crown-wrap { color: #D97706; }
   .top-telemetry-cluster .theme-pill.icon-only,
   .top-telemetry-cluster .sound-pill.icon-only { display: none; }
 }
+
+/* ---------- Şifre sıfırlama (giriş penceresi) ---------- */
+.auth-link {
+  display: block; margin: -4px 0 12px auto; padding: 2px 0; font: inherit; font-size: 0.84rem; font-weight: 600;
+  background: none; border: 0; color: #5EEAC4; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+.auth-link:hover { color: #A7F3DC; }
+.auth-link:focus-visible { outline: 2px solid #5EEAC4; outline-offset: 3px; border-radius: 4px; }
+#backToLoginBtn { margin: 12px auto 0 0; }
+.auth-hint { margin: 0 0 14px; font-size: 0.9rem; line-height: 1.45; color: rgba(255, 255, 255, 0.82); }
+.auth-info { margin: 10px 0 0; font-size: 0.88rem; line-height: 1.45; color: #5EEAC4; }
+.auth-info:empty { display: none; }
+#authOut:not([data-mode="forgot"]) #forgotHint,
+#authOut:not([data-mode="forgot"]) #backToLoginBtn,
+#authOut:not([data-mode="login"]) #forgotBtn,
+#authOut[data-mode="forgot"] .auth-tabs,
+#authOut[data-mode="forgot"] #fPass,
+#authOut[data-mode="forgot"] #gWrap { display: none; }
+body.theme-light .auth-link, body.theme-light .auth-info { color: #0F766E; }
+body.theme-light .auth-link:hover { color: #115E59; }
+body.theme-light .auth-hint { color: rgba(15, 23, 42, 0.8); }

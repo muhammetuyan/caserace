@@ -656,11 +656,12 @@
       </div>
       <p class="modal-sub">Günlük serini (streak) korumak, oda kurmak ve klinik hata analizini takip etmek için giriş yap.</p>
 
-      <div id="authOut">
+      <div id="authOut" data-mode="login">
         <div class="tabs auth-tabs" role="tablist" aria-label="Hesap işlemi">
           <button type="button" role="tab" class="tab on" id="tabLogin" aria-selected="true" aria-controls="authForm" tabindex="0">Giriş yap</button>
           <button type="button" role="tab" class="tab" id="tabReg" aria-selected="false" aria-controls="authForm" tabindex="-1">Hesap aç</button>
         </div>
+        <p class="auth-hint" id="forgotHint">Hesabının e-posta adresini yaz; yeni şifre belirlemen için sana bir bağlantı gönderelim.</p>
         <form id="authForm" novalidate>
           <label class="fld" id="fName" hidden>Doktor adın
             <input id="aName" maxlength="20" autocomplete="nickname" placeholder="Örn. Dr. Elif">
@@ -668,15 +669,18 @@
           <label class="fld">E-posta
             <input id="aEmail" type="email" autocomplete="email" placeholder="ornek@mail.com" required>
           </label>
-          <label class="fld">Şifre
+          <label class="fld" id="fPass">Şifre
             <input id="aPass" type="password" autocomplete="current-password" placeholder="En az 8 karakter" required>
           </label>
+          <button type="button" class="auth-link" id="forgotBtn">Şifremi unuttum</button>
           <button class="btn cta block" type="submit" id="authSubmit">Giriş yap</button>
         </form>
         <div id="gWrap" hidden>
           <div class="or"><span>ya da</span></div>
           <div id="gBtn"></div>
         </div>
+        <button type="button" class="auth-link" id="backToLoginBtn">← Girişe dön</button>
+        <p class="auth-info" id="authInfo" role="status"></p>
         <p class="err" id="authErr" role="alert"></p>
       </div>
     </div>
