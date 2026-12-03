@@ -4251,3 +4251,120 @@ body.theme-dark .panel.narrow .queue-tip .qt-text { color: #E6F1F8; }
   border: 1px solid currentColor; opacity: 0.6;
 }
 @media (hover: none), (pointer: coarse) { .how-keys { display: none; } }
+
+/* ==========================================================================
+   Sadeleştirme: "kontrol paneli" havası yerine hastane tabelası / hasta dosyası
+   - başlıklarda Bricolage Grotesque, tek aralıklı yazı yalnızca sayılarda
+   - etiketler kutusuz, mod kartlarında ikon kutucuğu yok
+   ========================================================================== */
+:root {
+  --font-display: 'Bricolage Grotesque', 'Schibsted Grotesk', system-ui, sans-serif;
+}
+
+/* Üst menü: büyük harf + aralıklı yazı yerine düz okunur sekmeler */
+.top-nav-btn,
+body.in-lobby .top-nav-btn,
+body.theme-light .top-nav-btn,
+body.theme-light.in-lobby .top-nav-btn {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+@media (min-width: 861px) and (max-width: 1480px) {
+  .top-nav-btn,
+  body.in-lobby .top-nav-btn,
+  body.theme-light .top-nav-btn,
+  body.theme-light.in-lobby .top-nav-btn { font-size: 0.82rem; }
+}
+.prem-nav-btn .prem-nav-label { letter-spacing: 0.01em; }
+
+/* Sol sütun başlığı: kutulu kod etiketi değil, sade bölüm başlığı */
+.rail-code {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--cr-text);
+}
+.rail-section-head { margin-bottom: 10px; padding: 0 2px; }
+
+/* Mod kartları: ikon kutusu ve hap etiket yok; küçük renkli üst yazı + başlık */
+body.in-lobby .hub-card .hub-ico { display: none; }
+body.in-lobby .hub-card-head { margin-bottom: -4px; }
+body.in-lobby .hub-tag,
+body.theme-light.in-lobby .hub-tag {
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: none !important;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.hub-card h3,
+body.theme-light.in-lobby .hub-card h3 {
+  text-transform: none;
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+body.in-lobby .hub-card.featured-card h3 { font-size: 1.5rem; }
+.hub-sub,
+body.theme-light.in-lobby .hub-sub { font-size: 0.84rem; line-height: 1.4; margin: 0 0 6px; }
+body.in-lobby .hub-card,
+body.theme-light.in-lobby .hub-card { border-radius: 10px; padding: 15px 16px 16px; }
+
+/* Oda tabelası: orta sahnedeki durum yazısı */
+#wardHudLabel {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--cr-text);
+}
+.ward-hud-tag { border-radius: 6px; padding: 6px 12px; }
+
+/* Rehber penceresi sekmeleri */
+.info-tabs { margin-top: 14px; }
+.info-pane:not([hidden]) { animation: panelContentEnter 240ms var(--ease-out-quint); }
+.guide-lead { margin: 0 0 12px; font-size: 0.9rem; line-height: 1.45; color: var(--cr-muted); }
+#howModal .guide-body { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .info-pane:not([hidden]) { animation: none; }
+}
+
+/* İndirim etiketi: "hareketi azalt" açık bilgisayarlarda da hafifçe sallansın
+   (küçük bir süs; taç ve yazı parlaması o ayarda durmaya devam eder) */
+@keyframes premTagSwingSoft {
+  0%, 100% { transform: rotate(7deg); }
+  50% { transform: rotate(-7deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prem-tag-hang { animation: premTagSwingSoft 3.4s ease-in-out infinite; }
+}
+
+/* Sekmeler: renk geçişli parlak seçili sekme yerine düz, kâğıt gibi seçili sekme */
+.ach-tab.on,
+body.theme-light .ach-tab.on {
+  background: var(--cr-surface-3);
+  color: var(--cr-text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22), inset 0 -2px 0 var(--cr-green);
+}
+.ach-tabs { border-radius: 10px; }
+.ach-tab { border-radius: 7px; }
+
+/* Küçük üst yazılar: tek aralıklı "terminal" yazısı yerine başlık yazı tipi */
+.modal-kicker,
+.sp-kicker {
+  font-family: var(--font-display);
+  letter-spacing: 0.07em;
+}

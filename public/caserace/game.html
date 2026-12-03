@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M9 3h22l6 7v17c0 6.5-7.5 10.5-17 11C10.5 37.5 3 33.5 3 27V10l6-7Z' fill='%2307222B' stroke='%235EEAC4' stroke-width='2.5'/%3E%3Cpath d='M5.5 22h5.5l2.6-5.5 3.6 11.5 4.2-15 3.4 9h8.5' fill='none' stroke='%235EEAC4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="refresh.css">
 </head>
@@ -28,7 +28,6 @@
 
     <nav class="top-nav" aria-label="Menü">
       <button type="button" class="top-nav-btn" data-open-modal="howModal">Nasıl Oynanır</button>
-      <button type="button" class="top-nav-btn" data-open-modal="guideModal">Tanı Rehberi</button>
       <button type="button" class="top-nav-btn" id="openAchBtn">Başarımlar <b class="ach-count-pill" id="achCountPill">0/30</b></button>
       <button type="button" class="top-nav-btn" data-open-modal="lbModal">Sıralama</button>
       <button type="button" class="top-nav-btn prem-nav-btn" data-open-modal="premiumModal">
@@ -140,7 +139,7 @@
       <!-- Sol Şerit: GeoGuessr Tarzı Klinik Oyun Modu Seçici -->
       <aside class="lobby-left-rail">
         <div class="rail-section-head">
-          <span class="rail-code">TRİYAJ // MOD SEÇİMİ</span>
+          <span class="rail-code">Oyun modları</span>
         </div>
         <div class="hub-grid" id="gameHub">
           <div class="hub-card featured-card" data-triage="duel">
@@ -204,7 +203,7 @@
       <div class="lobby-center">
         <div class="ward-hud-tag">
           <span class="ward-dot" aria-hidden="true"></span>
-          <span id="wardHudLabel">ACİL SERVİS // GÖZLEM ODASI 01 · CANLI TELEMETRİ</span>
+          <span id="wardHudLabel">Acil Servis · Gözlem Odası 1</span>
         </div>
         <p class="err lobby-err" id="nameErr" role="alert"></p>
 
@@ -582,9 +581,9 @@
     </div>
   </div>
 
-  <!-- Nasıl Oynanır (ilk açılışta otomatik gösterilir) -->
+  <!-- Nasıl Oynanır + Tanı Rehberi: tek pencere, iki sekme (ilk açılışta otomatik gösterilir) -->
   <div class="modal-backdrop" id="howModal" role="dialog" aria-modal="true" aria-labelledby="howModalTitle" hidden>
-    <div class="modal-card glass-dark info-modal-card">
+    <div class="modal-card glass-dark info-modal-card wide">
       <div class="modal-head">
         <div>
           <span class="modal-kicker">KLİNİK PROTOKOL</span>
@@ -592,6 +591,11 @@
         </div>
         <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
       </div>
+      <div class="ach-tabs info-tabs" role="tablist" aria-label="Rehber sekmeleri">
+        <button type="button" role="tab" class="ach-tab on" id="infoTabPlay" data-info-tab="play" aria-selected="true" aria-controls="infoPanePlay">Oynanış</button>
+        <button type="button" role="tab" class="ach-tab" id="infoTabGuide" data-info-tab="guide" aria-selected="false" aria-controls="infoPaneGuide">Tanı Rehberi</button>
+      </div>
+      <div class="info-pane" id="infoPanePlay" role="tabpanel" aria-labelledby="infoTabPlay" data-info-pane="play">
       <ol class="how-steps">
         <li><span class="hs-num">1</span><div><b>Hastayı incele</b><small>Anamnez, muayene ve tetkik iste. Basit istekler <b>1 hak</b>, ileri testler <b>3–4 hak</b>.</small></div></li>
         <li><span class="hs-num">2</span><div><b>Sonuçları bekle</b><small>Kan ve idrar testleri <b>5–10 sn</b> sürer; bu sırada muayeneye devam et.</small></div></li>
@@ -603,24 +607,9 @@
         <li class="speed" id="ruleFree">10 hak ücretsiz</li>
         <li class="minus" id="rulePenalty">Aşımda hak başı −2 puan</li>
       </ul>
-      <div class="how-foot">
-        <label class="how-dont"><input type="checkbox" id="howDontShow"> Bir daha gösterme</label>
-        <button type="button" class="btn cta" data-close-modal>Anladım</button>
       </div>
-    </div>
-  </div>
-
-  <!-- Klinik Tanı Rehberi -->
-  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle" hidden>
-    <div class="modal-card glass-dark info-modal-card wide">
-      <div class="modal-head">
-        <div>
-          <span class="modal-kicker">AYIRICI TANI REHBERİ</span>
-          <h2 id="guideModalTitle">Genelden Özele 5 Basamak</h2>
-        </div>
-        <button type="button" class="modal-close" data-close-modal aria-label="Kapat">✕</button>
-      </div>
-      <div class="rg-body guide-body">
+      <div class="info-pane rg-body guide-body" id="infoPaneGuide" role="tabpanel" aria-labelledby="infoTabGuide" data-info-pane="guide" hidden>
+        <p class="guide-lead" id="guideLead">Tanıyı yazmak yerine daraltarak koyarsan şu 5 basamaktan geçersin: genelden özele.</p>
         <div class="rg-steps">
           <div class="rg-step"><span>1</span><b>Sendromik Kategori</b><small>Geniş sistem grubu (Kardiyovasküler, GİS, Endokrin…)</small></div>
           <div class="rg-step"><span>2</span><b>Mekanizma</b><small>İskemik, İnflamatuvar, Metabolik, Obstrüktif…</small></div>
@@ -633,6 +622,10 @@
           <span>Negatif bulguları göz ardı etme.</span>
           <span>Yeni veri geldikçe ayırıcı tanıyı güncelle.</span>
         </div>
+      </div>
+      <div class="how-foot">
+        <label class="how-dont"><input type="checkbox" id="howDontShow"> Bir daha gösterme</label>
+        <button type="button" class="btn cta" data-close-modal>Anladım</button>
       </div>
     </div>
   </div>

@@ -3687,7 +3687,7 @@ $('#profileModal').addEventListener('click', e => {
 
 /* ---------- Başarımlar, Nasıl Oynanır, Rehber & Sıralama Pencereleri ---------- */
 function setAchTab(name) {
-  document.querySelectorAll('.ach-tab').forEach(b => {
+  document.querySelectorAll('#achModal .ach-tab').forEach(b => {
     const on = b.dataset.achTab === name;
     b.classList.toggle('on', on);
     b.setAttribute('aria-selected', String(on));
@@ -3721,15 +3721,37 @@ if ($('#achModal')) {
     if (e.target === $('#achModal')) closeModalAnimated($('#achModal'));
   });
 }
-document.querySelectorAll('.ach-tab').forEach(b => b.addEventListener('click', () => setAchTab(b.dataset.achTab)));
+document.querySelectorAll('#achModal .ach-tab').forEach(b => b.addEventListener('click', () => setAchTab(b.dataset.achTab)));
+
+// "Nasıl Oynanır" penceresi: Oynanış / Tanı Rehberi sekmeleri
+function setInfoTab(name) {
+  document.querySelectorAll('#howModal [data-info-tab]').forEach(b => {
+    const on = b.dataset.infoTab === name;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', String(on));
+    b.tabIndex = on ? 0 : -1;
+  });
+  document.querySelectorAll('#howModal [data-info-pane]').forEach(p => { p.hidden = p.dataset.infoPane !== name; });
+}
+document.querySelectorAll('#howModal [data-info-tab]').forEach(b => {
+  b.addEventListener('click', () => setInfoTab(b.dataset.infoTab));
+  b.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const next = b.dataset.infoTab === 'play' ? 'guide' : 'play';
+    setInfoTab(next);
+    const t = document.querySelector('#howModal [data-info-tab="' + next + '"]');
+    if (t) t.focus();
+  });
+});
 
 document.querySelectorAll('[data-open-modal]').forEach(btn => {
   btn.addEventListener('click', () => {
     sfx.click && sfx.click();
+    if (btn.dataset.openModal === 'howModal') setInfoTab('play');
     openModalSimple(btn.dataset.openModal);
   });
 });
-['howModal', 'guideModal', 'lbModal', 'premiumModal', 'questsModal', 'warmupModal', 'labRefModal'].forEach(id => {
+['howModal', 'lbModal', 'premiumModal', 'questsModal', 'warmupModal', 'labRefModal'].forEach(id => {
   const m = document.getElementById(id);
   if (!m) return;
   const closeFn = () => (id === 'howModal' ? closeHowModal() : closeModalAnimated(m));
@@ -3738,7 +3760,7 @@ document.querySelectorAll('[data-open-modal]').forEach(btn => {
 });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  for (const id of ['achModal', 'howModal', 'guideModal', 'lbModal', 'premiumModal', 'questsModal', 'warmupModal', 'labRefModal']) {
+  for (const id of ['achModal', 'howModal', 'lbModal', 'premiumModal', 'questsModal', 'warmupModal', 'labRefModal']) {
     const m = document.getElementById(id);
     if (m && !m.hidden) {
       if (id === 'howModal') closeHowModal();
@@ -4639,7 +4661,6 @@ if ($('#labRefCats')) {
 /* ---------- Dil (TR / EN) & Tema (Dark / Light) Motoru ---------- */
 const STATIC_HTML_I18N = [
   ['[data-open-modal="howModal"]', 'How to Play'],
-  ['[data-open-modal="guideModal"]', 'Diagnosis Guide'],
   ['[data-open-modal="lbModal"]', 'Leaderboard'],
   ['[data-open-modal="premiumModal"] .prem-nav-label', 'Premium'],
   ['[data-open-modal="premiumModal"] .prem-sale-tag', '-33%'],
@@ -4647,7 +4668,7 @@ const STATIC_HTML_I18N = [
   ['#conn', 'Connection lost. Reconnecting…'],
 
   // Lobi sol oyun kartları
-  ['.rail-code', 'TRIAGE // SELECT MODE'],
+  ['.rail-code', 'Game modes'],
   ['.hub-card.featured-card .hub-tag', '1v1 · RANKED'],
   ['.hub-card.featured-card h3', 'Live Duel'],
   ['.hub-card.featured-card .hub-sub', 'Two patient rooms in real time; first accurate diagnosis wins.'],
@@ -4666,7 +4687,7 @@ const STATIC_HTML_I18N = [
   ['#createRoomBtn', '+ Create Room'],
 
   // Lobi orta sahne ve alt araç çubuğu
-  ['#wardHudLabel', 'EMERGENCY DEPT // BAY 01 · LIVE TELEMETRY'],
+  ['#wardHudLabel', 'Emergency Dept · Bay 1'],
   ['#openQuestsBtn span', 'Shift Quests'],
   ['#openWarmupBtn span', 'Quick Case'],
   ['#openLabRefBtn span', 'Lab Reference'],
@@ -4729,16 +4750,17 @@ const STATIC_HTML_I18N = [
   ['#howModal .how-foot .btn.cta', 'Got It'],
 
   // Tanı Rehberi Modalı
-  ['#guideModal .modal-kicker', 'DIFFERENTIAL DIAGNOSIS GUIDE'],
-  ['#guideModalTitle', '5 Steps from General to Specific'],
-  ['#guideModal .rg-step:nth-child(1)', '<span>1</span><b>Syndromic Category</b><small>Broad organ/system group (Cardiovascular, GI, Endocrine…)</small>'],
-  ['#guideModal .rg-step:nth-child(2)', '<span>2</span><b>Mechanism</b><small>Ischemic, Inflammatory, Metabolic, Obstructive…</small>'],
-  ['#guideModal .rg-step:nth-child(3)', '<span>3</span><b>Organ / Subsystem</b><small>Coronary arteries, Endocrine pancreas, Alveoli…</small>'],
-  ['#guideModal .rg-step:nth-child(4)', '<span>4</span><b>Etiology</b><small>Plaque rupture, Insulin deficiency, Bacterial invasion…</small>'],
-  ['#guideModal .rg-step:nth-child(5)', '<span>5</span><b>Specific Diagnosis</b><small>Confirm the final diagnosis with targeted tests.</small>'],
-  ['#guideModal .rg-warnings span:nth-child(1)', 'Never over-rely on a single clue.'],
-  ['#guideModal .rg-warnings span:nth-child(2)', 'Do not ignore pertinent negatives.'],
-  ['#guideModal .rg-warnings span:nth-child(3)', 'Update your differential as new data arrives.'],
+  ['#infoTabPlay', 'Gameplay'],
+  ['#infoTabGuide', 'Diagnosis Guide'],
+  ['#guideLead', 'If you narrow down instead of typing the diagnosis, you go through these 5 steps, from general to specific.'],
+  ['#howModal .rg-step:nth-child(1)', '<span>1</span><b>Syndromic Category</b><small>Broad organ/system group (Cardiovascular, GI, Endocrine…)</small>'],
+  ['#howModal .rg-step:nth-child(2)', '<span>2</span><b>Mechanism</b><small>Ischemic, Inflammatory, Metabolic, Obstructive…</small>'],
+  ['#howModal .rg-step:nth-child(3)', '<span>3</span><b>Organ / Subsystem</b><small>Coronary arteries, Endocrine pancreas, Alveoli…</small>'],
+  ['#howModal .rg-step:nth-child(4)', '<span>4</span><b>Etiology</b><small>Plaque rupture, Insulin deficiency, Bacterial invasion…</small>'],
+  ['#howModal .rg-step:nth-child(5)', '<span>5</span><b>Specific Diagnosis</b><small>Confirm the final diagnosis with targeted tests.</small>'],
+  ['#howModal .rg-warnings span:nth-child(1)', 'Never over-rely on a single clue.'],
+  ['#howModal .rg-warnings span:nth-child(2)', 'Do not ignore pertinent negatives.'],
+  ['#howModal .rg-warnings span:nth-child(3)', 'Update your differential as new data arrives.'],
 
   // Sıralama & Giriş Modalı
   ['#lbModal .modal-kicker', 'RANKED STANDINGS'],
