@@ -360,7 +360,26 @@ function generateDynamicCase(base) {
   return c;
 }
 
-function pickCases(n, excludeKeys = new Set()) {
+// Branş nöbeti: bot maçında vakalar tek bir branştan gelir. Branş, tanının daraltma
+// zincirindeki ilk basamaktan (sendromik kategori) bulunur.
+export const BRANCHES = [
+  { id: "kardiyo", re: /kardiy/i },
+  { id: "solunum", re: /solunum/i },
+  { id: "endokrin", re: /endokrin/i },
+  { id: "gis", re: /gastro/i },
+  { id: "renal", re: /renal/i },
+  { id: "noro", re: /nöro/i },
+  { id: "hemato", re: /hemato/i },
+];
+export function caseBranchId(c) {
+  const step1 = (leafFunnelPath.get(parseAnswerIds(c)[0]) || [])[0] || "";
+  const b = BRANCHES.find((x) => x.re.test(step1));
+  return b ? b.id : null;
+}
+
+export function pickCases(n, excludeKeys = new Set(), branch = null) {
+  const inBranch = branch ? CASES.filter((c) => caseBranchId(c) === branch) : [];
+  const POOL = inBranch.length ? inBranch : CASES;
   const shuffle = arr => {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -370,8 +389,8 @@ function pickCases(n, excludeKeys = new Set()) {
     return a;
   };
   const primaryKey = c => parseAnswerIds(c)[0] || c.id;
-  const fresh = shuffle(CASES.filter(c => !excludeKeys.has(primaryKey(c))));
-  const fallback = shuffle(CASES.filter(c => excludeKeys.has(primaryKey(c))));
+  const fresh = shuffle(POOL.filter(c => !excludeKeys.has(primaryKey(c))));
+  const fallback = shuffle(POOL.filter(c => excludeKeys.has(primaryKey(c))));
   const picked = [];
   const usedKeys = new Set();
   for (const c of [...fresh, ...fallback]) {
@@ -380,6 +399,16 @@ function pickCases(n, excludeKeys = new Set()) {
     if (usedKeys.has(k)) continue;
     usedKeys.add(k);
     picked.push(generateDynamicCase(c));
+  }
+  // Küçük bir branşta farklı tanı sayısı yetmezse aynı tanının başka vakasıyla tamamla.
+  if (picked.length < n && inBranch.length) {
+    const usedIds = new Set(picked.map((c) => c.id));
+    for (const c of [...fresh, ...fallback]) {
+      if (picked.length >= n) break;
+      if (usedIds.has(c.id)) continue;
+      usedIds.add(c.id);
+      picked.push(generateDynamicCase(c));
+    }
   }
   return picked;
 }
@@ -697,9 +726,10 @@ function newPlayer(o, now) {
 const BOT_NAMES = { stajyer: "Stajyer Bot", asistan: "Asistan Bot", uzman: "Uzman Bot" };
 
 // c1 / c2: { uid, name, tier, recentCaseKeys }. c2 null = bot match.
-export function createMatch(c1, c2, ranked, botLevel, now) {
+export function createMatch(c1, c2, ranked, botLevel, now, branch = null) {
   const exclude = new Set([...(c1.recentCaseKeys || []), ...((c2 && c2.recentCaseKeys) || [])]);
-  const cases = pickCases(ROUNDS, exclude);
+  const branchId = !c2 && BRANCHES.some((b) => b.id === branch) ? branch : null;
+  const cases = pickCases(ROUNDS, exclude, branchId);
   const pickedKeys = cases.map((c) => parseAnswerIds(c)[0] || c.id);
   const level = BOT_NAMES[botLevel] ? botLevel : "asistan";
   const p1 = newPlayer({ uid: c1.uid, name: c1.name || "Doktor", tier: c1.tier }, now);
@@ -711,6 +741,7 @@ export function createMatch(c1, c2, ranked, botLevel, now) {
     cases,
     round: 0,
     ranked: !!ranked,
+    branch: branchId,
     finished: false,
     phase: "starting",
     startAt: now + 1800,
@@ -718,7 +749,7 @@ export function createMatch(c1, c2, ranked, botLevel, now) {
     endedRound: false,
     firstTx: null,
   };
-  push(p1, { t: "match", opponent: { name: p2.name, isBot: p2.isBot, isPremium: p2.tier > 0, premiumTier: p2.tier } });
+  push(p1, { t: "match", branch: branchId, opponent: { name: p2.name, isBot: p2.isBot, isPremium: p2.tier > 0, premiumTier: p2.tier } });
   push(p2, { t: "match", opponent: { name: p1.name, isBot: false, isPremium: p1.tier > 0, premiumTier: p1.tier } });
   return { match, pickedKeys };
 }
@@ -842,6 +873,31 @@ export function scoreSubmission({ selected, correctList, elapsedMs, txRight, uni
   };
 }
 
+// Maç sonu özeti için: oyuncunun bu vakada ne istediği ve bunların kaçının vakaya özgü
+// bulgu verdiği. Vakada yazmayan her şey katalogdaki normal cevapla geldiği için
+// "bulgu veren" = vakanın kendi history / exam / labs anahtarları.
+export function caseReview(c, p, elapsedMs) {
+  const part = (list, spec, extra = []) => {
+    const keys = new Set([...Object.keys(spec || {}), ...extra]);
+    return { n: list.length, hit: list.filter((id) => keys.has(id)).length };
+  };
+  const labKeys = Object.keys(c.labs || {});
+  const missed = labKeys
+    .filter((k) => !p.ordered.includes(k))
+    .map((k) => {
+      const meta = findLabMeta(k);
+      return meta ? meta.label : k;
+    });
+  return {
+    secs: Math.round(elapsedMs / 1000),
+    asked: part(p.asked || [], c.history),
+    examined: part(p.examined || [], c.exam, ["vt_tansiyon", "vt_ates"]),
+    tests: part(p.ordered || [], c.labs),
+    missedTests: missed.slice(0, 4),
+    missedMore: Math.max(0, missed.length - 4),
+  };
+}
+
 // ctx: { getUser(uid) -> user object or null, lb: [] }
 async function resolveRound(match, now, ctx) {
   if (match.endedRound) return;
@@ -912,6 +968,7 @@ async function resolveRound(match, now, ctx) {
       bonus: sc.speedBonus, txBonus: sc.txBonus, txRight, txIdx: sub.txIdx,
       penalty: sc.penalty, units: p.units, delta, heartLost, statsOut,
       used: { asked: p.asked.length, examined: p.examined.length, tests: p.ordered.length },
+      review: caseReview(c, p, elapsedMs),
     });
   }
 
@@ -948,12 +1005,12 @@ async function resolveRound(match, now, ctx) {
       you: {
         name: r.p.name, selected: r.selected, right: r.right, wrong: r.wrong, accuracy: r.accuracy,
         bonus: r.bonus, txBonus: r.txBonus, penalty: r.penalty, units: r.units, delta: r.delta,
-        heartLost: r.heartLost, used: r.used,
+        heartLost: r.heartLost, used: r.used, review: r.review,
       },
       opp: {
         name: oppRes.p.name, title, selected: oppRes.selected, right: oppRes.right, wrong: oppRes.wrong,
         accuracy: oppRes.accuracy, bonus: oppRes.bonus, txBonus: oppRes.txBonus, penalty: oppRes.penalty,
-        units: oppRes.units, delta: oppRes.delta,
+        units: oppRes.units, delta: oppRes.delta, secs: oppRes.review.secs,
       },
     });
   }

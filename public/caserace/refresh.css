@@ -4368,3 +4368,52 @@ body.theme-light .ach-tab.on {
   font-family: var(--font-display);
   letter-spacing: 0.07em;
 }
+
+/* ---------- Branş nöbeti seçimi (Bot Doktor kartı) ---------- */
+.branch-pick {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cr-muted);
+}
+.branch-pick select {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1.5px solid var(--cr-border);
+  background: var(--cr-surface-2);
+  color: var(--cr-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.branch-pick select:focus-visible { outline: 2px solid var(--cr-blue); outline-offset: 1px; }
+.branch-hint { margin: -2px 0 0; font-size: 0.76rem; color: var(--cr-blue); }
+
+/* ---------- Maç sonu özeti ---------- */
+.end-panel { max-width: 640px; }
+.end-summary { margin: 16px 0 6px; text-align: left; }
+.end-summary h3 { margin: 0 0 8px; }
+.es-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--cr-border); }
+.es-case { padding: 12px 0; border-bottom: 1px solid var(--cr-border); }
+.es-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; }
+.es-title { font-family: var(--font-display); font-weight: 700; font-size: 1rem; line-height: 1.25; color: var(--cr-text); }
+.es-title small { display: block; font-size: 0.72rem; font-weight: 600; color: var(--cr-muted); }
+.es-pts { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.es-pts b { display: block; font-size: 1.25rem; line-height: 1.1; }
+.es-pts b.up { color: var(--cr-green); }
+.es-pts b.down { color: var(--cr-red); }
+.es-pts small, .es-time { font-size: 0.74rem; color: var(--cr-muted); }
+.es-break, .es-work { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 0.82rem; color: var(--cr-muted); }
+.es-break b, .es-work b { color: var(--cr-text); font-variant-numeric: tabular-nums; }
+.es-break .neg b { color: var(--cr-red); }
+.es-work small { font-size: 0.74rem; }
+.es-work .none { opacity: 0.7; }
+.es-time { margin-left: auto; }
+.es-missed { margin: 6px 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--cr-amber); }
+.es-missed.ok { color: var(--cr-green); }
+.es-total { margin: 10px 0 0; font-size: 0.84rem; line-height: 1.45; color: var(--cr-muted); }

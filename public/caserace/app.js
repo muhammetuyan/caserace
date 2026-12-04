@@ -3265,6 +3265,8 @@ function handle(m) {
       break;
     case 'match':
       clearTimeout(queueId);
+      matchRounds = [];
+      matchBranch = m.branch || '';
       currentRoomPin = '';
       sfx.match();
       oppIsPremium = !!(m.opponent && m.opponent.isPremium);
@@ -3479,6 +3481,7 @@ function handle(m) {
       $('#oppStatus').classList.add('done');
       break;
     case 'result':
+      matchRounds.push({ n: m.n, title: m.title, you: m.you || {}, opp: m.opp || {} });
       clearInterval(timerId);
       clearInterval(labTimerId);
       if (m.you && m.you.heartLost) {
@@ -3578,6 +3581,7 @@ function paintEndView(m) {
       ? tr('Bot antrenmanı klinik hata analizine ve günlük seriye eklendi (sıralamaya yazılmaz).', 'Simulation added to your error analytics and daily streak (unranked).')
       : tr('Özel oda maçı klinik hata analizine ve günlük seriye eklendi (sıralamaya yazılmaz).', 'Private room match added to your error analytics and daily streak (unranked).');
   renderLB(m.leaderboard, $('#lbEnd'));
+  paintEndSummary();
   paintShareBtn(false);
 }
 
@@ -3626,7 +3630,7 @@ function startBotPlay() {
   if (user && !ensureHasHearts()) return;
   $('#nameErr').textContent = '';
   $('#roomErr').textContent = '';
-  send({ t: 'playBot', level: botLevel });
+  send({ t: 'playBot', level: botLevel, branch: botBranch || undefined });
 }
 
 function createPrivateRoom() {
@@ -4997,6 +5001,7 @@ function applyLanguage(nextLang) {
     paintEndView(lastEndMsg);
   }
   paintQueueTip(false);
+  paintBranchPicker();
   paintShareBtn(false);
   if ($('#howKeys')) {
     $('#howKeys').innerHTML = tr(
@@ -5120,3 +5125,105 @@ document.addEventListener('keydown', e => {
   e.preventDefault();
   btn.click();
 });
+
+
+/* ---------- Branş nöbeti (bot maçında tek branştan vaka) ---------- */
+var matchRounds = [];
+var matchBranch = '';
+var botBranch = '';
+try { botBranch = localStorage.getItem('vd-branch') || ''; } catch { /* yoksay */ }
+var BRANCH_OPTIONS = [
+  ['', 'Karışık (tüm branşlar)', 'Mixed (all specialties)'],
+  ['kardiyo', 'Kardiyoloji', 'Cardiology'],
+  ['solunum', 'Göğüs Hastalıkları', 'Pulmonology'],
+  ['endokrin', 'Endokrin ve Metabolizma', 'Endocrine & Metabolism'],
+  ['gis', 'Gastroenteroloji', 'Gastroenterology'],
+  ['renal', 'Nefroloji ve Üroloji', 'Renal & Urinary'],
+  ['noro', 'Nöroloji', 'Neurology'],
+  ['hemato', 'Hematoloji ve Acil', 'Hematology & Emergency'],
+];
+function branchLabel(id) {
+  const b = BRANCH_OPTIONS.find(x => x[0] === id);
+  return b ? tr(b[1], b[2]) : '';
+}
+function paintBranchPicker() {
+  const sel = $('#botBranchSel');
+  if (!sel || !BRANCH_OPTIONS) return; // dil ayarı bu blok yüklenmeden önce de çağırır
+  if (!BRANCH_OPTIONS.some(x => x[0] === botBranch)) botBranch = '';
+  sel.innerHTML = BRANCH_OPTIONS.map(b => `<option value="${b[0]}">${esc(tr(b[1], b[2]))}</option>`).join('');
+  sel.value = botBranch;
+  $('#botBranchLabel').textContent = tr('Branş nöbeti', 'Specialty shift');
+  const hint = $('#botBranchHint');
+  hint.hidden = !botBranch;
+  hint.textContent = botBranch
+    ? tr(`Üç vaka da ${branchLabel(botBranch)} branşından gelir.`, `All three cases come from ${branchLabel(botBranch)}.`)
+    : '';
+}
+if ($('#botBranchSel')) {
+  $('#botBranchSel').addEventListener('change', e => {
+    botBranch = e.target.value;
+    try { localStorage.setItem('vd-branch', botBranch); } catch { /* yoksay */ }
+    paintBranchPicker();
+  });
+  paintBranchPicker();
+}
+
+/* ---------- Maç sonu özeti: vaka vaka puan dökümü ve istenenlerin verimi ---------- */
+function paintEndSummary() {
+  const box = $('#endSummary');
+  if (!box) return;
+  if (!matchRounds.length) { box.hidden = true; return; }
+  box.hidden = false;
+  $('#endSummaryTitle').textContent = matchBranch
+    ? tr(`Maç özeti · ${branchLabel(matchBranch)} nöbeti`, `Match summary · ${branchLabel(matchBranch)} shift`)
+    : tr('Maç özeti', 'Match summary');
+  const sign = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
+  const oppShort = oppName || tr('Rakip', 'Opponent');
+  $('#endSummaryList').innerHTML = matchRounds.map(r => {
+    const y = r.you, o = r.opp, rv = y.review;
+    const parts = [
+      `<span>${tr('Doğruluk', 'Accuracy')} <b>${esc(y.accuracy ?? 0)}</b></span>`,
+      y.bonus ? `<span>${tr('Hız', 'Speed')} <b>+${esc(y.bonus)}</b></span>` : '',
+      y.txBonus ? `<span>${tr('İlk tedavi', 'First treatment')} <b>+${esc(y.txBonus)}</b></span>` : '',
+      y.penalty ? `<span class="neg">${tr('Hak aşımı', 'Over budget')} <b>−${esc(y.penalty)}</b></span>` : '',
+    ].filter(Boolean).join('');
+    let work = '';
+    if (rv) {
+      const item = (lbl, p) => p.n
+        ? `<span>${lbl} <b>${p.n}</b> <small>${tr(`${p.hit} bulgu verdi`, `${p.hit} gave findings`)}</small></span>`
+        : `<span class="none">${lbl} <b>0</b></span>`;
+      work = `<div class="es-work">${item(tr('Anamnez', 'History'), rv.asked)}${item(tr('Muayene', 'Exam'), rv.examined)}${item(tr('Tetkik', 'Tests'), rv.tests)}<span>${tr('Harcanan hak', 'Credits used')} <b>${esc(y.units ?? 0)}</b></span></div>`;
+      if (rv.missedTests && rv.missedTests.length) {
+        const more = rv.missedMore ? tr(` ve ${rv.missedMore} tetkik daha`, ` and ${rv.missedMore} more`) : '';
+        work += `<p class="es-missed">${tr('Bulgu veren ama istemediğin tetkikler:', 'Tests with findings you did not order:')} ${esc(rv.missedTests.join(', '))}${esc(more)}</p>`;
+      } else {
+        work += `<p class="es-missed ok">${tr('Bulgu veren tetkiklerin hepsini istedin.', 'You ordered every test that had a finding.')}</p>`;
+      }
+    }
+    const times = rv
+      ? `<small class="es-time">${tr(`${rv.secs} sn`, `${rv.secs}s`)}${o.secs ? ' · ' + esc(oppShort) + ' ' + tr(`${o.secs} sn`, `${o.secs}s`) : ''}</small>`
+      : '';
+    return `<li class="es-case">
+      <div class="es-head">
+        <span class="es-title"><small>${tr('Vaka', 'Case')} ${esc(r.n)}</small>${esc(r.title || '')}</span>
+        <span class="es-pts"><b class="${y.delta >= o.delta ? 'up' : 'down'}">${sign(y.delta ?? 0)}</b><small>${esc(oppShort)} ${sign(o.delta ?? 0)}</small></span>
+      </div>
+      <div class="es-break">${parts}${times}</div>
+      ${work}
+    </li>`;
+  }).join('');
+  const withRv = matchRounds.filter(r => r.you.review);
+  if (withRv.length) {
+    const units = matchRounds.reduce((a, r) => a + (r.you.units || 0), 0);
+    const pen = matchRounds.reduce((a, r) => a + (r.you.penalty || 0), 0);
+    const req = withRv.reduce((a, r) => a + r.you.review.asked.n + r.you.review.examined.n + r.you.review.tests.n, 0);
+    const hit = withRv.reduce((a, r) => a + r.you.review.asked.hit + r.you.review.examined.hit + r.you.review.tests.hit, 0);
+    const fastest = withRv.reduce((a, r) => (!a || r.you.review.secs < a.you.review.secs ? r : a), null);
+    $('#endSummaryTotal').textContent = tr(
+      `Toplam ${units} hak harcadın${pen ? `, hak aşımından ${pen} puan kaybettin` : ''}. İstediğin ${req} şeyin ${hit} tanesi bulgu verdi. En hızlı tanın: Vaka ${fastest.n} (${fastest.you.review.secs} sn).`,
+      `You used ${units} credits in total${pen ? ` and lost ${pen} points to going over budget` : ''}. ${hit} of your ${req} requests gave findings. Fastest diagnosis: Case ${fastest.n} (${fastest.you.review.secs}s).`
+    );
+  } else {
+    $('#endSummaryTotal').textContent = '';
+  }
+}

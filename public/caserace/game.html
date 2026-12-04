@@ -174,6 +174,11 @@
               <button type="button" class="lvl-btn on" data-level="asistan">Asistan</button>
               <button type="button" class="lvl-btn" data-level="uzman">Uzman</button>
             </div>
+            <label class="branch-pick" for="botBranchSel">
+              <span id="botBranchLabel">Branş nöbeti</span>
+              <select id="botBranchSel" aria-describedby="botBranchHint"></select>
+            </label>
+            <p class="branch-hint" id="botBranchHint" hidden></p>
             <button class="btn primary block" type="button" id="lobbyBotBtn">Nöbete Başla</button>
           </div>
 
@@ -518,6 +523,11 @@
         <h2 id="endTitle" role="status" aria-live="polite" aria-atomic="true"></h2>
         <div class="end-score" id="endScore"></div>
         <p class="muted" id="endNote"></p>
+        <section class="end-summary" id="endSummary" aria-labelledby="endSummaryTitle" hidden>
+          <h3 id="endSummaryTitle">Maç özeti</h3>
+          <ol class="es-list" id="endSummaryList"></ol>
+          <p class="es-total" id="endSummaryTotal"></p>
+        </section>
         <h3>Sıralama</h3>
         <div id="lbEnd"></div>
         <div class="row">

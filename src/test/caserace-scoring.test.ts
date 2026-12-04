@@ -93,3 +93,37 @@ describe("CaseRace reconnect", () => {
     expect(engine.abandonMatch(match, "a")).toBe(false);
   });
 });
+
+describe("CaseRace specialty shift", () => {
+  it("gives three cases from the chosen specialty only, for every specialty", () => {
+    for (const b of engine.BRANCHES) {
+      const picked = engine.pickCases(engine.ROUNDS, new Set(), b.id);
+      expect(picked).toHaveLength(3);
+      expect(new Set(picked.map((c: { id: string }) => c.id)).size).toBe(3);
+      for (const c of picked) expect(engine.caseBranchId(c)).toBe(b.id);
+    }
+  });
+
+  it("keeps mixed cases when no specialty is chosen and ignores a specialty outside bot matches", () => {
+    const now = Date.now();
+    const a = { uid: "a", name: "A", tier: 0, recentCaseKeys: [] };
+    const b = { uid: "b", name: "B", tier: 0, recentCaseKeys: [] };
+    expect(engine.createMatch(a, null, false, "asistan", now, "kardiyo").match.branch).toBe("kardiyo");
+    expect(engine.createMatch(a, null, false, "asistan", now, "yok").match.branch).toBeNull();
+    expect(engine.createMatch(a, b, true, null, now, "kardiyo").match.branch).toBeNull();
+  });
+});
+
+describe("CaseRace match summary", () => {
+  it("counts which requests gave case findings and lists finding tests that were not ordered", () => {
+    const c = { history: { h1: "x", h2: "y" }, exam: { e1: "z" }, labs: { ph: ["7.1"], laktat: ["4"] } };
+    const p = { asked: ["h1", "h9"], examined: ["e1", "vt_ates", "e7"], ordered: ["ph", "q"] };
+    const r = engine.caseReview(c, p, 41600);
+    expect(r.secs).toBe(42);
+    expect(r.asked).toEqual({ n: 2, hit: 1 });
+    expect(r.examined).toEqual({ n: 3, hit: 2 });
+    expect(r.tests).toEqual({ n: 2, hit: 1 });
+    expect(r.missedTests).toHaveLength(1);
+    expect(r.missedMore).toBe(0);
+  });
+});
