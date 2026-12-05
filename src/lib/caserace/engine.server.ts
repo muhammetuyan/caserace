@@ -547,6 +547,8 @@ export function helloPayload(online, leaderboard) {
     online,
     leaderboard,
     rounds: ROUNDS,
+    caseCount: CASES.length,
+    branchCount: BRANCHES.length,
     roundMs: ROUND_MS,
     freeUnits: FREE_UNITS,
     penaltyPerUnit: PENALTY_PER_UNIT,

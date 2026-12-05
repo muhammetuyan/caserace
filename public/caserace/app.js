@@ -3163,6 +3163,7 @@ function handle(m) {
   switch (m.t) {
     case 'hello':
       lastOnlineCount = m.online;
+      paintHeroStats(m);
       $('#online').textContent = `${m.online} ${tr('çevrimiçi', 'online')}`;
       renderLB(m.leaderboard, $('#lbLobby'));
       roundMs = m.roundMs || roundMs;
@@ -5002,6 +5003,7 @@ function applyLanguage(nextLang) {
   }
   paintQueueTip(false);
   paintBranchPicker();
+  paintHeroText();
   paintShareBtn(false);
   if ($('#howKeys')) {
     $('#howKeys').innerHTML = tr(
@@ -5227,3 +5229,37 @@ function paintEndSummary() {
     $('#endSummaryTotal').textContent = '';
   }
 }
+
+
+/* ---------- Ana ekran başlığı: sayılar sunucudan gelir ve bir kez sayarak dolar ---------- */
+var heroStatsDone = false;
+function paintHeroText() {
+  if (!$('#lhTitle')) return;
+  const lines = isEn() ? ['Diagnose', 'first.'] : ['Tanıyı önce', 'sen koy.'];
+  $('#lhTitle').querySelectorAll('.lh-line > span').forEach((el, i) => { el.textContent = lines[i]; });
+  $('#lhSub').textContent = tr(
+    'Rakibinle aynı anda birer hasta alırsınız. Sor, muayene et, tetkik iste; doğru tanıyı ilk koyan kazanır.',
+    'You and your rival each get a patient at the same time. Ask, examine, order tests; the first correct diagnosis wins.'
+  );
+  $('#lhCasesLbl').textContent = tr('vaka', 'cases');
+  $('#lhBranchesLbl').textContent = tr('branş', 'specialties');
+  $('#lhRoundsLbl').textContent = tr('vakalık maç', 'cases per match');
+}
+function paintHeroStats(m) {
+  const box = $('#lhStats');
+  if (!box || !m || !m.caseCount) return;
+  const targets = [['#lhCases', m.caseCount], ['#lhBranches', m.branchCount || 0], ['#lhRounds', m.rounds || 0]];
+  box.hidden = false;
+  const still = heroStatsDone || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  heroStatsDone = true;
+  if (still) { targets.forEach(([sel, v]) => { $(sel).textContent = v; }); return; }
+  const t0 = performance.now(), dur = 900;
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - k, 3);
+    targets.forEach(([sel, v]) => { $(sel).textContent = Math.round(v * e); });
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+paintHeroText();
