@@ -5190,14 +5190,14 @@ function paintEndSummary() {
     let work = '';
     if (rv) {
       const item = (lbl, p) => p.n
-        ? `<span>${lbl} <b>${p.n}</b> <small>${tr(`${p.hit} bulgu verdi`, `${p.hit} gave findings`)}</small></span>`
+        ? `<span>${lbl} <b>${p.n}</b> <small>${tr(`${p.hit} vakaya özgü`, `${p.hit} case-specific`)}</small></span>`
         : `<span class="none">${lbl} <b>0</b></span>`;
       work = `<div class="es-work">${item(tr('Anamnez', 'History'), rv.asked)}${item(tr('Muayene', 'Exam'), rv.examined)}${item(tr('Tetkik', 'Tests'), rv.tests)}<span>${tr('Harcanan hak', 'Credits used')} <b>${esc(y.units ?? 0)}</b></span></div>`;
       if (rv.missedTests && rv.missedTests.length) {
         const more = rv.missedMore ? tr(` ve ${rv.missedMore} tetkik daha`, ` and ${rv.missedMore} more`) : '';
-        work += `<p class="es-missed">${tr('Bulgu veren ama istemediğin tetkikler:', 'Tests with findings you did not order:')} ${esc(rv.missedTests.join(', '))}${esc(more)}</p>`;
+        work += `<p class="es-missed">${tr('Bu vakanın dosyasında olup istemediğin tetkikler:', 'Tests in this case file you did not order:')} ${esc(rv.missedTests.join(', '))}${esc(more)}</p>`;
       } else {
-        work += `<p class="es-missed ok">${tr('Bulgu veren tetkiklerin hepsini istedin.', 'You ordered every test that had a finding.')}</p>`;
+        work += `<p class="es-missed ok">${tr('Vaka dosyasındaki tetkiklerin hepsini istedin.', 'You ordered every test in the case file.')}</p>`;
       }
     }
     const times = rv
@@ -5220,8 +5220,8 @@ function paintEndSummary() {
     const hit = withRv.reduce((a, r) => a + r.you.review.asked.hit + r.you.review.examined.hit + r.you.review.tests.hit, 0);
     const fastest = withRv.reduce((a, r) => (!a || r.you.review.secs < a.you.review.secs ? r : a), null);
     $('#endSummaryTotal').textContent = tr(
-      `Toplam ${units} hak harcadın${pen ? `, hak aşımından ${pen} puan kaybettin` : ''}. İstediğin ${req} şeyin ${hit} tanesi bulgu verdi. En hızlı tanın: Vaka ${fastest.n} (${fastest.you.review.secs} sn).`,
-      `You used ${units} credits in total${pen ? ` and lost ${pen} points to going over budget` : ''}. ${hit} of your ${req} requests gave findings. Fastest diagnosis: Case ${fastest.n} (${fastest.you.review.secs}s).`
+      `Toplam ${units} hak harcadın${pen ? `, hak aşımından ${pen} puan kaybettin` : ''}. İstediğin ${req} şeyin ${hit} tanesi vakaya özgü bilgi verdi. En hızlı tanın: Vaka ${fastest.n} (${fastest.you.review.secs} sn).`,
+      `You used ${units} credits in total${pen ? ` and lost ${pen} points to going over budget` : ''}. ${hit} of your ${req} requests returned case-specific information. Fastest diagnosis: Case ${fastest.n} (${fastest.you.review.secs}s).`
     );
   } else {
     $('#endSummaryTotal').textContent = '';

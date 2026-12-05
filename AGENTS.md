@@ -40,3 +40,4 @@ use the editor.
 - `engine.server.ts`, `game.server.ts` and `reasoning.server.ts` are `@ts-nocheck` ports; cover rule changes with `src/test/caserace-scoring.test.ts`.
 - Case answers (`src/lib/caserace/data/cases.json`) are imported only by `*.server.ts`. Why: they must not reach the browser bundle.
 - 3D models are CDN asset pointers in `src/assets/models/`, mapped by the bridge. Why: ~150 MB of binaries stay out of the repo.
+- A case's specialty (bot "branş nöbeti") is derived in the engine from the first step of its diagnosis funnel (`caseBranchId`), never stored on the case; the client only sends a branch id. Why: one source of truth with the funnel, and new cases need no extra field.
