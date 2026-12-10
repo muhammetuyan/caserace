@@ -360,26 +360,7 @@ function generateDynamicCase(base) {
   return c;
 }
 
-// Branş nöbeti: bot maçında vakalar tek bir branştan gelir. Branş, tanının daraltma
-// zincirindeki ilk basamaktan (sendromik kategori) bulunur.
-export const BRANCHES = [
-  { id: "kardiyo", re: /kardiy/i },
-  { id: "solunum", re: /solunum/i },
-  { id: "endokrin", re: /endokrin/i },
-  { id: "gis", re: /gastro/i },
-  { id: "renal", re: /renal/i },
-  { id: "noro", re: /nöro/i },
-  { id: "hemato", re: /hemato/i },
-];
-export function caseBranchId(c) {
-  const step1 = (leafFunnelPath.get(parseAnswerIds(c)[0]) || [])[0] || "";
-  const b = BRANCHES.find((x) => x.re.test(step1));
-  return b ? b.id : null;
-}
-
-export function pickCases(n, excludeKeys = new Set(), branch = null) {
-  const inBranch = branch ? CASES.filter((c) => caseBranchId(c) === branch) : [];
-  const POOL = inBranch.length ? inBranch : CASES;
+function pickCases(n, excludeKeys = new Set()) {
   const shuffle = arr => {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -389,8 +370,8 @@ export function pickCases(n, excludeKeys = new Set(), branch = null) {
     return a;
   };
   const primaryKey = c => parseAnswerIds(c)[0] || c.id;
-  const fresh = shuffle(POOL.filter(c => !excludeKeys.has(primaryKey(c))));
-  const fallback = shuffle(POOL.filter(c => excludeKeys.has(primaryKey(c))));
+  const fresh = shuffle(CASES.filter(c => !excludeKeys.has(primaryKey(c))));
+  const fallback = shuffle(CASES.filter(c => excludeKeys.has(primaryKey(c))));
   const picked = [];
   const usedKeys = new Set();
   for (const c of [...fresh, ...fallback]) {
@@ -399,16 +380,6 @@ export function pickCases(n, excludeKeys = new Set(), branch = null) {
     if (usedKeys.has(k)) continue;
     usedKeys.add(k);
     picked.push(generateDynamicCase(c));
-  }
-  // Küçük bir branşta farklı tanı sayısı yetmezse aynı tanının başka vakasıyla tamamla.
-  if (picked.length < n && inBranch.length) {
-    const usedIds = new Set(picked.map((c) => c.id));
-    for (const c of [...fresh, ...fallback]) {
-      if (picked.length >= n) break;
-      if (usedIds.has(c.id)) continue;
-      usedIds.add(c.id);
-      picked.push(generateDynamicCase(c));
-    }
   }
   return picked;
 }
@@ -547,8 +518,6 @@ export function helloPayload(online, leaderboard) {
     online,
     leaderboard,
     rounds: ROUNDS,
-    caseCount: CASES.length,
-    branchCount: BRANCHES.length,
     roundMs: ROUND_MS,
     freeUnits: FREE_UNITS,
     penaltyPerUnit: PENALTY_PER_UNIT,
@@ -728,10 +697,9 @@ function newPlayer(o, now) {
 const BOT_NAMES = { stajyer: "Stajyer Bot", asistan: "Asistan Bot", uzman: "Uzman Bot" };
 
 // c1 / c2: { uid, name, tier, recentCaseKeys }. c2 null = bot match.
-export function createMatch(c1, c2, ranked, botLevel, now, branch = null) {
+export function createMatch(c1, c2, ranked, botLevel, now) {
   const exclude = new Set([...(c1.recentCaseKeys || []), ...((c2 && c2.recentCaseKeys) || [])]);
-  const branchId = !c2 && BRANCHES.some((b) => b.id === branch) ? branch : null;
-  const cases = pickCases(ROUNDS, exclude, branchId);
+  const cases = pickCases(ROUNDS, exclude);
   const pickedKeys = cases.map((c) => parseAnswerIds(c)[0] || c.id);
   const level = BOT_NAMES[botLevel] ? botLevel : "asistan";
   const p1 = newPlayer({ uid: c1.uid, name: c1.name || "Doktor", tier: c1.tier }, now);
@@ -743,7 +711,6 @@ export function createMatch(c1, c2, ranked, botLevel, now, branch = null) {
     cases,
     round: 0,
     ranked: !!ranked,
-    branch: branchId,
     finished: false,
     phase: "starting",
     startAt: now + 1800,
@@ -751,7 +718,7 @@ export function createMatch(c1, c2, ranked, botLevel, now, branch = null) {
     endedRound: false,
     firstTx: null,
   };
-  push(p1, { t: "match", branch: branchId, opponent: { name: p2.name, isBot: p2.isBot, isPremium: p2.tier > 0, premiumTier: p2.tier } });
+  push(p1, { t: "match", opponent: { name: p2.name, isBot: p2.isBot, isPremium: p2.tier > 0, premiumTier: p2.tier } });
   push(p2, { t: "match", opponent: { name: p1.name, isBot: false, isPremium: p1.tier > 0, premiumTier: p1.tier } });
   return { match, pickedKeys };
 }
@@ -875,29 +842,55 @@ export function scoreSubmission({ selected, correctList, elapsedMs, txRight, uni
   };
 }
 
-// Maç sonu özeti için: oyuncunun bu vakada ne istediği ve bunların kaçının vakaya özgü
-// bulgu verdiği. Vakada yazmayan her şey katalogdaki normal cevapla geldiği için
-// "bulgu veren" = vakanın kendi history / exam / labs anahtarları.
-export function caseReview(c, p, elapsedMs) {
-  const part = (list, spec, extra = []) => {
-    const keys = new Set([...Object.keys(spec || {}), ...extra]);
-    return { n: list.length, hit: list.filter((id) => keys.has(id)).length };
-  };
-  const labKeys = Object.keys(c.labs || {});
-  const missed = labKeys
-    .filter((k) => !p.ordered.includes(k))
-    .map((k) => {
-      const meta = findLabMeta(k);
-      return meta ? meta.label : k;
+// Feeds the profile's error analysis (branch breakdown, hardest diagnoses, recent mistakes).
+// Exported so the rule can be tested on its own.
+const MAX_RECENT_MISTAKES = 10;
+export function recordErrorAnalysis(s, { selected, correctList, complaint, explanation, units, now }) {
+  if (!s.byCategory || typeof s.byCategory !== "object") s.byCategory = {};
+  if (!s.byDisease || typeof s.byDisease !== "object") s.byDisease = {};
+  if (!Array.isArray(s.recentMistakes)) s.recentMistakes = [];
+  const label = (id) => diagLabelMap.get(id) || id;
+  const pathOf = (id) => leafFunnelPath.get(id) || [];
+  const catOf = (id) => pathOf(id)[0] || "Diğer Klinik Sistemler";
+  const cat = (name) => (s.byCategory[name] ||= { seen: 0, right: 0, missed: 0, wrong: 0, near: 0 });
+  const dis = (id) =>
+    (s.byDisease[id] ||= { label: label(id), path: pathOf(id).slice(0, 4).filter((x, i, arr) => arr.indexOf(x) === i).join(" › "), missed: 0, wrong: 0 });
+  const correctSet = new Set(correctList);
+  const picked = new Set(selected);
+  const correctCats = new Set(correctList.map(catOf));
+  let mistake = false;
+  for (const id of correctList) {
+    const c = cat(catOf(id));
+    c.seen += 1;
+    if (picked.has(id)) c.right += 1;
+    else {
+      c.missed += 1;
+      dis(id).missed += 1;
+      mistake = true;
+    }
+  }
+  for (const id of selected) {
+    if (correctSet.has(id)) continue;
+    const name = catOf(id);
+    const c = cat(name);
+    c.wrong += 1;
+    if (correctCats.has(name)) c.near += 1;
+    dis(id).wrong += 1;
+    mistake = true;
+  }
+  if (mistake) {
+    s.recentMistakes.unshift({
+      title: correctList.map(label).join(" / "),
+      complaint: complaint || "",
+      units: units || 0,
+      correct: correctList.map(label),
+      selected: selected.map(label),
+      explanation: explanation || "",
+      at: now,
     });
-  return {
-    secs: Math.round(elapsedMs / 1000),
-    asked: part(p.asked || [], c.history),
-    examined: part(p.examined || [], c.exam, ["vt_tansiyon", "vt_ates"]),
-    tests: part(p.ordered || [], c.labs),
-    missedTests: missed.slice(0, 4),
-    missedMore: Math.max(0, missed.length - 4),
-  };
+    if (s.recentMistakes.length > MAX_RECENT_MISTAKES) s.recentMistakes.length = MAX_RECENT_MISTAKES;
+  }
+  return mistake;
 }
 
 // ctx: { getUser(uid) -> user object or null, lb: [] }
@@ -951,6 +944,7 @@ async function resolveRound(match, now, ctx) {
         s.perfectStreak = 0;
       }
       if (txRight) s.txCorrectCount = (s.txCorrectCount || 0) + 1;
+      recordErrorAnalysis(s, { selected, correctList, complaint: c.complaint, explanation: c.explanation, units: p.units, now });
       if (heartLost && correctList[0]) s.errorStats[correctList[0]] = (s.errorStats[correctList[0]] || 0) + 1;
       const newly = unlockAchievements(u, {
         accuracy: isPerfect ? 100 : accuracy,
@@ -970,7 +964,6 @@ async function resolveRound(match, now, ctx) {
       bonus: sc.speedBonus, txBonus: sc.txBonus, txRight, txIdx: sub.txIdx,
       penalty: sc.penalty, units: p.units, delta, heartLost, statsOut,
       used: { asked: p.asked.length, examined: p.examined.length, tests: p.ordered.length },
-      review: caseReview(c, p, elapsedMs),
     });
   }
 
@@ -993,6 +986,7 @@ async function resolveRound(match, now, ctx) {
       t: "result",
       n: match.round + 1,
       total: match.cases.length,
+      last: match.round + 1 >= match.cases.length,
       title,
       paths,
       funnelPaths,
@@ -1007,12 +1001,12 @@ async function resolveRound(match, now, ctx) {
       you: {
         name: r.p.name, selected: r.selected, right: r.right, wrong: r.wrong, accuracy: r.accuracy,
         bonus: r.bonus, txBonus: r.txBonus, penalty: r.penalty, units: r.units, delta: r.delta,
-        heartLost: r.heartLost, used: r.used, review: r.review,
+        heartLost: r.heartLost, used: r.used, total: r.p.score,
       },
       opp: {
         name: oppRes.p.name, title, selected: oppRes.selected, right: oppRes.right, wrong: oppRes.wrong,
         accuracy: oppRes.accuracy, bonus: oppRes.bonus, txBonus: oppRes.txBonus, penalty: oppRes.penalty,
-        units: oppRes.units, delta: oppRes.delta, secs: oppRes.review.secs,
+        units: oppRes.units, delta: oppRes.delta, total: oppRes.p.score,
       },
     });
   }

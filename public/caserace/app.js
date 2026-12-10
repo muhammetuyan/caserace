@@ -1,5 +1,5 @@
 import { Ecg } from './ecg.js';
-import { createScene } from './scene.js';
+import { createScene, warmPatientModels } from './scene.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -3163,7 +3163,6 @@ function handle(m) {
   switch (m.t) {
     case 'hello':
       lastOnlineCount = m.online;
-      paintHeroStats(m);
       $('#online').textContent = `${m.online} ${tr('çevrimiçi', 'online')}`;
       renderLB(m.leaderboard, $('#lbLobby'));
       roundMs = m.roundMs || roundMs;
@@ -3186,6 +3185,8 @@ function handle(m) {
         syncLobbyDemoEcg();
         scene.setMode($('#v-game').hidden ? 'lobby' : 'game');
         scene.start();
+        // Giriş ekranındaki oda yerleştikten sonra diğer hastaları arka planda indir.
+        setTimeout(warmPatientModels, 3000);
       }
       break;
     case 'auth':
@@ -3266,8 +3267,6 @@ function handle(m) {
       break;
     case 'match':
       clearTimeout(queueId);
-      matchRounds = [];
-      matchBranch = m.branch || '';
       currentRoomPin = '';
       sfx.match();
       oppIsPremium = !!(m.opponent && m.opponent.isPremium);
@@ -3482,7 +3481,6 @@ function handle(m) {
       $('#oppStatus').classList.add('done');
       break;
     case 'result':
-      matchRounds.push({ n: m.n, title: m.title, you: m.you || {}, opp: m.opp || {} });
       clearInterval(timerId);
       clearInterval(labTimerId);
       if (m.you && m.you.heartLost) {
@@ -3582,7 +3580,6 @@ function paintEndView(m) {
       ? tr('Bot antrenmanı klinik hata analizine ve günlük seriye eklendi (sıralamaya yazılmaz).', 'Simulation added to your error analytics and daily streak (unranked).')
       : tr('Özel oda maçı klinik hata analizine ve günlük seriye eklendi (sıralamaya yazılmaz).', 'Private room match added to your error analytics and daily streak (unranked).');
   renderLB(m.leaderboard, $('#lbEnd'));
-  paintEndSummary();
   paintShareBtn(false);
 }
 
@@ -3631,7 +3628,7 @@ function startBotPlay() {
   if (user && !ensureHasHearts()) return;
   $('#nameErr').textContent = '';
   $('#roomErr').textContent = '';
-  send({ t: 'playBot', level: botLevel, branch: botBranch || undefined });
+  send({ t: 'playBot', level: botLevel });
 }
 
 function createPrivateRoom() {
@@ -3827,11 +3824,27 @@ if ($('#focusToggleBtn')) {
 }
 
 /* ---------- Mobil Oyun İçi Alt Sekme (Hasta / Dosya / Tanı) ---------- */
+const isPhoneLayout = () => window.matchMedia('(max-width: 860px)').matches;
+// Telefonda: seçimden sonra sıradaki adımı ekrana getirir (sayfa tek kaydırma alanı).
+function mobScrollTo(selector) {
+  if (!isPhoneLayout()) return;
+  requestAnimationFrame(() => {
+    const el = document.querySelector(selector);
+    if (el && el.offsetParent !== null) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+}
 function setMobGameTab(tabName) {
   document.body.dataset.mobTab = tabName;
   document.querySelectorAll('.mob-nav-btn').forEach(b => {
     b.classList.toggle('on', b.dataset.mobView === tabName);
   });
+  if (isPhoneLayout()) {
+    // Aşağıya kaydırılmışken sekme değişirse yeni panelin başına dön.
+    const game = document.querySelector('.game');
+    if (game && game.getBoundingClientRect().top < 0) {
+      mobScrollTo(tabName === 'diag' ? '.right-column .clipboard' : '.chart');
+    }
+  }
   if (tabName === 'patient') {
     setTimeout(() => window.dispatchEvent(new Event('resize')), 40);
   }
@@ -3984,6 +3997,7 @@ $('#checklist').addEventListener('click', e => {
     funnelDir = -1;
     sfx.click();
     renderTree();
+    mobScrollTo('#checklist .funnel-step-header');
     return;
   }
 
@@ -3996,6 +4010,7 @@ $('#checklist').addEventListener('click', e => {
     funnelDir = 1;
     sfx.click();
     renderTree();
+    mobScrollTo('#checklist .funnel-step-header');
     return;
   }
 
@@ -4021,6 +4036,7 @@ $('#checklist').addEventListener('click', e => {
     renderTree();
     updateSelUI();
     syncSelectionToServer();
+    mobScrollTo($('#firstTxBox') && !$('#firstTxBox').hidden ? '#firstTxBox' : '#checklist .funnel-done-bar');
     return;
   }
 
@@ -4039,6 +4055,7 @@ $('#checklist').addEventListener('click', e => {
     funnelDir = 1;
     sfx.stepLock();
     renderTree();
+    mobScrollTo('#checklist .funnel-step-header');
   }
 });
 
@@ -5002,8 +5019,6 @@ function applyLanguage(nextLang) {
     paintEndView(lastEndMsg);
   }
   paintQueueTip(false);
-  paintBranchPicker();
-  paintHeroText();
   paintShareBtn(false);
   if ($('#howKeys')) {
     $('#howKeys').innerHTML = tr(
@@ -5128,138 +5143,38 @@ document.addEventListener('keydown', e => {
   btn.click();
 });
 
-
-/* ---------- Branş nöbeti (bot maçında tek branştan vaka) ---------- */
-var matchRounds = [];
-var matchBranch = '';
-var botBranch = '';
-try { botBranch = localStorage.getItem('vd-branch') || ''; } catch { /* yoksay */ }
-var BRANCH_OPTIONS = [
-  ['', 'Karışık (tüm branşlar)', 'Mixed (all specialties)'],
-  ['kardiyo', 'Kardiyoloji', 'Cardiology'],
-  ['solunum', 'Göğüs Hastalıkları', 'Pulmonology'],
-  ['endokrin', 'Endokrin ve Metabolizma', 'Endocrine & Metabolism'],
-  ['gis', 'Gastroenteroloji', 'Gastroenterology'],
-  ['renal', 'Nefroloji ve Üroloji', 'Renal & Urinary'],
-  ['noro', 'Nöroloji', 'Neurology'],
-  ['hemato', 'Hematoloji ve Acil', 'Hematology & Emergency'],
-];
-function branchLabel(id) {
-  const b = BRANCH_OPTIONS.find(x => x[0] === id);
-  return b ? tr(b[1], b[2]) : '';
-}
-function paintBranchPicker() {
-  const sel = $('#botBranchSel');
-  if (!sel || !BRANCH_OPTIONS) return; // dil ayarı bu blok yüklenmeden önce de çağırır
-  if (!BRANCH_OPTIONS.some(x => x[0] === botBranch)) botBranch = '';
-  sel.innerHTML = BRANCH_OPTIONS.map(b => `<option value="${b[0]}">${esc(tr(b[1], b[2]))}</option>`).join('');
-  sel.value = botBranch;
-  $('#botBranchLabel').textContent = tr('Branş nöbeti', 'Specialty shift');
-  const hint = $('#botBranchHint');
-  hint.hidden = !botBranch;
-  hint.textContent = botBranch
-    ? tr(`Üç vaka da ${branchLabel(botBranch)} branşından gelir.`, `All three cases come from ${branchLabel(botBranch)}.`)
-    : '';
-}
-if ($('#botBranchSel')) {
-  $('#botBranchSel').addEventListener('change', e => {
-    botBranch = e.target.value;
-    try { localStorage.setItem('vd-branch', botBranch); } catch { /* yoksay */ }
-    paintBranchPicker();
-  });
-  paintBranchPicker();
-}
-
-/* ---------- Maç sonu özeti: vaka vaka puan dökümü ve istenenlerin verimi ---------- */
-function paintEndSummary() {
-  const box = $('#endSummary');
-  if (!box) return;
-  if (!matchRounds.length) { box.hidden = true; return; }
-  box.hidden = false;
-  $('#endSummaryTitle').textContent = matchBranch
-    ? tr(`Maç özeti · ${branchLabel(matchBranch)} nöbeti`, `Match summary · ${branchLabel(matchBranch)} shift`)
-    : tr('Maç özeti', 'Match summary');
-  const sign = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
-  const oppShort = oppName || tr('Rakip', 'Opponent');
-  $('#endSummaryList').innerHTML = matchRounds.map(r => {
-    const y = r.you, o = r.opp, rv = y.review;
-    const parts = [
-      `<span>${tr('Doğruluk', 'Accuracy')} <b>${esc(y.accuracy ?? 0)}</b></span>`,
-      y.bonus ? `<span>${tr('Hız', 'Speed')} <b>+${esc(y.bonus)}</b></span>` : '',
-      y.txBonus ? `<span>${tr('İlk tedavi', 'First treatment')} <b>+${esc(y.txBonus)}</b></span>` : '',
-      y.penalty ? `<span class="neg">${tr('Hak aşımı', 'Over budget')} <b>−${esc(y.penalty)}</b></span>` : '',
-    ].filter(Boolean).join('');
-    let work = '';
-    if (rv) {
-      const item = (lbl, p) => p.n
-        ? `<span>${lbl} <b>${p.n}</b> <small>${tr(`${p.hit} vakaya özgü`, `${p.hit} case-specific`)}</small></span>`
-        : `<span class="none">${lbl} <b>0</b></span>`;
-      work = `<div class="es-work">${item(tr('Anamnez', 'History'), rv.asked)}${item(tr('Muayene', 'Exam'), rv.examined)}${item(tr('Tetkik', 'Tests'), rv.tests)}<span>${tr('Harcanan hak', 'Credits used')} <b>${esc(y.units ?? 0)}</b></span></div>`;
-      if (rv.missedTests && rv.missedTests.length) {
-        const more = rv.missedMore ? tr(` ve ${rv.missedMore} tetkik daha`, ` and ${rv.missedMore} more`) : '';
-        work += `<p class="es-missed">${tr('Bu vakanın dosyasında olup istemediğin tetkikler:', 'Tests in this case file you did not order:')} ${esc(rv.missedTests.join(', '))}${esc(more)}</p>`;
-      } else {
-        work += `<p class="es-missed ok">${tr('Vaka dosyasındaki tetkiklerin hepsini istedin.', 'You ordered every test in the case file.')}</p>`;
-      }
-    }
-    const times = rv
-      ? `<small class="es-time">${tr(`${rv.secs} sn`, `${rv.secs}s`)}${o.secs ? ' · ' + esc(oppShort) + ' ' + tr(`${o.secs} sn`, `${o.secs}s`) : ''}</small>`
-      : '';
-    return `<li class="es-case">
-      <div class="es-head">
-        <span class="es-title"><small>${tr('Vaka', 'Case')} ${esc(r.n)}</small>${esc(r.title || '')}</span>
-        <span class="es-pts"><b class="${y.delta >= o.delta ? 'up' : 'down'}">${sign(y.delta ?? 0)}</b><small>${esc(oppShort)} ${sign(o.delta ?? 0)}</small></span>
-      </div>
-      <div class="es-break">${parts}${times}</div>
-      ${work}
-    </li>`;
-  }).join('');
-  const withRv = matchRounds.filter(r => r.you.review);
-  if (withRv.length) {
-    const units = matchRounds.reduce((a, r) => a + (r.you.units || 0), 0);
-    const pen = matchRounds.reduce((a, r) => a + (r.you.penalty || 0), 0);
-    const req = withRv.reduce((a, r) => a + r.you.review.asked.n + r.you.review.examined.n + r.you.review.tests.n, 0);
-    const hit = withRv.reduce((a, r) => a + r.you.review.asked.hit + r.you.review.examined.hit + r.you.review.tests.hit, 0);
-    const fastest = withRv.reduce((a, r) => (!a || r.you.review.secs < a.you.review.secs ? r : a), null);
-    $('#endSummaryTotal').textContent = tr(
-      `Toplam ${units} hak harcadın${pen ? `, hak aşımından ${pen} puan kaybettin` : ''}. İstediğin ${req} şeyin ${hit} tanesi vakaya özgü bilgi verdi. En hızlı tanın: Vaka ${fastest.n} (${fastest.you.review.secs} sn).`,
-      `You used ${units} credits in total${pen ? ` and lost ${pen} points to going over budget` : ''}. ${hit} of your ${req} requests returned case-specific information. Fastest diagnosis: Case ${fastest.n} (${fastest.you.review.secs}s).`
-    );
-  } else {
-    $('#endSummaryTotal').textContent = '';
-  }
-}
-
-
-/* ---------- Ana ekran başlığı: sayılar sunucudan gelir ve bir kez sayarak dolar ---------- */
-var heroStatsDone = false;
-function paintHeroText() {
-  if (!$('#lhTitle')) return;
-  const lines = isEn() ? ['Diagnose', 'first.'] : ['Tanıyı önce', 'sen koy.'];
-  $('#lhTitle').querySelectorAll('.lh-line > span').forEach((el, i) => { el.textContent = lines[i]; });
-  $('#lhSub').textContent = tr(
-    'Rakibinle aynı anda birer hasta alırsınız. Sor, muayene et, tetkik iste; doğru tanıyı ilk koyan kazanır.',
-    'You and your rival each get a patient at the same time. Ask, examine, order tests; the first correct diagnosis wins.'
-  );
-  $('#lhCasesLbl').textContent = tr('vaka', 'cases');
-  $('#lhBranchesLbl').textContent = tr('branş', 'specialties');
-  $('#lhRoundsLbl').textContent = tr('vakalık maç', 'cases per match');
-}
-function paintHeroStats(m) {
-  const box = $('#lhStats');
-  if (!box || !m || !m.caseCount) return;
-  const targets = [['#lhCases', m.caseCount], ['#lhBranches', m.branchCount || 0], ['#lhRounds', m.rounds || 0]];
-  box.hidden = false;
-  const still = heroStatsDone || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  heroStatsDone = true;
-  if (still) { targets.forEach(([sel, v]) => { $(sel).textContent = v; }); return; }
-  const t0 = performance.now(), dur = 900;
-  const step = now => {
-    const k = Math.min(1, (now - t0) / dur);
-    const e = 1 - Math.pow(1 - k, 3);
-    targets.forEach(([sel, v]) => { $(sel).textContent = Math.round(v * e); });
-    if (k < 1) requestAnimationFrame(step);
+/* ---------- Premium paketleri: telefonda sağa sola kaydırma ---------- */
+(function initPremiumSwipe() {
+  const modal = document.getElementById('premiumModal');
+  const grid = document.getElementById('premTiersGrid');
+  const dots = Array.from(document.querySelectorAll('#premDots .prem-dot'));
+  if (!modal || !grid || !dots.length) return;
+  const cards = Array.from(grid.querySelectorAll('.prem-tier-card'));
+  const leftFor = (card) => card.offsetLeft - (grid.clientWidth - card.offsetWidth) / 2;
+  const paintDots = () => {
+    const mid = grid.scrollLeft + grid.clientWidth / 2;
+    let best = 0, bestD = Infinity;
+    cards.forEach((c, i) => {
+      const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    dots.forEach((d, i) => d.classList.toggle('is-on', i === best));
   };
-  requestAnimationFrame(step);
-}
-paintHeroText();
+  let raf = 0;
+  grid.addEventListener('scroll', () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; paintDots(); });
+  }, { passive: true });
+  dots.forEach((d, i) => d.addEventListener('click', () => {
+    if (cards[i]) grid.scrollTo({ left: leftFor(cards[i]), behavior: 'smooth' });
+  }));
+  // Pencere açılınca mevcut paket, yoksa önerilen paket ortada başlar.
+  new MutationObserver(() => {
+    if (modal.hidden) return;
+    const start = grid.querySelector('.prem-tier-card.is-current') || grid.querySelector('.prem-tier-card.featured') || cards[0];
+    requestAnimationFrame(() => {
+      if (grid.scrollWidth > grid.clientWidth + 4) grid.scrollLeft = leftFor(start);
+      paintDots();
+    });
+  }).observe(modal, { attributes: true, attributeFilter: ['hidden'] });
+})();

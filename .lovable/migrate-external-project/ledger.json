@@ -1,107 +1,100 @@
 [
  {
   "capability": "code: game client (lobby, 3D room, ECG, checklists, modals)",
-  "source": "public/index.html, app.js, scene.js, ecg.js, css",
+  "source": "public/caserace/*",
   "outcome": "migrate",
   "status": "verified",
-  "next_action": "none"
+  "next_action": "none; lobby, room and patient model seen in the browser"
  },
  {
-  "capability": "code: game server (matchmaking, bot, private rooms, rounds, scoring, hearts, premium tiers, achievements, quests, practice quiz)",
-  "source": "server.js, reasoning.js (Node + ws)",
+  "capability": "code: game server (matchmaking, bot, private rooms, rounds, scoring, premium tiers, quests, practice quiz)",
+  "source": "src/lib/caserace/*.server.ts, game.functions.ts, bridge.ts",
   "outcome": "migrate",
-  "status": "verified",
-  "next_action": "none; ranked duel, private room, leave/disconnect and queue cancel played end to end with two signed-in players"
+  "status": "partially verified",
+  "next_action": "bot match started signed in; two-player duel and private room not replayed here"
  },
  {
   "capability": "schema",
-  "source": "data/users.json, data/lb.json (JSON files)",
-  "outcome": "migrate",
+  "source": "drizzle/migrations/0000_caserace_schema.sql (5 tables, 3 functions)",
+  "outcome": "migrate to Lovable Cloud",
   "status": "verified",
   "next_action": "none"
  },
  {
-  "capability": "records: users (2 accounts with stats)",
-  "source": "data/users.json",
-  "outcome": "migrate",
-  "status": "verified",
-  "next_action": "imported; one of the two accounts has already been claimed by its owner"
- },
- {
-  "capability": "records: leaderboard",
-  "source": "data/lb.json (not in archive)",
+  "capability": "records: profiles, legacy_users, leaderboard",
+  "source": "source project's database (no export in archive)",
   "outcome": "migrate",
   "status": "pending",
-  "next_action": "user to supply data/lb.json if rankings should carry over"
+  "next_action": "user to supply CSV/JSON exports"
  },
  {
   "capability": "records: cases and catalog content",
-  "source": "cases.json, catalog.json",
+  "source": "src/lib/caserace/data/*.json",
   "outcome": "migrate",
   "status": "verified",
   "next_action": "none"
  },
  {
   "capability": "auth identities",
-  "source": "auth.js (scrypt passwords, HMAC tokens, Google ID token)",
+  "source": "email/password + managed Google on source project",
   "outcome": "migrate",
   "status": "partially verified",
-  "next_action": "email sign-up and old-account takeover seen working; Google button reaches the Google sign-in page, completing it needs a real Google account"
+  "next_action": "email + managed Google enabled; real sign-up, Google sign-in and password reset not exercised; user export needed for existing accounts"
  },
  {
   "capability": "authorization",
-  "source": "token check on websocket 'auth'",
+  "source": "requireSupabaseAuth on gameCall; tables service-role only",
   "outcome": "migrate",
   "status": "verified",
-  "next_action": "none"
+  "next_action": "anonymous table reads return no rows; game tables are service-role only"
  },
  {
-  "capability": "uploaded file bytes: 3D models (8 GLB, ~150 MB)",
-  "source": "public/models",
+  "capability": "uploaded file bytes: 3D models (8 GLB)",
+  "source": "src/assets/models/*.asset.json pointing at the source project's asset store",
   "outcome": "migrate",
   "status": "verified",
-  "next_action": "none"
+  "next_action": "none; 8 models copied byte-for-byte from the source app into this project's asset storage"
  },
  {
   "capability": "external providers",
-  "source": "Google Identity Services (GOOGLE_CLIENT_ID), Google Fonts",
-  "outcome": "replace Google sign-in with managed Google; keep fonts",
+  "source": "Google sign-in (managed), Google Fonts",
+  "outcome": "preserve",
   "status": "partially verified",
   "next_action": "owner signs in with a real Google account once"
  },
  {
   "capability": "payments",
-  "source": "none (premium tiers are activated without payment in source)",
+  "source": "none (premium tiers activate without payment)",
   "outcome": "preserve as-is",
   "status": "accepted",
   "next_action": "none"
  },
  {
   "capability": "public endpoints / webhooks / schedules",
-  "source": "/api/config, /api/register, /api/login, /api/google only",
-  "outcome": "replaced by auth migration",
+  "source": "none",
+  "outcome": "none",
   "status": "accepted",
   "next_action": "none"
  },
  {
   "capability": "secrets",
-  "source": "AUTH_SECRET, GOOGLE_CLIENT_ID, data/secret.txt",
-  "outcome": "not needed after auth migration",
+  "source": "none user-owned (Cloud keys are platform-managed)",
+  "outcome": "none",
   "status": "accepted",
   "next_action": "none"
  },
  {
   "capability": "cutover",
-  "source": "local Node server / tunnels (bat files)",
-  "outcome": "publish on Lovable",
+  "source": "https://caserace.lovable.app",
+  "outcome": "publish on this project",
   "status": "pending",
   "next_action": "user publishes when ready"
  },
  {
   "capability": "verification",
-  "source": "test.js",
+  "source": "src/test/*",
   "outcome": "migrate",
   "status": "partially verified",
-  "next_action": "finish one Google sign-in with a real account"
+  "next_action": "13 tests pass; signed-out lobby and signed-in bot match checked"
  }
 ]

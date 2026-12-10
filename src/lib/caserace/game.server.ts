@@ -303,8 +303,8 @@ export async function handleAuthed(userId, raw) {
     console.error("[caserace] match update kept conflicting", session.match_id);
   };
 
-  const startMatch = async (host, guest, ranked, botLevel, branch = null) => {
-    const { match, pickedKeys } = createMatch(host, guest, ranked, botLevel, now, branch);
+  const startMatch = async (host, guest, ranked, botLevel) => {
+    const { match, pickedKeys } = createMatch(host, guest, ranked, botLevel, now);
     await supabaseAdmin
       .from("game_matches")
       .delete()
@@ -360,7 +360,7 @@ export async function handleAuthed(userId, raw) {
         const s = syncHearts(me);
         if (s.hearts <= 0) return void out.push({ m: { t: "noHearts", stats: s } });
         if (session.match_id) return;
-        await startMatch(mine(), null, false, m.level || "asistan", typeof m.branch === "string" ? m.branch : null);
+        await startMatch(mine(), null, false, m.level || "asistan");
         return;
       }
       case "createRoom": {

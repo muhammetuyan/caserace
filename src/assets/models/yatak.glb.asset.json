@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "asset_id": "bd3949fc-8d82-4600-99b5-30487a7b10a0",
-  "project_id": "537e3a75-73d8-45b1-95e8-696e3d311d35",
-  "url": "/__l5e/assets-v1/bd3949fc-8d82-4600-99b5-30487a7b10a0/yatak.glb",
-  "r2_key": "a/v1/537e3a75-73d8-45b1-95e8-696e3d311d35/bd3949fc-8d82-4600-99b5-30487a7b10a0/yatak.glb",
+  "asset_id": "5fa16287-e2e3-471a-baaf-7a7d9306ff9f",
+  "project_id": "8a9c996a-0fa6-4574-a53c-8687e342177d",
+  "url": "/__l5e/assets-v1/5fa16287-e2e3-471a-baaf-7a7d9306ff9f/yatak.glb",
+  "r2_key": "a/v1/8a9c996a-0fa6-4574-a53c-8687e342177d/5fa16287-e2e3-471a-baaf-7a7d9306ff9f/yatak.glb",
   "original_filename": "yatak.glb",
-  "size": 8625620,
+  "size": 1073236,
   "content_type": "model/gltf-binary",
-  "created_at": "2026-12-01T16:07:36Z"
+  "created_at": "2026-12-05T08:50:34Z"
 }

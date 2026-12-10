@@ -452,19 +452,67 @@ async function parseGlbArrayBuffer(arrayBuffer, options = {}) {
 }
 
 function loadGlbModel(url, options = {}) {
-  const cacheKey = `${url}::${options.deformToBed ? 'bed' : 'raw'}`;
-  if (glbCache.has(cacheKey)) {
-    return glbCache.get(cacheKey).then(template => template.clone(true));
-  }
+  return loadGlbTemplate(url, options).then(template => template.clone(true));
+}
+
+// Giriş ekranı açıldıktan sonra kalan hasta modellerini arka planda, sırayla indirir;
+// böylece maç başladığında hasta hazır olur. Veri tasarrufu açıksa hiçbir şey indirmez.
+const PATIENT_GLB_URLS = [
+  'models/erkek.glb', 'models/kadin.glb', 'models/yasli_erkek.glb',
+  'models/yasli_kadin.glb', 'models/erkek_cocuk.glb', 'models/cocuk_kiz.glb',
+];
+let warmStarted = false;
+export function warmPatientModels() {
+  if (warmStarted) return;
+  warmStarted = true;
+  const conn = navigator.connection;
+  if (conn && conn.saveData) return;
+  const idle = window.requestIdleCallback
+    ? fn => window.requestIdleCallback(fn, { timeout: 2000 })
+    : fn => setTimeout(fn, 400);
+  const next = (i) => {
+    if (i >= PATIENT_GLB_URLS.length) return;
+    idle(() => {
+      const url = PATIENT_GLB_URLS[i];
+      const ready = glbCache.has(`${url}::bed`) ? Promise.resolve() : fetchGlbBuffer(url);
+      ready.catch(() => undefined)
+        .then(() => next(i + 1));
+    });
+  };
+  next(0);
+}
+
+// İndirilen ham dosyalar: arka plan indirmesi yalnızca bunu doldurur, model ancak
+// gerektiğinde işlenir (işleme ana iş parçacığını meşgul ettiği için önden yapılmaz).
+const glbBufCache = new Map();
+function fetchGlbBuffer(url) {
+  if (glbBufCache.has(url)) return glbBufCache.get(url);
   // Lovable migration: the 3D models are served from the app's asset storage.
-  const promise = fetch((window.parent.CaseRaceBridge && window.parent.CaseRaceBridge.models[url]) || url)
+  const src = (window.parent.CaseRaceBridge && window.parent.CaseRaceBridge.models[url]) || url;
+  // Zayıf bağlantıda indirme yarıda kesilebilir: birkaç kez yeniden dene, yine olmazsa
+  // önbellekten sil ki bir sonraki oda tekrar denesin (başarısız sonuç kalıcı olmasın).
+  const fetchBuf = (attempt) => fetch(src)
     .then(r => {
       if (!r.ok) throw new Error(`HTTP ${r.status}: ${url}`);
       return r.arrayBuffer();
     })
-    .then(buf => parseGlbArrayBuffer(buf, options));
+    .catch(err => {
+      if (attempt >= 3) throw err;
+      return new Promise(res => setTimeout(res, 1500 * attempt)).then(() => fetchBuf(attempt + 1));
+    });
+  const promise = fetchBuf(1);
+  glbBufCache.set(url, promise);
+  promise.catch(() => { if (glbBufCache.get(url) === promise) glbBufCache.delete(url); });
+  return promise;
+}
+
+function loadGlbTemplate(url, options = {}) {
+  const cacheKey = `${url}::${options.deformToBed ? 'bed' : 'raw'}`;
+  if (glbCache.has(cacheKey)) return glbCache.get(cacheKey);
+  const promise = fetchGlbBuffer(url).then(buf => parseGlbArrayBuffer(buf, options));
   glbCache.set(cacheKey, promise);
-  return promise.then(template => template.clone(true));
+  promise.then(() => glbBufCache.delete(url), () => { if (glbCache.get(cacheKey) === promise) glbCache.delete(cacheKey); });
+  return promise;
 }
 
 /* ------------------------------------------------------------------ Arka Duvar Sol Pencere (Dış Manzara + Çift Kanat + Jaluzi) */
@@ -1591,7 +1639,9 @@ export function createScene(host) {
   } catch {
     return null;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  // Telefonda 1.5 kat çözünürlük yeter: 3 katlık ekranlarda çizim yükünü yarıdan fazla azaltır.
+  const phone = window.matchMedia('(max-width: 860px)').matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -2023,9 +2073,18 @@ export function createScene(host) {
 
   let raf = 0;
   let running = false;
+  // Oda ekrandan kaydırılıp çıkınca (telefonda maç ekranı) çizimi durdur.
+  let onScreen = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      onScreen = entries[entries.length - 1].isIntersecting;
+      if (onScreen && running) renderOnce();
+    }).observe(container);
+  }
   const t0 = performance.now();
   function frame() {
     raf = requestAnimationFrame(frame);
+    if (!onScreen) return;
     if (mode === 'lobby' && performance.now() >= examFocusUntil) {
       const elapsed = (performance.now() - t0) * 0.001;
       camera.position.set(

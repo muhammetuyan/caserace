@@ -8,9 +8,14 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M9 3h22l6 7v17c0 6.5-7.5 10.5-17 11C10.5 37.5 3 33.5 3 27V10l6-7Z' fill='%2307222B' stroke='%235EEAC4' stroke-width='2.5'/%3E%3Cpath d='M5.5 22h5.5l2.6-5.5 3.6 11.5 4.2-15 3.4 9h8.5' fill='none' stroke='%235EEAC4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="modulepreload" href="vendor/three.core.js">
+  <link rel="modulepreload" href="vendor/three.module.js">
+  <link rel="modulepreload" href="scene.js">
+  <link rel="modulepreload" href="ecg.js">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="refresh.css">
+  <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
   <script>try{var _t=localStorage.getItem('vd-theme')==='light'?'theme-light':'theme-dark';document.body.classList.add(_t);if(localStorage.getItem('vd-lang')==='en')document.documentElement.lang='en';}catch(e){document.body.classList.add('theme-dark');}</script>
@@ -174,11 +179,6 @@
               <button type="button" class="lvl-btn on" data-level="asistan">Asistan</button>
               <button type="button" class="lvl-btn" data-level="uzman">Uzman</button>
             </div>
-            <label class="branch-pick" for="botBranchSel">
-              <span id="botBranchLabel">Branş nöbeti</span>
-              <select id="botBranchSel" aria-describedby="botBranchHint"></select>
-            </label>
-            <p class="branch-hint" id="botBranchHint" hidden></p>
             <button class="btn primary block" type="button" id="lobbyBotBtn">Nöbete Başla</button>
           </div>
 
@@ -209,18 +209,6 @@
         <div class="ward-hud-tag">
           <span class="ward-dot" aria-hidden="true"></span>
           <span id="wardHudLabel">Acil Servis · Gözlem Odası 1</span>
-        </div>
-        <div class="lobby-hero" id="lobbyHero">
-          <h1 class="lh-title" id="lhTitle"><span class="lh-line"><span>Tanıyı önce</span></span><span class="lh-line"><span>sen koy.</span></span></h1>
-          <svg class="lh-ecg" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
-            <path pathLength="100" d="M0 36h118l10-6 10 6h34l8-26 12 48 10-34 8 12h92l10-6 10 6h34l8-26 12 48 10-34 8 12h96l10-6 10 6h60"/>
-          </svg>
-          <p class="lh-sub" id="lhSub">Rakibinle aynı anda birer hasta alırsınız. Sor, muayene et, tetkik iste; doğru tanıyı ilk koyan kazanır.</p>
-          <ul class="lh-stats" id="lhStats" hidden>
-            <li><b id="lhCases">0</b><span id="lhCasesLbl">vaka</span></li>
-            <li><b id="lhBranches">0</b><span id="lhBranchesLbl">branş</span></li>
-            <li><b id="lhRounds">0</b><span id="lhRoundsLbl">vakalık maç</span></li>
-          </ul>
         </div>
         <p class="err lobby-err" id="nameErr" role="alert"></p>
 
@@ -535,11 +523,6 @@
         <h2 id="endTitle" role="status" aria-live="polite" aria-atomic="true"></h2>
         <div class="end-score" id="endScore"></div>
         <p class="muted" id="endNote"></p>
-        <section class="end-summary" id="endSummary" aria-labelledby="endSummaryTitle" hidden>
-          <h3 id="endSummaryTitle">Maç özeti</h3>
-          <ol class="es-list" id="endSummaryList"></ol>
-          <p class="es-total" id="endSummaryTotal"></p>
-        </section>
         <h3>Sıralama</h3>
         <div id="lbEnd"></div>
         <div class="row">
@@ -808,6 +791,11 @@
         <span id="premStatusText">Standart Üyelik · Yalnızca 10 TL farklarla tam klinik ayrıcalıklara geç!</span>
       </div>
 
+      <div class="prem-dots" id="premDots" aria-label="Paketler">
+        <button type="button" class="prem-dot" data-dot-tier="1" aria-label="Klinik Plus"></button>
+        <button type="button" class="prem-dot" data-dot-tier="2" aria-label="Uzman Pro"></button>
+        <button type="button" class="prem-dot" data-dot-tier="3" aria-label="Ordinaryüs VIP"></button>
+      </div>
       <div class="prem-tiers-grid" id="premTiersGrid">
         <!-- 1. PAKET: Klinik Plus -->
         <article class="prem-tier-card" data-tier-card="1">

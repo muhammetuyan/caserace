@@ -43,6 +43,35 @@ describe("CaseRace round scoring", () => {
   });
 });
 
+describe("CaseRace error analysis", () => {
+  const round = { complaint: "Karın ağrısı", explanation: "Açıklama", units: 4, now: 1 };
+
+  it("records a missed and a wrongly picked diagnosis as a recent mistake", () => {
+    const s: any = {};
+    const made = engine.recordErrorAnalysis(s, { ...round, selected: ["dka", "x_wrong"], correctList: ["dka", "tip1_dm"] });
+    expect(made).toBe(true);
+    expect(s.recentMistakes).toHaveLength(1);
+    expect(s.recentMistakes[0].complaint).toBe("Karın ağrısı");
+    expect(s.recentMistakes[0].correct).toHaveLength(2);
+    expect(s.byDisease["tip1_dm"].missed).toBe(1);
+    expect(s.byDisease["x_wrong"].wrong).toBe(1);
+    const cats: any[] = Object.values(s.byCategory);
+    expect(cats.reduce((n, c) => n + c.seen, 0)).toBe(2);
+    expect(cats.reduce((n, c) => n + c.right, 0)).toBe(1);
+    expect(cats.reduce((n, c) => n + c.missed, 0)).toBe(1);
+    expect(cats.reduce((n, c) => n + c.wrong, 0)).toBe(1);
+  });
+
+  it("does not list a flawless case as a mistake and keeps only the last 10", () => {
+    const s: any = {};
+    expect(engine.recordErrorAnalysis(s, { ...round, selected: ["dka"], correctList: ["dka"] })).toBe(false);
+    expect(s.recentMistakes).toHaveLength(0);
+    for (let i = 0; i < 12; i++) engine.recordErrorAnalysis(s, { ...round, now: i, selected: [], correctList: ["dka"] });
+    expect(s.recentMistakes).toHaveLength(10);
+    expect(s.recentMistakes[0].at).toBe(11);
+  });
+});
+
 describe("CaseRace bot match flow", () => {
   it("plays 3 rounds without repeating a case and ends with a result", async () => {
     const ctx = { lb: [], getUser: async () => null };
@@ -70,6 +99,10 @@ describe("CaseRace bot match flow", () => {
     expect(types.filter((t: string) => t === "round")).toHaveLength(3);
     expect(types.filter((t: string) => t === "result")).toHaveLength(3);
     expect(types.at(-1)).toBe("end");
+    const results = me.outbox.filter((e: any) => e.m.t === "result").map((e: any) => e.m);
+    expect(results.map((r: any) => r.last)).toEqual([false, false, true]);
+    expect(results[2].you.total).toBe(me.score); // running total shown under each case result
+    expect(results[0].you.total).toBe(results[0].you.delta);
     expect(me.score).toBeGreaterThanOrEqual(345); // 3 × (100 accuracy + 15 treatment)
   });
 
@@ -91,39 +124,5 @@ describe("CaseRace reconnect", () => {
     expect(match.finished).toBe(true);
     expect(match.players[1].outbox.at(-1).m.t).toBe("opp_left");
     expect(engine.abandonMatch(match, "a")).toBe(false);
-  });
-});
-
-describe("CaseRace specialty shift", () => {
-  it("gives three cases from the chosen specialty only, for every specialty", () => {
-    for (const b of engine.BRANCHES) {
-      const picked = engine.pickCases(engine.ROUNDS, new Set(), b.id);
-      expect(picked).toHaveLength(3);
-      expect(new Set(picked.map((c: { id: string }) => c.id)).size).toBe(3);
-      for (const c of picked) expect(engine.caseBranchId(c)).toBe(b.id);
-    }
-  });
-
-  it("keeps mixed cases when no specialty is chosen and ignores a specialty outside bot matches", () => {
-    const now = Date.now();
-    const a = { uid: "a", name: "A", tier: 0, recentCaseKeys: [] };
-    const b = { uid: "b", name: "B", tier: 0, recentCaseKeys: [] };
-    expect(engine.createMatch(a, null, false, "asistan", now, "kardiyo").match.branch).toBe("kardiyo");
-    expect(engine.createMatch(a, null, false, "asistan", now, "yok").match.branch).toBeNull();
-    expect(engine.createMatch(a, b, true, null, now, "kardiyo").match.branch).toBeNull();
-  });
-});
-
-describe("CaseRace match summary", () => {
-  it("counts which requests gave case findings and lists finding tests that were not ordered", () => {
-    const c = { history: { h1: "x", h2: "y" }, exam: { e1: "z" }, labs: { ph: ["7.1"], laktat: ["4"] } };
-    const p = { asked: ["h1", "h9"], examined: ["e1", "vt_ates", "e7"], ordered: ["ph", "q"] };
-    const r = engine.caseReview(c, p, 41600);
-    expect(r.secs).toBe(42);
-    expect(r.asked).toEqual({ n: 2, hit: 1 });
-    expect(r.examined).toEqual({ n: 3, hit: 2 });
-    expect(r.tests).toEqual({ n: 2, hit: 1 });
-    expect(r.missedTests).toHaveLength(1);
-    expect(r.missedMore).toBe(0);
   });
 });

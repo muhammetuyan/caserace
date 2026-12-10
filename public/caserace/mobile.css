@@ -1,0 +1,508 @@
+/* ==========================================================================
+   Phone layout (<= 860px). Loaded last so it wins over the layered desktop
+   rules in style.css / refresh.css. Lobby: header rows, 3D room as a card,
+   then game modes, quick tools and the profile card in one column.
+   ========================================================================== */
+@media (max-width: 860px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+
+  /* ---------- Header ---------- */
+  .top,
+  body.in-lobby .top,
+  body.theme-light.in-game .top,
+  body.theme-dark.in-game .top {
+    height: auto !important;
+    min-height: 0;
+    flex-wrap: wrap !important;
+    align-items: center;
+    gap: 12px 10px;
+    padding: 14px 16px 12px !important;
+  }
+  body:not(.in-game) .top { position: relative; }
+  .top .brand { margin: 0; padding: 0; flex: 0 0 auto; }
+  .top-right {
+    display: contents;
+  }
+  .top-account {
+    order: 1;
+    margin-left: auto;
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+  .top-user-bar { min-width: 0; max-width: 100%; }
+  .user-chip { min-width: 0; }
+  .user-chip-info { display: block !important; min-width: 0; }
+  .user-chip-info small { display: none; }
+  .user-chip-info b { max-width: 92px; }
+  .top-auth-btn { padding: 8px 12px; font-size: 0.8rem; white-space: nowrap; }
+  .top-auth-btn span {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+  .top-telemetry-cluster {
+    order: 2;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 10px;
+  }
+  .top-telemetry-cluster .online { display: none; }
+  .top-telemetry-cluster .lang-pill,
+  .top-telemetry-cluster .theme-pill.icon-only,
+  .top-telemetry-cluster .sound-pill.icon-only,
+  .top-telemetry-cluster .hearts-pill {
+    height: 38px;
+    min-width: 48px;
+    justify-content: center;
+  }
+  .top-nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    padding: 2px 0 0;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .top-nav-btn {
+    min-width: 0;
+    min-height: 44px;
+    padding: 4px 4px !important;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.72rem;
+    line-height: 1.15;
+    white-space: normal;
+    opacity: 1;
+  }
+  .top-nav .ach-count-pill { display: none; }
+  .top-nav-btn,
+  body.in-lobby .top-nav-btn,
+  body.theme-light .top-nav-btn,
+  body.theme-light.in-lobby .top-nav-btn {
+    /* Plain text links, as on the desktop header: boxed buttons made three
+       stacked rows of boxes. */
+    font-size: 0.76rem !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+  }
+
+  /* In a match the header stays one compact row (brand + language/theme/sound). */
+  body.in-game .top-telemetry-cluster {
+    order: 1;
+    width: auto;
+    margin-left: auto;
+    display: inline-flex;
+  }
+
+  /* ---------- Lobby ---------- */
+  /* As on the desktop, the 3D room is the backdrop: it stays pinned behind
+     the page while the cards slide over it. Sticky needs the page itself to
+     be the scroller, so the body must not become a scroll box. */
+  body.in-lobby { height: auto; overflow: visible; overflow-x: clip; }
+  body.in-lobby #scene {
+    position: sticky;
+    inset: auto;
+    top: 0;
+    z-index: 0;
+    flex: 0 0 auto;
+    width: 100%;
+    height: clamp(300px, 50dvh, 440px);
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    overflow: hidden;
+  }
+  body.in-lobby #scene::after,
+  body.theme-light.in-lobby #scene::after {
+    background: none !important;
+  }
+  /* The room fades into the page colour of whichever theme is on. */
+  body.in-lobby #scene { mask-image: linear-gradient(180deg, #000 58%, transparent 100%); }
+  body.in-lobby main::before { display: none; }
+  body.in-lobby main {
+    position: relative;
+    z-index: 1;
+    height: auto;
+    overflow: visible;
+    margin-top: -104px;
+    padding: 0 16px 36px;
+    background: transparent;
+  }
+  body.in-lobby .lobby {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    height: auto;
+    min-height: 0;
+  }
+  body.in-lobby .lobby-center { display: contents; }
+  body.in-lobby .ward-hud-tag {
+    order: 0;
+    align-self: flex-start;
+    position: relative;
+    z-index: 3;
+    margin: 0 0 -6px;
+    max-width: 100%;
+    font-size: 0.74rem;
+    pointer-events: none;
+  }
+  body.in-lobby .ward-hud-tag span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  body.in-lobby .lobby-err { order: 1; margin: 0; }
+  body.in-lobby .lobby-err:empty { display: none; }
+  body.in-lobby .lobby-left-rail,
+  body.in-lobby .lobby-side {
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+  }
+  body.in-lobby .lobby-left-rail { order: 2; }
+  body.in-lobby .lobby-center .lobby-dock { order: 3; }
+  body.in-lobby .lobby-side { order: 4; }
+
+  body.in-lobby .lobby-left-rail .hub-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 0;
+  }
+  body.in-lobby .rail-section-head { margin-bottom: 14px; }
+  body.in-lobby .lobby-left-rail .hub-card,
+  body.theme-light.in-lobby .lobby-left-rail .hub-card { padding: 20px 18px 20px; gap: 12px; }
+  body.in-lobby .hub-card .hub-sub { margin-bottom: 8px; line-height: 1.5; }
+  body.in-lobby .hub-card .btn.block { min-height: 50px; font-size: 0.95rem; }
+  body.in-lobby .bot-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  body.in-lobby .lvl-btn { min-height: 40px; padding: 6px 4px; }
+  body.in-lobby .pin-join-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+  body.in-lobby .pin-join-row input { min-width: 0; width: 100%; min-height: 44px; font-size: 16px; }
+  body.in-lobby .pin-join-row .btn { min-height: 44px; }
+
+  body.in-lobby .lobby-center .lobby-dock {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 10px;
+  }
+  body.in-lobby .dock-btn,
+  body.theme-light.in-lobby .dock-btn {
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    min-height: 72px;
+    padding: 10px 4px;
+    font-size: 0.74rem;
+    line-height: 1.15;
+    white-space: normal;
+    text-align: center;
+    border-radius: 10px;
+  }
+  body.in-lobby .foot { display: block; padding: 6px 20px 28px; font-size: 0.76rem; line-height: 1.5; }
+
+  /* Profile card */
+  body.in-lobby .side-profile-card { padding: 20px 18px 20px; }
+  body.in-lobby .side-profile-card .sp-rank-box { margin: 18px 0 0; padding: 14px; }
+  body.in-lobby .side-profile-card .sp-hearts-box { margin: 12px 0 0; padding: 14px; }
+  body.in-lobby .side-profile-card .sp-desc { margin: 16px 0; }
+  body.in-lobby .side-profile-card .sp-mini-stats { gap: 10px; margin-bottom: 16px; }
+  body.in-lobby .side-profile-card .sp-stat { padding: 12px 8px; }
+
+  /* ---------- Match screen ----------
+     One page scroll only: the header and the patient room scroll away, the
+     score/timer strip sticks to the top, the two tabs stay fixed at the
+     bottom. No panel scrolls inside another. */
+  body.in-game {
+    height: auto;
+    overflow: visible;
+    overflow-x: clip;
+  }
+  body.in-game .top,
+  body.theme-light.in-game .top,
+  body.theme-dark.in-game .top { position: relative !important; }
+  /* The room runs edge to edge like the desktop backdrop and the score strip
+     floats over its lower edge. */
+  body.in-game main {
+    position: relative;
+    z-index: 1;
+    height: auto;
+    overflow: visible;
+    padding: 14px 16px calc(100px + env(safe-area-inset-bottom, 0px));
+  }
+  @media (orientation: portrait) {
+    body.in-game #scene {
+      height: clamp(190px, 30dvh, 270px);
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+    }
+    body.in-game main { margin-top: -34px; padding-top: 0; }
+  }
+  body.in-game .game {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  body.in-game .right-column { gap: 16px; }
+  body.in-game .stage {
+    order: -1;
+    position: sticky;
+    top: 8px;
+    z-index: 30;
+    align-self: stretch;
+  }
+  body.in-game .stage .hud {
+    position: static;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.15fr);
+    grid-template-areas:
+      "you round round opp"
+      "you time time opp"
+      "bar bar bar bar"
+      "hearts pacs focus quit";
+    column-gap: 8px;
+    row-gap: 8px;
+    align-items: center;
+    border-radius: 14px;
+    background: var(--cr-surface) !important;
+  }
+  body.in-game .hud-mid,
+  body.in-game .hud-top-row { display: contents; }
+  body.in-game .hud-side.you { grid-area: you; }
+  body.in-game .hud-side.opp { grid-area: opp; }
+  body.in-game .hud-name { font-size: 0.72rem; }
+  body.in-game .hud-score { font-size: 1.25rem; }
+  body.in-game .hud-round { grid-area: round; margin: 0; text-align: center; font-size: 0.82rem; white-space: nowrap; }
+  body.in-game .hud-time { grid-area: time; margin: 0; text-align: center; font-size: 1rem; font-weight: 700; line-height: 1.1; }
+  body.in-game .hud .timer { grid-area: bar; }
+  body.in-game .hud-hearts { grid-area: hearts; }
+  body.in-game .hud-imaging-pill { grid-area: pacs; }
+  body.in-game .hud-focus-pill { grid-area: focus; }
+  body.in-game .hud-quit-btn { grid-area: quit; }
+  body.in-game .hud-hearts,
+  body.in-game .hud-imaging-pill,
+  body.in-game .hud-focus-pill,
+  body.in-game .hud-quit-btn {
+    min-width: 0;
+    width: 100%;
+    min-height: 34px;
+    margin: 0 !important;
+    padding: 2px 4px !important;
+    justify-content: center;
+    font-size: 0.7rem !important;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    border-radius: 9px;
+  }
+  body.in-game .hud-hearts #hudHeartsIcons { font-size: 0.56rem; letter-spacing: -1px; }
+  body.in-game .hud-quit-btn { font-size: 0.64rem !important; letter-spacing: 0; }
+
+  body.in-game .chart,
+  body.in-game .right-column {
+    max-height: none;
+    overflow: visible;
+    position: static;
+    width: 100%;
+  }
+  body.in-game .clipboard,
+  body.in-game .board,
+  body.in-game .paper { max-height: none; overflow: visible; }
+
+  /* The enter animation leaves a transform behind, which would pin the
+     fixed tab bar to the page instead of the screen. */
+  #v-game:not([hidden]) { animation: none; transform: none; }
+  .mob-game-nav {
+    display: grid;
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 45;
+    margin: 0;
+    padding: 5px;
+  }
+  .mob-nav-btn { min-height: 46px; font-size: 0.9rem; }
+
+  /* Patient file: room around the text and between its sections */
+  body.in-game #chartBody { padding: 20px 18px 24px; }
+  body.in-game #chartBody > section { margin-top: 22px; }
+  body.in-game #chartBody .vitals { gap: 10px; }
+  body.in-game #chartBody .budget { margin-top: 20px; padding: 14px; }
+  body.in-game #chartBody .tabs { margin-top: 22px; }
+  body.in-game #chartBody .tab { padding: 8px 2px; }
+  body.in-game #chartBody .panel-body { margin-top: 14px; }
+
+  /* First-aid question */
+  body.in-game .ftx-menu-toggle { padding: 14px 16px 14px 20px; }
+  body.in-game .ftx-menu-body { padding: 12px 16px 18px 20px; }
+  body.in-game .ftx-sub { margin-bottom: 12px; line-height: 1.4; }
+  body.in-game .ftx-options { gap: 10px; }
+  body.in-game .ftx-opt-btn { padding: 10px 12px; }
+
+  /* Diagnosis form */
+  body.in-game .paper { padding: 20px 18px 24px; }
+  body.in-game .paper h2 { margin-top: 18px; }
+  body.in-game .paper .form-line { margin-top: 6px; }
+  body.in-game .diag-mode-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin: 12px 0 14px; }
+  body.in-game .diag-mode-box .hint { margin-bottom: 14px; }
+  body.in-game #selCount { margin: 16px 0 10px; }
+  body.in-game #oppStatus { margin-top: 12px; }
+  body.in-game .dm-tab { min-height: 48px; padding: 6px 8px; }
+  body.in-game .dm-tab b { font-size: 0.82rem; }
+  body.in-game .dm-tab small { font-size: 0.66rem; }
+  body.in-game .diag-mode-box .hint { font-size: 0.78rem; line-height: 1.45; }
+  body.in-game .funnel-options { max-height: none; overflow: visible; gap: 10px; padding-right: 0; }
+  body.in-game .funnel-opt-btn {
+    min-height: 50px;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    line-height: 1.25;
+    align-items: center;
+    text-align: left;
+    touch-action: manipulation;
+  }
+  body.in-game .locked-step-row { padding: 6px 8px; gap: 8px; }
+  body.in-game .locked-step-row small { font-size: 0.66rem; }
+  body.in-game .locked-step-row b { font-size: 0.82rem; line-height: 1.2; }
+  body.in-game .ls-badge { font-size: 0.66rem; white-space: nowrap; }
+  body.in-game .undo-step-btn { min-height: 44px; }
+  body.in-game .funnel-step-header,
+  body.in-game .funnel-done-bar,
+  body.in-game .first-tx-menu,
+  body.in-game .clipboard,
+  body.in-game .chart { scroll-margin-top: 160px; }
+  body.in-game .direct-input-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  body.in-game .direct-diag-input { min-height: 48px; width: 100%; }
+  body.in-game #addTypedDiagBtn { min-height: 46px; }
+  body.in-game .ftx-options button,
+  body.in-game .ftx-options label { min-height: 48px; }
+
+  /* The send button follows the thumb once a diagnosis is locked. */
+  body.in-game #submitBtn { min-height: 50px; font-size: 1rem; }
+  body.in-game #mode2ABox:not([hidden]) ~ #submitBtn:not(:disabled) {
+    position: sticky;
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    z-index: 6;
+    box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.55);
+  }
+
+  /* Notices drop in from the top so they never cover the send button or tabs. */
+  .clinical-toaster {
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+  }
+  .clinical-toast { top: 0; bottom: auto; transform: translateY(-100%) scale(0.96); }
+  .clinical-toast[data-mounted="true"] {
+    transform: translateY(calc(var(--index, 0) * (100% + var(--gap)))) scale(calc(1 - var(--index, 0) * 0.025));
+  }
+  .clinical-toast[data-exiting="true"] {
+    transform: translateY(calc(var(--index, 0) * (100% + var(--gap)) - 14px)) scale(0.94);
+  }
+
+  /* ---------- Waiting / room / result cards ---------- */
+  .center-card { min-height: 0; padding: 8px 0 20px; }
+
+  /* ---------- Forms: 16px inputs stop iOS from zooming the page ---------- */
+  input[type="text"], input[type="email"], input[type="password"], input[type="search"], textarea, select {
+    font-size: 16px;
+  }
+
+  /* ---------- Profile window: name and actions never run off the screen ---------- */
+  .profile-modal-card .modal-head { flex-wrap: wrap; gap: 10px; }
+  .profile-modal-card .prof-head-actions { order: -1; width: 100%; justify-content: space-between; }
+  .profile-modal-card .prof-id { min-width: 0; flex: 1 1 100%; }
+  .profile-modal-card .prof-id > div { min-width: 0; }
+  .profile-modal-card .prof-id h2 { font-size: 1.2rem; overflow-wrap: anywhere; }
+  .profile-modal-card .prof-email { overflow-wrap: anywhere; font-size: 0.8rem; }
+
+  /* ---------- Lab reference: each row becomes a stacked card ---------- */
+  .lr-table, .lr-table tbody, .lr-table tr, .lr-table td { display: block; width: 100%; }
+  .lr-table thead { display: none; }
+  .lr-table tr { padding: 10px 12px; border-bottom: 1px solid var(--cr-border, rgba(125, 211, 252, 0.14)); }
+  .lr-table td { padding: 2px 0; border: 0; overflow-wrap: anywhere; }
+
+  /* ---------- Result card: heart notice stacks, button under the text ---------- */
+  .res-heart-banner { flex-wrap: wrap; }
+  .res-heart-banner .rhb-txt { flex: 1 1 0; min-width: 0; }
+  .res-heart-banner .rhb-btn { flex: 1 1 100%; min-height: 40px; }
+}
+
+/* Small phones: tighter header gutters keep the account chip (lobby) and the
+   language/theme/sound group (match) on the logo's row. */
+@media (max-width: 380px) {
+  .top,
+  body.in-lobby .top,
+  body.theme-light.in-game .top,
+  body.theme-dark.in-game .top { padding: 14px 12px 12px !important; column-gap: 6px; }
+  .user-chip-info b { max-width: 68px; }
+  body.in-game .top-telemetry-cluster { padding: 5px 4px; }
+  body.in-game .top-telemetry-cluster .theme-pill.icon-only,
+  body.in-game .top-telemetry-cluster .sound-pill.icon-only { min-width: 38px; }
+}
+
+/* Narrow phones: the sign-in button stays on the logo's row. */
+@media (max-width: 480px) {
+  .top .brand-wordmark { font-size: 0.98rem; }
+  .top-auth-btn { padding: 8px 8px; font-size: 0.66rem; letter-spacing: 0; gap: 0; }
+  .top-auth-btn svg { display: none; }
+}
+
+/* Premium plans: one card per swipe instead of a long stacked list. */
+.prem-dots { display: none; }
+@media (max-width: 860px) {
+  .premium-modal-card.prem-tiers-modal { overflow-x: hidden; overflow-y: auto; }
+  .prem-tiers-grid {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin: 6px -24px 0;
+    padding: 16px 24px 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 24px;
+    scrollbar-width: none;
+  }
+  .prem-tiers-grid::-webkit-scrollbar { display: none; }
+  .prem-tier-card,
+  .prem-tier-card.tier-vip.featured {
+    flex: 0 0 86%;
+    min-width: 0;
+    order: 0;
+    transform: none;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  .prem-tier-card:hover,
+  .prem-tier-card.tier-vip.featured:hover { transform: none; }
+  .prem-tier-card .ptc-ribbon { max-width: calc(100% - 16px); overflow: hidden; text-overflow: ellipsis; }
+  .prem-tier-card .ptc-btn { min-height: 50px; }
+  .prem-tier-card .ptc-features { flex: none; }
+
+  .prem-dots { display: flex; justify-content: center; gap: 2px; margin: 10px 0 -6px; }
+  .prem-dot {
+    width: 32px; height: 32px; padding: 0; border: 0; background: none;
+    display: grid; place-items: center; cursor: pointer;
+  }
+  .prem-dot::before {
+    content: ""; width: 8px; height: 8px; border-radius: 999px;
+    background: rgba(148, 210, 242, 0.32);
+    transition: width 0.2s ease, background 0.2s ease;
+  }
+  .prem-dot.is-on::before { width: 22px; background: #FBBF24; }
+  body.theme-light .prem-dot::before { background: rgba(15, 41, 58, 0.22); }
+  body.theme-light .prem-dot.is-on::before { background: #B45309; }
+}

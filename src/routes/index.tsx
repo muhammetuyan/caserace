@@ -25,6 +25,12 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    // The game frame opens only after the session check; fetching its heaviest scripts
+    // meanwhile lets the 3D room start sooner.
+    links: [
+      { rel: "modulepreload", href: "/caserace/vendor/three.core.js" },
+      { rel: "modulepreload", href: "/caserace/vendor/three.module.js" },
+    ],
   }),
   component: Index,
 });
