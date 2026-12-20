@@ -7,7 +7,15 @@
 // the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+import { loadEnv } from "vite";
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+
+const localEnv = loadEnv(process.env.NODE_ENV || "development", process.cwd(), "");
+for (const [key, value] of Object.entries(localEnv)) {
+  if (process.env[key] === undefined) {
+    process.env[key] = value;
+  }
+}
 
 export default defineConfig({
   tanstackStart: {
